@@ -42,3 +42,9 @@ data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local presentations & PDFs (stay on laptop only, never push to GitHub)
+*.pdf
+*.PDF
+*.pptx
+*Deck*.md

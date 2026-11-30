@@ -17,6 +17,7 @@ export const useAuthStore = create(
     (set, get) => ({
       user: initialStored?.state?.user || null,
       token: initialStored?.state?.token || null,
+      preferredLanguage: initialStored?.state?.preferredLanguage || initialStored?.state?.user?.language || 'en',
 
       login: async (email, password) => {
         const params = new URLSearchParams()
@@ -38,16 +39,25 @@ export const useAuthStore = create(
           onboarding_completed: Boolean(data.onboarding_completed),
           voice_enrolled: Boolean(data.voice_enrolled),
         }
-        set({ token: data.access_token, user: userObj })
+        set({
+          token: data.access_token,
+          user: userObj,
+          preferredLanguage: get().preferredLanguage || data.language || 'en',
+        })
         api.defaults.headers.common['Authorization'] = `Bearer ${data.access_token}`
         return data
       },
 
       ensureRoleSession: async (targetRole = 'supervisor') => {
         const current = get()
+        const targetLang = current.preferredLanguage || current.user?.language || 'en'
         if (current.token && current.user?.role === targetRole) {
           api.defaults.headers.common['Authorization'] = `Bearer ${current.token}`
-          return current.user
+          if (targetLang && current.user.language !== targetLang) {
+            set(state => ({ user: state.user ? { ...state.user, language: targetLang } : state.user }))
+            try { await api.patch('/auth/me/language', { language: targetLang }) } catch {}
+          }
+          return get().user
         }
         if (pendingRolePromises[targetRole]) {
           return pendingRolePromises[targetRole]
@@ -56,7 +66,14 @@ export const useAuthStore = create(
         pendingRolePromises[targetRole] = (async () => {
           try {
             const data = await get().login(creds.email, creds.password)
-            return data
+            if (targetLang && data.language !== targetLang) {
+              set(state => ({
+                preferredLanguage: targetLang,
+                user: state.user ? { ...state.user, language: targetLang } : state.user,
+              }))
+              try { await api.patch('/auth/me/language', { language: targetLang }) } catch {}
+            }
+            return get().user || data
           } finally {
             delete pendingRolePromises[targetRole]
           }
@@ -139,10 +156,15 @@ export const useAuthStore = create(
       },
 
       setLanguage: async (lang) => {
-        set(state => ({ user: state.user ? { ...state.user, language: lang } : state.user }))
-        try {
-          await api.patch('/auth/me/language', { language: lang })
-        } catch {}
+        set(state => ({
+          preferredLanguage: lang,
+          user: state.user ? { ...state.user, language: lang } : state.user,
+        }))
+        if (get().token) {
+          try {
+            await api.patch('/auth/me/language', { language: lang })
+          } catch {}
+        }
       },
 
       initAuth: () => {
@@ -154,7 +176,11 @@ export const useAuthStore = create(
     }),
     {
       name: 'shilpi-auth',
-      partialize: (state) => ({ token: state.token, user: state.user }),
+      partialize: (state) => ({
+        token: state.token,
+        user: state.user,
+        preferredLanguage: state.preferredLanguage,
+      }),
     }
   )
 )

@@ -6,6 +6,7 @@ import { Logo } from './Logo'
 import { RoleBadge } from './RoleBadge'
 import { LanguageSelector } from './LanguageSelector'
 import { useAuthStore } from '../../store/authStore'
+import { SHELL_I18N } from '../../utils/i18n'
 
 const QUICK_ROLES = [
   { id: 'supervisor', label: 'Supervisor', route: '/supervisor', icon: HardHat },
@@ -36,7 +37,9 @@ export function AppShell({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [switchingRole, setSwitchingRole] = useState(null)
-  const { ensureRoleSession } = useAuthStore()
+  const { ensureRoleSession, preferredLanguage } = useAuthStore()
+  const activeLang = language || preferredLanguage || 'en'
+  const T = SHELL_I18N[activeLang] || SHELL_I18N.en
   const navigate = useNavigate()
 
   const handleNavClick = (id) => {
@@ -71,7 +74,7 @@ export function AppShell({
 
         {/* Project / Site block */}
         <div className="px-4 py-3 border-b border-[#E8D8BD] bg-[#F3E3C3]/45">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#816D60] mb-1">Active Site</p>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#816D60] mb-1">{T.activeSite}</p>
           {sites.length > 1 && onSelectSite ? (
             <select
               value={selectedSiteId || ''}
@@ -141,24 +144,24 @@ export function AppShell({
                 onClick={onOpenGuide}
                 className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B]"
               >
-                <HelpCircle size={13} className="text-[#6B1D2A]" /> Guide
+                <HelpCircle size={13} className="text-[#6B1D2A]" /> {T.guide}
               </button>
             )}
             <Link
               to="/account"
               className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B]"
             >
-              <Settings size={13} className="text-[#6B1D2A]" /> Settings
+              <Settings size={13} className="text-[#6B1D2A]" /> {T.settings}
             </Link>
           </div>
 
           <div className="flex items-center justify-between text-[11px] text-[#816D60] pt-1">
             <Link to="/" className="hover:text-[#6B1D2A] font-semibold inline-flex items-center gap-1">
-              <Sparkles size={11} className="text-[#C07D18]" /> 3D Hub
+              <Sparkles size={11} className="text-[#C07D18]" /> {T.hub}
             </Link>
             <div className="flex items-center gap-2.5">
-              <Link to="/privacy" className="hover:text-[#49372B]">Privacy</Link>
-              <Link to="/terms" className="hover:text-[#49372B]">Terms</Link>
+              <Link to="/privacy" className="hover:text-[#49372B]">{T.privacy}</Link>
+              <Link to="/terms" className="hover:text-[#49372B]">{T.terms}</Link>
             </div>
           </div>
         </div>
@@ -207,7 +210,7 @@ export function AppShell({
                       )}
                     >
                       <Icon size={13} className={isCurrent ? 'text-[#F0D496]' : 'text-[#6B1D2A]'} />
-                      <span>{busy ? 'Loading…' : r.label}</span>
+                      <span>{busy ? '…' : (T.roles?.[r.id] || r.label)}</span>
                     </button>
                   )
                 })}
@@ -218,7 +221,7 @@ export function AppShell({
               {headerRight}
               {onChangeLanguage && (
                 <div className="hidden sm:block">
-                  <LanguageSelector value={language} onChange={onChangeLanguage} compact />
+                  <LanguageSelector value={activeLang} onChange={onChangeLanguage} compact />
                 </div>
               )}
               <button
@@ -232,12 +235,20 @@ export function AppShell({
             </div>
           </div>
 
+          {/* Always-accessible compact Mobile Language Strip */}
+          {onChangeLanguage && (
+            <div className="sm:hidden mt-2 pt-2 border-t border-[#E8D8BD] flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-[#816D60]">{T.language}</span>
+              <LanguageSelector value={activeLang} onChange={onChangeLanguage} compact />
+            </div>
+          )}
+
           {/* Mobile Drawer Menu */}
           {mobileMenuOpen && (
             <div className="lg:hidden mt-2.5 pt-3 border-t border-[#E8D8BD] space-y-3 pb-1">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wide text-[#816D60] mb-1.5">
-                  Switch Workspace Role
+                  {T.switchRole}
                 </p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {QUICK_ROLES.map(r => {
@@ -255,7 +266,7 @@ export function AppShell({
                             : 'bg-[#FBF3E4] border-[#E8D8BD] text-[#49372B]'
                         )}
                       >
-                        <Icon size={12} /> {r.label.split(' ')[0]}
+                        <Icon size={12} /> {(T.roles?.[r.id] || r.label).split(' ')[0]}
                       </button>
                     )
                   })}
@@ -264,8 +275,8 @@ export function AppShell({
 
               {onChangeLanguage && (
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#816D60]">Language</span>
-                  <LanguageSelector value={language} onChange={onChangeLanguage} compact />
+                  <span className="text-xs font-semibold text-[#816D60]">{T.language}</span>
+                  <LanguageSelector value={activeLang} onChange={onChangeLanguage} compact />
                 </div>
               )}
               <div className="grid grid-cols-2 gap-2">
@@ -275,7 +286,7 @@ export function AppShell({
                     onClick={() => { setMobileMenuOpen(false); onOpenGuide() }}
                     className="h-10 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] text-xs font-semibold text-[#49372B] flex items-center justify-center gap-1.5"
                   >
-                    <HelpCircle size={14} className="text-[#6B1D2A]" /> Quick Guide
+                    <HelpCircle size={14} className="text-[#6B1D2A]" /> {T.quickGuide}
                   </button>
                 )}
                 <Link
@@ -283,16 +294,16 @@ export function AppShell({
                   onClick={() => setMobileMenuOpen(false)}
                   className="h-10 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] text-xs font-semibold text-[#49372B] flex items-center justify-center gap-1.5"
                 >
-                  <Settings size={14} className="text-[#6B1D2A]" /> Settings
+                  <Settings size={14} className="text-[#6B1D2A]" /> {T.settings}
                 </Link>
               </div>
               <div className="flex items-center justify-between text-xs pt-1 text-[#816D60]">
                 <Link to="/" onClick={() => setMobileMenuOpen(false)} className="font-bold text-[#6B1D2A] inline-flex items-center gap-1">
-                  <Sparkles size={12} className="text-[#C07D18]" /> Architectural Hub
+                  <Sparkles size={12} className="text-[#C07D18]" /> {T.archHub}
                 </Link>
                 <div className="flex gap-3">
-                  <Link to="/privacy" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#49372B]">Privacy</Link>
-                  <Link to="/terms" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#49372B]">Terms</Link>
+                  <Link to="/privacy" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#49372B]">{T.privacy}</Link>
+                  <Link to="/terms" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#49372B]">{T.terms}</Link>
                 </div>
               </div>
             </div>

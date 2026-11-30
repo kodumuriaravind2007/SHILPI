@@ -66,7 +66,7 @@ function RoleAutoRoute({ targetRole, preserveExisting = false, children }) {
     )
   }
 
-  if (!ready) {
+  if (!ready || !activeMatches) {
     return (
       <div className="min-h-dvh bg-[#FBF3E4] flex items-center justify-center p-6">
         <div className="studio-card px-8 py-6 flex flex-col items-center gap-3 text-center">

@@ -118,9 +118,15 @@ const LABELS = {
 }
 
 export default function HomeownerPage() {
-  const { user, logout, setLanguage, markVoiceEnrolled, completeOnboarding } = useAuthStore()
-  const lang = user?.language || 'en'
+  const { user, preferredLanguage, logout, setLanguage, markVoiceEnrolled, completeOnboarding } = useAuthStore()
+  const lang = user?.language || preferredLanguage || 'en'
   const L = LABELS[lang] || LABELS.en
+
+  const switchLang = async (code) => {
+    await setLanguage(code)
+    const msg = { en: 'Language updated to English', hi: 'भाषा हिंदी में बदली गई', te: 'భాష తెలుగులోకి మార్చబడింది', ta: 'மொழி தமிழுக்கு மாற்றப்பட்டது' }
+    toast.success(msg[code] || 'Language updated')
+  }
 
   const [activeNav, setActiveNav] = useState('needs_review')
   const [showEnrollModal, setShowEnrollModal] = useState(false)
@@ -230,7 +236,7 @@ export default function HomeownerPage() {
       activeNav={activeNav}
       onSelectNav={setActiveNav}
       language={lang}
-      onChangeLanguage={setLanguage}
+      onChangeLanguage={switchLang}
       onOpenGuide={() => setShowGuide(true)}
       onLogout={logout}
       headerRight={

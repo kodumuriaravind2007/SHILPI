@@ -28,6 +28,7 @@ import { LoadingSkeleton } from '../components/ui/LoadingSkeleton'
 import { NumPad, DropdownPad } from '../components/NumPad'
 import { formatINR, digitByDigit, formatDateTime } from '../utils/api'
 import { trackEvent } from '../utils/telemetry'
+import { SUPERVISOR_I18N } from '../utils/i18n'
 import api from '../utils/api'
 
 const ROOMS = ['guest bedroom', 'master bedroom', 'living room', 'kitchen', 'bathroom', 'dining room', 'balcony', 'study room', 'kids room', 'pooja room']
@@ -44,12 +45,13 @@ const STATUS_FILTERS = [
 ]
 
 export default function SupervisorPage() {
-  const { user, logout, setLanguage, completeOnboarding } = useAuthStore()
+  const { user, preferredLanguage, logout, setLanguage, completeOnboarding } = useAuthStore()
   const {
     activeDraft, offlineQueue, hydrate, removeFromQueue, cancelQueuedSend,
     updateQueueItem, lastSyncAt, markSyncedTimestamp, clearActiveDraft
   } = useDraftStore()
-  const lang = user?.language || 'en'
+  const lang = user?.language || preferredLanguage || 'en'
+  const T = SUPERVISOR_I18N[lang] || SUPERVISOR_I18N.en
 
   const [activeNav, setActiveNav] = useState('workspace')
   const [isOnline, setIsOnline] = useState(navigator.onLine)
@@ -405,7 +407,7 @@ export default function SupervisorPage() {
   const switchLang = async (code) => {
     if (code === lang) return
     await setLanguage(code)
-    toast.success('Language updated')
+    toast.success(SUPERVISOR_I18N[code]?.languageUpdated || 'Language updated')
   }
 
   const clientRequests = changes.filter(c => c.requested_by_role === 'homeowner' && c.status === 'draft')
@@ -422,10 +424,10 @@ export default function SupervisorPage() {
   })
 
   const navItems = [
-    { id: 'workspace', label: 'Site Workspace', shortLabel: 'Capture', icon: PlusCircle },
-    { id: 'orders', label: 'Change Orders', shortLabel: 'Orders', icon: ListChecks, badge: siteOrders.length },
-    { id: 'requests', label: 'Client Requests', shortLabel: 'Requests', icon: ClipboardList, badge: clientRequests.length },
-    { id: 'drafts', label: 'Offline Drafts', shortLabel: 'Offline', icon: WifiOff, badge: offlineQueue.length },
+    { id: 'workspace', label: T.navWorkspace, shortLabel: T.navWorkspaceShort, icon: PlusCircle },
+    { id: 'orders', label: T.navOrders, shortLabel: T.navOrdersShort, icon: ListChecks, badge: siteOrders.length },
+    { id: 'requests', label: T.navRequests, shortLabel: T.navRequestsShort, icon: ClipboardList, badge: clientRequests.length },
+    { id: 'drafts', label: T.navDrafts, shortLabel: T.navDraftsShort, icon: WifiOff, badge: offlineQueue.length },
   ]
 
   const isStartedLocked = Boolean(selectedChange?.work_started_at)
@@ -464,17 +466,17 @@ export default function SupervisorPage() {
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full bg-[#F3E3C3] border border-[#E8D8BD] text-[10px] font-bold uppercase tracking-wider text-[#6B1D2A]">
-              Project · {siteName || 'Banjara Hills 3BHK'}
+              {siteName || 'Banjara Hills 3BHK'}
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-800">
-              Voice &amp; Site Ledger Active
+              {T.badgeActive}
             </span>
           </div>
           <h1 className="font-display font-extrabold text-2xl text-[#49372B] tracking-tight">
-            Site Supervisor Workspace
+            {T.pageTitle}
           </h1>
           <p className="text-xs sm:text-sm text-[#816D60] mt-0.5">
-            Capture voice instructions, clarify pricing ambiguities, and track work-start clearance for <strong className="text-[#49372B]">{user?.name || 'Site Supervisor'}</strong>.
+            {T.pageSub} <strong className="text-[#49372B]">{user?.name || 'Site Supervisor'}</strong>.
           </p>
         </div>
         <button
@@ -482,7 +484,7 @@ export default function SupervisorPage() {
           onClick={() => qc.invalidateQueries({ queryKey: ['changes', siteId] })}
           className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FBF3E4] border border-[#E8D8BD] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B] transition-colors shrink-0"
         >
-          <RefreshCw size={13} /> Refresh Ledger
+          <RefreshCw size={13} /> {T.refreshLedger}
         </button>
       </div>
 
@@ -496,9 +498,9 @@ export default function SupervisorPage() {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <h2 className="font-display font-bold text-base text-[#49372B]">
-                      New Change Order
+                      {T.newOrderHeading}
                     </h2>
-                    <p className="text-xs text-[#816D60]">Speak or type extra work details & price</p>
+                    <p className="text-xs text-[#816D60]">{T.newOrderSub}</p>
                   </div>
                 </div>
                 <VoiceCapture
@@ -747,7 +749,7 @@ export default function SupervisorPage() {
             <section className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
-                  Recent Change Orders ({filteredOrders.length})
+                  {T.ordersLedgerHeading} ({filteredOrders.length})
                 </h2>
                 <div className="relative w-full sm:w-56">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#816D60]" />
@@ -755,7 +757,7 @@ export default function SupervisorPage() {
                     type="text"
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
-                    placeholder="Search item, room, #CO..."
+                    placeholder={T.searchPlaceholder}
                     className="w-full h-9 pl-8 pr-3 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] text-xs text-[#49372B] placeholder:text-[#816D60]"
                   />
                 </div>
@@ -774,7 +776,7 @@ export default function SupervisorPage() {
                         : 'bg-[#FFF8EA] border-[#E8D8BD] text-[#816D60] hover:text-[#49372B]'
                     }`}
                   >
-                    {f.label}
+                    {T.filters?.[f.id] || f.label}
                   </button>
                 ))}
               </div>
@@ -1016,7 +1018,7 @@ export default function SupervisorPage() {
                   disabled={sendingRevision || isSpeaking}
                   className="tap-target w-full rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
                 >
-                  <Check size={17} /> {sendingRevision ? 'Sending…' : 'Confirm & Send to Homeowner'}
+                  <Check size={17} /> {sendingRevision ? '…' : T.confirmAndSend}
                 </button>
               </div>
             )}
@@ -1065,7 +1067,7 @@ export default function SupervisorPage() {
                     }`}
                   >
                     <Play size={16} />
-                    {selectedChange.status === 'approved' ? 'Mark Work Started (Cleared)' : 'Mark Work Started'}
+                    {selectedChange.status === 'approved' ? T.markStartedCleared : T.markStarted}
                   </button>
                 )}
               </div>

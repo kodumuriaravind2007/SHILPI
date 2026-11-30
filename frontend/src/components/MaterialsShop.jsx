@@ -456,7 +456,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
             >
               <ShoppingCart size={14} /> {L.modeCart}
               {cartCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded bg-[#FDF8EB]0 text-white text-[10px] tabular-nums">
+                <span className="px-1.5 py-0.5 rounded bg-[#C07D18] text-white text-[10px] tabular-nums">
                   {cartCount}
                 </span>
               )}

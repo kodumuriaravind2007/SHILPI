@@ -21,6 +21,7 @@ import { OnboardingBanner } from '../components/ui/OnboardingBanner'
 import { EmptyState } from '../components/ui/EmptyState'
 import { LoadingSkeleton } from '../components/ui/LoadingSkeleton'
 import { formatINR, formatDateTime } from '../utils/api'
+import { DASHBOARD_I18N } from '../utils/i18n'
 import api from '../utils/api'
 
 const DEMO_PRICING = [
@@ -29,7 +30,14 @@ const DEMO_PRICING = [
 ]
 
 export default function DashboardPage() {
-  const { user, logout, completeOnboarding } = useAuthStore()
+  const { user, preferredLanguage, setLanguage, logout, completeOnboarding } = useAuthStore()
+  const lang = user?.language || preferredLanguage || 'en'
+  const T = DASHBOARD_I18N[lang] || DASHBOARD_I18N.en
+  const switchLang = async (code) => {
+    if (code === lang) return
+    await setLanguage(code)
+    toast.success(DASHBOARD_I18N[code]?.languageUpdated || 'Language updated')
+  }
   const [activeNav, setActiveNav] = useState('overview')
   const [selectedSiteId, setSelectedSiteId] = useState(null)
   const [selectedOrder, setSelectedOrder] = useState(null)
@@ -61,28 +69,28 @@ export default function DashboardPage() {
   const { data: stats, isLoading: statsLoading } = useQuery({
     queryKey: ['dashboard-stats', siteId],
     queryFn: () => api.get(`/dashboard/stats?site_id=${siteId}`).then(r => r.data),
-    enabled: !!siteId,
+    enabled: Boolean(siteId && user?.role === 'studio_owner'),
     refetchInterval: 15000,
   })
 
   const { data: changes = [], isLoading: changesLoading } = useQuery({
     queryKey: ['changes', siteId],
     queryFn: () => api.get(`/changes/site/${siteId}`).then(r => r.data),
-    enabled: !!siteId,
+    enabled: Boolean(siteId && user?.role === 'studio_owner'),
     refetchInterval: 15000,
   })
 
   const { data: activity = [], isLoading: activityLoading } = useQuery({
     queryKey: ['site-activity', siteId],
     queryFn: () => api.get(`/dashboard/activity?site_id=${siteId}`).then(r => r.data),
-    enabled: !!siteId,
+    enabled: Boolean(siteId && user?.role === 'studio_owner'),
     refetchInterval: 15000,
   })
 
   const { data: matOrders = [], isLoading: matOrdersLoading } = useQuery({
     queryKey: ['owner-materials-orders', siteId],
     queryFn: () => api.get(`/materials/orders?site_id=${siteId}`).then(r => r.data),
-    enabled: !!siteId,
+    enabled: Boolean(siteId && user?.role === 'studio_owner'),
     refetchInterval: 15000,
   })
 
@@ -185,10 +193,10 @@ export default function DashboardPage() {
   })
 
   const navItems = [
-    { id: 'overview', label: 'Performance', shortLabel: 'Overview', icon: BarChart3 },
-    { id: 'approvals', label: 'Change Orders', shortLabel: 'Orders', icon: ListChecks, badge: stats?.pending_approvals || 0 },
-    { id: 'materials', label: 'Materials', shortLabel: 'Materials', icon: Package, badge: matOrders.length },
-    { id: 'reports', label: 'Activity & Reports', shortLabel: 'Reports', icon: Activity },
+    { id: 'overview', label: T.navOverview, shortLabel: T.navOverviewShort, icon: BarChart3 },
+    { id: 'approvals', label: T.navOrders, shortLabel: T.navOrdersShort, icon: ListChecks, badge: stats?.pending_approvals || 0 },
+    { id: 'materials', label: T.navMaterials, shortLabel: T.navMaterialsShort, icon: Package, badge: matOrders.length },
+    { id: 'reports', label: T.navReports, shortLabel: T.navReportsShort, icon: Activity },
   ]
 
   return (
@@ -201,6 +209,8 @@ export default function DashboardPage() {
       navItems={navItems}
       activeNav={activeNav}
       onSelectNav={setActiveNav}
+      language={lang}
+      onChangeLanguage={switchLang}
       onOpenGuide={() => setShowGuide(true)}
       onLogout={logout}
       headerRight={
@@ -210,7 +220,7 @@ export default function DashboardPage() {
           aria-label="Refresh"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FBF3E4] border border-[#E8D8BD] text-xs font-semibold text-[#49372B] hover:bg-[#F3E3C3]"
         >
-          <RefreshCw size={13} /> Refresh
+          <RefreshCw size={13} /> {T.refresh}
         </button>
       }
     >
@@ -224,17 +234,17 @@ export default function DashboardPage() {
       <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h1 className="font-display font-extrabold text-2xl text-[#49372B] tracking-tight">
-            Studio Overview
+            {T.title}
           </h1>
           <p className="text-xs sm:text-sm text-[#816D60] mt-0.5">
-            Monitor additional work, homeowner approvals and work-start compliance.
+            {T.subtitle}
           </p>
         </div>
         {sitesLoading ? null : !siteId ? (
           <span className="text-xs text-red-700 font-semibold">No authorized studio sites assigned</span>
         ) : (
           <div className="text-xs text-[#816D60]">
-            Active Site: <strong className="text-[#49372B]">{siteName}</strong>
+            {T.activeSitePrefix} <strong className="text-[#49372B]">{siteName}</strong>
           </div>
         )}
       </div>
@@ -246,28 +256,28 @@ export default function DashboardPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <KpiCard
               icon={<ListChecks size={17} />}
-              label="Total Extras"
+              label={T.kpiTotal}
               value={statsLoading ? '—' : stats?.total_extras ?? 0}
-              sub={`${formatINR(stats?.total_value ?? 0)} quoted total`}
+              sub={`${formatINR(stats?.total_value ?? 0)}`}
             />
             <KpiCard
               icon={<Clock size={17} />}
-              label="Pending Approvals"
+              label={T.kpiPending}
               value={statsLoading ? '—' : stats?.pending_approvals ?? 0}
-              sub="awaiting homeowner decision"
+              sub={T.kpiPendingSub}
               tone={(stats?.pending_approvals ?? 0) > 0 ? 'warn' : 'default'}
             />
             <KpiCard
               icon={<PlayCircle size={17} />}
-              label="Started Extras"
+              label={T.kpiStarted}
               value={statsLoading ? '—' : startedCount}
-              sub={`${formatINR(stats?.approved_value ?? 0)} approved value`}
+              sub={`${formatINR(stats?.approved_value ?? 0)}`}
             />
             <KpiCard
               icon={<TrendingUp size={17} />}
-              label="Approved Before Work Began"
+              label={T.kpiApprovedPct}
               value={statsLoading ? '—' : startedCount === 0 ? '—' : `${pct}%`}
-              sub={startedCount === 0 ? 'No work started yet.' : `${stats?.approved_before_start_count ?? 0} of ${startedCount} started extras`}
+              sub={startedCount === 0 ? T.noWorkStarted : `${stats?.approved_before_start_count ?? 0} of ${startedCount} started extras`}
               tone={startedCount === 0 ? 'default' : pct >= 80 ? 'success' : pct >= 50 ? 'warn' : 'danger'}
             />
           </div>
@@ -277,7 +287,7 @@ export default function DashboardPage() {
             <div className="lg:col-span-5 space-y-5">
               <section className="studio-card p-5 bg-[#FFF8EA]">
                 <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide mb-4 flex items-center gap-1.5">
-                  <TrendingUp size={14} className="text-[#6B1D2A]" /> Approval Before Work Commenced
+                  <TrendingUp size={14} className="text-[#6B1D2A]" /> {T.ringTitle}
                 </h2>
 
                 <div className="flex items-center gap-5">
@@ -309,15 +319,15 @@ export default function DashboardPage() {
                     {startedCount > 0 ? (
                       <div className="mt-3 space-y-1.5 text-xs">
                         <div className="flex justify-between">
-                          <span className="text-[#816D60]">Approved before start</span>
+                          <span className="text-[#816D60]">{T.approvedBeforeStart}</span>
                           <span className="font-bold text-emerald-700 tabular-nums">{stats?.approved_before_start_count}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#816D60]">Started without prior approval</span>
+                          <span className="text-[#816D60]">{T.startedWithoutApproval}</span>
                           <span className="font-bold text-red-700 tabular-nums">{stats?.started_without_approval_count}</span>
                         </div>
                         <div className="flex justify-between pt-1.5 border-t border-[#E8D8BD]">
-                          <span className="text-[#816D60]">Materials orders placed</span>
+                          <span className="text-[#816D60]">{T.materialsOrdersPlaced}</span>
                           <span className="font-bold text-[#49372B] tabular-nums">{stats?.materials_orders_count ?? 0}</span>
                         </div>
                       </div>
@@ -333,7 +343,7 @@ export default function DashboardPage() {
               {/* Change Order Pipeline */}
               <section className="studio-card p-5 bg-[#FFF8EA] space-y-3">
                 <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
-                  Change Order Pipeline
+                  {T.pipelineTitle}
                 </h2>
                 <div className="space-y-2 text-xs">
                   {[
@@ -364,7 +374,7 @@ export default function DashboardPage() {
               <section className="studio-card p-5 bg-[#FFF8EA]">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-bold text-[#49372B] uppercase tracking-wide flex items-center gap-1.5">
-                    <IndianRupee size={14} className="text-[#6B1D2A]" /> Studio Pricing
+                    <IndianRupee size={14} className="text-[#6B1D2A]" /> {T.pricingTitle}
                   </h3>
                   <span className="px-2 py-0.5 rounded bg-[#FDF8EB] border border-[#F0D496] text-[10px] font-bold text-[#9A6210]">
                     Demo Plan Pricing
@@ -393,6 +403,7 @@ export default function DashboardPage() {
             {/* Right Column: Recent Change Orders Table + Recent Activity */}
             <div className="lg:col-span-7 space-y-5">
               <ChangeOrdersLedger
+                title={T.ledgerTitle}
                 changes={filteredChanges}
                 isLoading={changesLoading}
                 searchQuery={searchQuery}
@@ -404,7 +415,7 @@ export default function DashboardPage() {
 
               <section className="studio-card p-5 bg-[#FFF8EA] space-y-3">
                 <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
-                  Recent Site Activity
+                  {T.recentActivity}
                 </h2>
                 {activityLoading ? (
                   <LoadingSkeleton count={3} heightClass="h-12" gridClass="space-y-2" />
@@ -434,6 +445,7 @@ export default function DashboardPage() {
       {/* ================= VIEW 2: CHANGE ORDERS ================= */}
       {activeNav === 'approvals' && (
         <ChangeOrdersLedger
+          title={T.ledgerTitle}
           changes={filteredChanges}
           isLoading={changesLoading}
           searchQuery={searchQuery}
@@ -762,12 +774,12 @@ export default function DashboardPage() {
   )
 }
 
-function ChangeOrdersLedger({ changes, isLoading, searchQuery, setSearchQuery, statusFilter, setStatusFilter, onOpenOrder }) {
+function ChangeOrdersLedger({ title = 'Change Orders Ledger', changes, isLoading, searchQuery, setSearchQuery, statusFilter, setStatusFilter, onOpenOrder }) {
   return (
     <section className="studio-card p-5 bg-[#FFF8EA] space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
-          Change Orders Ledger ({changes.length})
+          {title} ({changes.length})
         </h2>
         <div className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-48">

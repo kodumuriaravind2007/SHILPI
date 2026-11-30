@@ -9,49 +9,14 @@ import toast from 'react-hot-toast'
 import { useAuthStore } from '../store/authStore'
 import { Logo } from '../components/ui/Logo'
 import { ArchitecturalHero3D } from '../components/ui/ArchitecturalHero3D'
+import { LanguageSelector } from '../components/ui/LanguageSelector'
+import { SHOWCASE_I18N } from '../utils/i18n'
 import { trackEvent } from '../utils/telemetry'
 
 const ROLE_CARDS = [
-  {
-    roleKey: 'supervisor',
-    title: 'Site Supervisor',
-    persona: 'Ravi Kumar · Site Lead',
-    desc: 'Capture site extras by voice in 4 languages, clarify ambiguous numbers, confirm exact read-backs, sync offline drafts, and mark cleared work starts.',
-    highlights: ['Voice & Manual Capture', 'Read-Back Confirmation', 'Work-Start Gate'],
-    icon: HardHat,
-    route: '/supervisor',
-  },
-  {
-    roleKey: 'homeowner',
-    title: 'Homeowner',
-    persona: 'Priya Sharma · Residence Owner',
-    desc: 'Inspect itemized change quotes & frozen approval history, approve/reject exact versions, configure custom carpentry, and shop studio materials.',
-    highlights: ['Exact Version Approval', 'Materials & Wardrobe Shop', 'Printable Record'],
-    icon: Home,
-    route: '/homeowner',
-  },
-  {
-    roleKey: 'studio_owner',
-    title: 'Studio Owner',
-    persona: 'Ananya Reddy · Principal Architect',
-    desc: 'Monitor Approved Before Work Began compliance live, inspect ledger & immutable snapshots, manage materials pricing/stock, and export backups.',
-    highlights: ['Live Compliance KPIs', 'Chronological Ledger', 'Catalogue & Backups'],
-    icon: BarChart3,
-    route: '/dashboard',
-  },
-]
-
-const WORKFLOW_STEPS = [
-  { num: '01', title: 'Capture the change', desc: 'Supervisor logs site extras by voice in English, Hindi, Telugu, or Tamil with mandatory digit confirmation.' },
-  { num: '02', title: 'Approve exact version', desc: 'Homeowner reviews scope, material separation, and price; any edit withdraws prior approval automatically.' },
-  { num: '03', title: 'Clear work commencement', desc: 'Work clearance authorizes the latest approved snapshot and updates studio compliance in real time.' },
-]
-
-const LANG_TAGS = [
-  { code: 'EN', label: 'English' },
-  { code: 'हिं', label: 'हिंदी' },
-  { code: 'తె', label: 'తెలుగు' },
-  { code: 'த', label: 'தமிழ்' },
+  { roleKey: 'supervisor', icon: HardHat, route: '/supervisor' },
+  { roleKey: 'homeowner', icon: Home, route: '/homeowner' },
+  { roleKey: 'studio_owner', icon: BarChart3, route: '/dashboard' },
 ]
 
 /**
@@ -60,7 +25,9 @@ const LANG_TAGS = [
  * never face a login barrier while all backend RBAC/API protections stay intact.
  */
 export default function LoginPage({ onReplayIntro }) {
-  const { ensureRoleSession } = useAuthStore()
+  const { ensureRoleSession, user, preferredLanguage, setLanguage } = useAuthStore()
+  const lang = user?.language || preferredLanguage || 'en'
+  const T = SHOWCASE_I18N[lang] || SHOWCASE_I18N.en
   const navigate = useNavigate()
   const [enteringRole, setEnteringRole] = useState(null)
 
@@ -71,7 +38,7 @@ export default function LoginPage({ onReplayIntro }) {
       trackEvent('judge_role_enter', { role: card.roleKey }, '/')
       navigate(card.route)
     } catch (err) {
-      toast.error(err.response?.data?.detail || `Could not open ${card.title} workspace`)
+      toast.error(err.response?.data?.detail || `Could not open ${card.roleKey} workspace`)
     } finally {
       setEnteringRole(null)
     }
@@ -89,23 +56,33 @@ export default function LoginPage({ onReplayIntro }) {
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Logo size="lg" showDescriptor />
-              {onReplayIntro && (
-                <button
-                  type="button"
-                  onClick={onReplayIntro}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF8EA] hover:bg-[#F3E3C3] border border-[#E8D8BD] text-xs font-semibold text-[#49372B] transition-colors"
-                >
-                  <PlayCircle size={14} className="text-[#6B1D2A]" /> Replay Intro
-                </button>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                <LanguageSelector
+                  value={lang}
+                  onChange={(code) => {
+                    setLanguage(code)
+                    toast.success({ en: 'Language: English', hi: 'भाषा: हिंदी', te: 'భాష: తెలుగు', ta: 'மொழி: தமிழ்' }[code] || 'Language updated')
+                  }}
+                  compact
+                />
+                {onReplayIntro && (
+                  <button
+                    type="button"
+                    onClick={onReplayIntro}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF8EA] hover:bg-[#F3E3C3] border border-[#E8D8BD] text-xs font-semibold text-[#49372B] transition-colors"
+                  >
+                    <PlayCircle size={14} className="text-[#6B1D2A]" /> {T.replayIntro}
+                  </button>
+                )}
+              </div>
             </div>
 
             <div>
               <h1 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-[#49372B] leading-tight">
-                Bring Every Site Change Under Control.
+                {T.headline}
               </h1>
               <p className="text-[#816D60] text-sm sm:text-base mt-2.5 max-w-2xl leading-relaxed">
-                Voice-first construction change-order pricing, exact version homeowner approvals, and execution clearance for Indian interior-design studios.
+                {T.subtitle}
               </p>
             </div>
 
@@ -113,11 +90,11 @@ export default function LoginPage({ onReplayIntro }) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-xs font-bold text-[#49372B] shadow-xs">
                 <MapPin size={13} className="text-[#6B1D2A]" />
-                Demo Residence: Banjara Hills 3BHK
+                {T.demoResidence}
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-xs font-semibold text-[#816D60]">
                 <Globe2 size={13} className="text-[#C07D18]" />
-                {LANG_TAGS.map(l => `${l.code} · ${l.label}`).join(' · ')}
+                EN · हिंदी · తెలుగు · தமிழ்
               </span>
             </div>
 
@@ -126,7 +103,7 @@ export default function LoginPage({ onReplayIntro }) {
 
             {/* 3-Step Controlled Workflow */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {WORKFLOW_STEPS.map(step => (
+              {T.steps.map(step => (
                 <div key={step.num} className="studio-card p-4 bg-[#FFF8EA]">
                   <span className="text-xs font-extrabold font-display text-[#9A6210] tracking-wider">
                     {step.num}
@@ -153,13 +130,13 @@ export default function LoginPage({ onReplayIntro }) {
               <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#E8D8BD]">
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F3E3C3] border border-[#C07D18]/40 text-[10px] font-extrabold uppercase tracking-wider text-[#6B1D2A] mb-1.5">
-                    <ShieldCheck size={11} className="text-[#C07D18]" /> Open Evaluation Mode
+                    <ShieldCheck size={11} className="text-[#C07D18]" /> {T.openMode}
                   </span>
                   <h2 className="font-display font-extrabold text-xl text-[#49372B]">
-                    Choose a Role Workspace
+                    {T.chooseTitle}
                   </h2>
                   <p className="text-xs text-[#816D60] mt-0.5">
-                    No sign-in needed — click any role below to inspect the live workflow or switch roles anytime from the header.
+                    {T.chooseSubtitle}
                   </p>
                 </div>
               </div>
@@ -168,6 +145,7 @@ export default function LoginPage({ onReplayIntro }) {
                 {ROLE_CARDS.map((card, idx) => {
                   const Icon = card.icon
                   const isBusy = enteringRole === card.roleKey
+                  const roleText = T.roles[card.roleKey] || T.roles.supervisor
                   return (
                     <motion.button
                       key={card.roleKey}
@@ -192,29 +170,29 @@ export default function LoginPage({ onReplayIntro }) {
                           </div>
                           <div className="min-w-0">
                             <h3 className="font-display font-extrabold text-base text-[#49372B] group-hover:text-[#6B1D2A] transition-colors">
-                              {card.title}
+                              {roleText.title}
                             </h3>
                             <p className="text-[11px] font-semibold text-[#816D60]">
-                              {card.persona}
+                              {roleText.persona}
                             </p>
                           </div>
                         </div>
 
                         <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#6B1D2A] group-hover:bg-[#521520] text-[#FFF8EA] text-xs font-bold shrink-0 shadow-xs">
                           {isBusy ? (
-                            <><Loader2 size={13} className="animate-spin" /> Opening</>
+                            <><Loader2 size={13} className="animate-spin" /> {T.openingBtn}</>
                           ) : (
-                            <>Open <ArrowRight size={13} /></>
+                            <>{T.openBtn.replace(' →', '')} <ArrowRight size={13} /></>
                           )}
                         </span>
                       </div>
 
                       <p className="text-xs text-[#49372B]/85 mt-2.5 leading-relaxed">
-                        {card.desc}
+                        {roleText.desc}
                       </p>
 
                       <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2.5 border-t border-[#E8D8BD]">
-                        {card.highlights.map(h => (
+                        {roleText.highlights.map(h => (
                           <span
                             key={h}
                             className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FFF8EA] border border-[#E8D8BD] text-[10px] font-semibold text-[#49372B]"

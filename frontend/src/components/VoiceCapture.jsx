@@ -11,6 +11,7 @@ import { useDraftStore } from '../store/draftStore'
 import { NumPad, DropdownPad } from './NumPad'
 import CarpentryConfigurator from './CarpentryConfigurator'
 import { formatINR, digitByDigit, digitArray, makeRequestId } from '../utils/api'
+import { VOICE_UI_I18N } from '../utils/i18n'
 import { trackEvent } from '../utils/telemetry'
 import api from '../utils/api'
 
@@ -75,6 +76,7 @@ export default function VoiceCapture({
   onClearParent,
 }) {
   const { activeDraft, saveActiveDraft, clearActiveDraft, enqueueConfirmedSend, hydrated } = useDraftStore()
+  const V = VOICE_UI_I18N[language] || VOICE_UI_I18N.en
 
   const [stage, setStage] = useState(VOICE_STAGE.IDLE)
   const [clientRequestId, setClientRequestId] = useState(() => makeRequestId())
@@ -175,27 +177,21 @@ export default function VoiceCapture({
   }
 
   const promptForMissing = useCallback((f, langCode) => {
+    const tUi = VOICE_UI_I18N[langCode] || VOICE_UI_I18N.en
     const missing = nextMissingField(f)
     if (missing === 'total_price') {
       const qtyTxt = f.quantity === 2 ? 'two ' : f.quantity ? `${f.quantity} ` : ''
-      const q =
-        langCode === 'hi'
-          ? `${qtyTxt}${f.item} (${f.room}) ka daam kitna hai?`
-          : langCode === 'te'
-          ? `${qtyTxt}${f.item} (${f.room}) dhara entha?`
-          : langCode === 'ta'
-          ? `${qtyTxt}${f.item} (${f.room}) vilai yevvalavu?`
-          : `What is the total price for ${qtyTxt}${f.item} in the ${f.room}?`
+      const q = tUi.missingPrompts.price(qtyTxt, f.item, f.room)
       setAssistantPrompt(q)
       setStage(VOICE_STAGE.ASKING_MISSING)
       speak(q, langCode)
     } else if (missing === 'item') {
-      const q = 'Which item should be added or changed?'
+      const q = tUi.missingPrompts.item
       setAssistantPrompt(q)
       setStage(VOICE_STAGE.ASKING_MISSING)
       speak(q, langCode)
     } else if (missing === 'room') {
-      const q = `Which room is the ${f.item} for?`
+      const q = tUi.missingPrompts.room(f.item)
       setAssistantPrompt(q)
       setStage(VOICE_STAGE.ASKING_MISSING)
       speak(q, langCode)
@@ -240,7 +236,7 @@ export default function VoiceCapture({
         room: prev.room || 'confirmed',
         total_price: prev.total_price || 'confirmed',
       }))
-      setAssistantPrompt('Review the read-back summary and confirm to send to homeowner')
+      setAssistantPrompt(V.reviewReady)
       setStage(VOICE_STAGE.CONFIRMING)
       if (!ttsUnavailableForLang && data.speech_text) {
         await speak(data.speech_text, langCode)
@@ -250,7 +246,7 @@ export default function VoiceCapture({
       setReadbackText(fallbackText)
       setStage(VOICE_STAGE.CONFIRMING)
     }
-  }, [language, promptForMissing, speak, ttsUnavailableForLang])
+  }, [language, promptForMissing, speak, ttsUnavailableForLang, V.reviewReady])
 
   const resetForm = useCallback((clearStorage = true, targetStage = VOICE_STAGE.IDLE) => {
     setStage(targetStage)
@@ -447,8 +443,16 @@ export default function VoiceCapture({
         readback_preview,
       } = r.data
 
-      const activeLang = detected_language || language
-      if (detected_language && detected_language !== language) {
+      const hasNativeScript = Array.from(cleaned).some(ch => {
+        const cp = ch.codePointAt(0)
+        return cp >= 0x0900 && cp <= 0x0BFF
+      })
+      const shouldAutoSwitch =
+        detected_language &&
+        detected_language !== language &&
+        (language === 'en' || hasNativeScript)
+      const activeLang = shouldAutoSwitch ? detected_language : language
+      if (shouldAutoSwitch) {
         onLanguageDetected?.(detected_language)
       }
 
@@ -517,10 +521,10 @@ export default function VoiceCapture({
   const samples = SAMPLE_STEPS[language] || SAMPLE_STEPS.en
   const nextSample =
     stage === VOICE_STAGE.CONFIRMING
-      ? { label: `Try sample: "${samples.confirm}"`, text: samples.confirm }
+      ? { label: `${V.trySamplePrefix} "${samples.confirm}"`, text: samples.confirm }
       : stage === VOICE_STAGE.ASKING_MISSING && !fields.total_price
-      ? { label: `Try sample: "${samples.price}"`, text: samples.price }
-      : { label: `Try sample: "${samples.initial}"`, text: samples.initial }
+      ? { label: `${V.trySamplePrefix} "${samples.price}"`, text: samples.price }
+      : { label: `${V.trySamplePrefix} "${samples.initial}"`, text: samples.initial }
 
   const isListening = status === 'listening'
   const isProcessing = status === 'processing'
@@ -528,24 +532,24 @@ export default function VoiceCapture({
 
   // Visual voice state pill label
   const stateLabel = isListening
-    ? (speechDetected ? 'Listening · Voice detected' : 'Listening…')
+    ? (speechDetected ? V.states.listeningVoice : V.states.listening)
     : isProcessing
-    ? 'Processing speech…'
+    ? V.states.processing
     : !isOnline
-    ? 'Offline Mode'
+    ? V.states.offline
     : micError || noiseWarning
-    ? 'Attention Needed'
+    ? V.states.attention
     : stage === VOICE_STAGE.ASKING_MISSING
-    ? 'Missing Information'
+    ? V.states.asking_missing
     : stage === VOICE_STAGE.AMBIGUOUS_PAIR
-    ? 'Clarification Required'
+    ? V.states.ambiguous_pair
     : stage === VOICE_STAGE.EDITING
-    ? 'Review & Edit'
+    ? V.states.editing
     : stage === VOICE_STAGE.CONFIRMING
-    ? 'Read-Back Ready'
+    ? V.states.confirming
     : stage === VOICE_STAGE.SUBMITTED
-    ? 'Submitted'
-    : 'Ready'
+    ? V.states.submitted
+    : V.states.idle
 
   return (
     <div className="flex flex-col gap-3.5">
@@ -583,7 +587,7 @@ export default function VoiceCapture({
           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F3E3C3] hover:bg-[#E8D8BD] border border-[#E8D8BD] text-xs font-semibold text-[#49372B]"
         >
           <Layers size={13} className="text-[#6B1D2A]" />
-          {fields.specs ? 'Edit Carpentry Specs' : '+ Carpentry Specs'}
+          {fields.specs ? V.buildSpecs : V.buildSpecs}
         </button>
       </div>
 
@@ -775,32 +779,32 @@ export default function VoiceCapture({
         <div className="space-y-2">
           <div className="grid grid-cols-2 gap-2">
             <ChipField
-              label="Item"
+              label={V.fields.item}
               value={fields.item}
               source={fieldSources.item}
               onEdit={() => openFallbackForField('item')}
             />
             <ChipField
-              label="Quantity"
+              label={V.fields.quantity}
               value={fields.quantity != null ? `×${fields.quantity}` : null}
               source={fieldSources.quantity}
               onEdit={() => openFallbackForField('quantity')}
             />
             <ChipField
-              label="Room"
+              label={V.fields.room}
               value={fields.room}
               source={fieldSources.room}
               onEdit={() => openFallbackForField('room')}
             />
             <ChipField
-              label="Finish"
+              label={V.fields.finish}
               value={fields.finish}
               source={fieldSources.finish}
               placeholder="optional"
               onEdit={() => openFallbackForField('finish')}
             />
             <ChipField
-              label="Total Quoted Price"
+              label={V.fields.total_price}
               value={fields.total_price != null ? formatINR(fields.total_price) : null}
               source={fieldSources.total_price}
               onEdit={() => openFallbackForField('total_price')}
@@ -880,7 +884,7 @@ export default function VoiceCapture({
           >
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] text-[#6B1D2A] font-bold uppercase tracking-wide flex items-center gap-1.5">
-                <Volume2 size={14} /> {isSpeaking ? 'Reading aloud…' : 'Read-Back Confirmation'}
+                <Volume2 size={14} /> {isSpeaking ? '…' : V.confirmedReadback}
               </span>
               {!isOnline && (
                 <span className="text-[11px] text-amber-800 flex items-center gap-1 font-semibold">
@@ -922,7 +926,7 @@ export default function VoiceCapture({
                 onClick={() => { setStage(VOICE_STAGE.EDITING); setReadbackText('') }}
                 className="tap-target rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] hover:bg-[#F3E3C3] text-[#49372B] font-semibold text-sm flex items-center justify-center gap-1.5"
               >
-                <Edit3 size={15} /> Edit Details
+                <Edit3 size={15} /> {V.changeBtn}
               </button>
               <button
                 type="button"
@@ -931,7 +935,7 @@ export default function VoiceCapture({
                 className="tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-action disabled:opacity-50"
               >
                 {submitting ? <Loader2 size={16} className="animate-spin" /> : <Check size={17} />}
-                {isOnline ? 'Confirm & Send to Homeowner' : 'Confirm (Queue Offline)'}
+                {isOnline ? V.confirmSendBtn : 'Confirm (Queue Offline)'}
               </button>
             </div>
           </motion.div>
@@ -944,7 +948,7 @@ export default function VoiceCapture({
           onClick={() => triggerReadback(fields, language, true)}
           className="tap-target w-full rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action"
         >
-          <Volume2 size={17} /> Review Read-Back & Confirm
+          <Volume2 size={17} /> {V.reviewItem}
         </button>
       )}
 
@@ -998,14 +1002,14 @@ export default function VoiceCapture({
 
           <p className="text-sm font-bold text-[#49372B] text-center">
             {isSpeaking
-              ? 'Speaking… microphone paused'
+              ? V.speakingPaused
               : isListening
-              ? (speechDetected ? 'Hearing speech… tap to stop' : 'Listening… speak clearly')
+              ? (speechDetected ? V.hearingSpeech : V.listeningClear)
               : micError
-              ? 'Tap mic to retry or enter manually'
+              ? V.tapRetry
               : stage === VOICE_STAGE.CONFIRMING
-              ? 'Tap to say "Confirm" or "Change"'
-              : 'Tap to Speak'}
+              ? V.tapConfirmOrChange
+              : V.tapToSpeak}
           </p>
 
           {/* Manual Command Backup */}
@@ -1023,10 +1027,8 @@ export default function VoiceCapture({
               }}
               placeholder={
                 stage === VOICE_STAGE.CONFIRMING
-                  ? 'Type "confirm" or "change"…'
-                  : stage === VOICE_STAGE.ASKING_MISSING
-                  ? 'Type missing value (e.g. "Aath hazaar")…'
-                  : 'Manual entry (e.g. "Add two drawers in guest bedroom")…'
+                  ? V.tapConfirmOrChange
+                  : V.manualPlaceholder
               }
               disabled={isSpeaking}
               className="flex-1 h-10 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] px-3 text-xs text-[#49372B] placeholder:text-[#816D60]"
@@ -1041,7 +1043,7 @@ export default function VoiceCapture({
               disabled={isSpeaking || !manualCommandText.trim()}
               className="h-10 px-4 rounded-lg bg-[#49372B] hover:bg-[#521520] text-white text-xs font-bold disabled:opacity-40"
             >
-              Enter
+              {V.applyBtn}
             </button>
           </div>
 

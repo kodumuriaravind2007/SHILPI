@@ -693,6 +693,7 @@ async def synthesize_speech_female_neural(text: str, language: str = "en") -> Op
       - Tamil:           ta-IN-PallaviNeural
     """
     try:
+        import asyncio
         import edge_tts
         voice_map = {
             "en": "en-IN-NeerjaNeural",
@@ -703,9 +704,13 @@ async def synthesize_speech_female_neural(text: str, language: str = "en") -> Op
         voice = voice_map.get(language, "en-IN-NeerjaNeural")
         comm = edge_tts.Communicate(text, voice, rate="+4%")
         audio_buf = bytearray()
-        async for chunk in comm.stream():
-            if chunk.get("type") == "audio":
-                audio_buf.extend(chunk["data"])
+
+        async def _collect():
+            async for chunk in comm.stream():
+                if chunk.get("type") == "audio":
+                    audio_buf.extend(chunk["data"])
+
+        await asyncio.wait_for(_collect(), timeout=6.0)
         return bytes(audio_buf) if audio_buf else None
     except Exception as e:
         logger.warning(f"edge-tts fallback unavailable: {e}")
