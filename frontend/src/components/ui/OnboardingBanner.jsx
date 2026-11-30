@@ -23,16 +23,16 @@ export function OnboardingBanner({ role, visible, onDismiss }) {
   const steps = ROLE_GUIDE[role] || ROLE_GUIDE.homeowner
 
   return (
-    <div className="studio-card p-4 bg-forest-50/70 border-forest-200 mb-5">
+    <div className="studio-card p-4 bg-[#F3E3C3]/65 border-[#E8D8BD] mb-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-forest-700">
+          <p className="text-xs font-bold uppercase tracking-wide text-[#6B1D2A]">
             Quick Workspace Guide
           </p>
           <ul className="mt-2 space-y-1.5">
             {steps.map((s, i) => (
-              <li key={i} className="text-xs text-charcoal flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-forest-500 shrink-0 mt-0.5" />
+              <li key={i} className="text-xs text-[#49372B] flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-[#6B1D2A] shrink-0 mt-0.5" />
                 <span>{s}</span>
               </li>
             ))}
@@ -42,7 +42,7 @@ export function OnboardingBanner({ role, visible, onDismiss }) {
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss guide"
-          className="p-1.5 rounded-lg text-slateMuted hover:text-charcoal hover:bg-white"
+          className="p-1.5 rounded-lg text-[#816D60] hover:text-[#49372B] hover:bg-[#FFF8EA] transition-colors"
         >
           <X size={16} />
         </button>

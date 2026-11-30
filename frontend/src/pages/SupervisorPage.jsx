@@ -460,19 +460,27 @@ export default function SupervisorPage() {
       />
 
       {/* Page Heading */}
-      <div className="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="mb-5 studio-card p-4 sm:p-5 bg-[#FFF8EA] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display font-extrabold text-2xl text-charcoal tracking-tight">
-            Site Workspace
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F3E3C3] border border-[#E8D8BD] text-[10px] font-bold uppercase tracking-wider text-[#6B1D2A]">
+              Project · {siteName || 'Banjara Hills 3BHK'}
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-800">
+              Voice &amp; Site Ledger Active
+            </span>
+          </div>
+          <h1 className="font-display font-extrabold text-2xl text-[#49372B] tracking-tight">
+            Site Supervisor Workspace
           </h1>
-          <p className="text-xs sm:text-sm text-slateMuted mt-0.5">
-            Capture and manage additional work at your project.
+          <p className="text-xs sm:text-sm text-[#816D60] mt-0.5">
+            Capture voice instructions, clarify pricing ambiguities, and track work-start clearance for <strong className="text-[#49372B]">{user?.name || 'Site Supervisor'}</strong>.
           </p>
         </div>
         <button
           type="button"
           onClick={() => qc.invalidateQueries({ queryKey: ['changes', siteId] })}
-          className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#E3E5DF] hover:bg-[#FAF9F6] text-xs font-semibold text-charcoal"
+          className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FBF3E4] border border-[#E8D8BD] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B] transition-colors shrink-0"
         >
           <RefreshCw size={13} /> Refresh Ledger
         </button>
@@ -484,13 +492,13 @@ export default function SupervisorPage() {
         {(activeNav === 'workspace' || activeNav === 'drafts') && (
           <div className={clsx('space-y-5', activeNav === 'drafts' ? 'lg:col-span-5' : 'lg:col-span-5 lg:sticky lg:top-20')}>
             {activeNav === 'workspace' && (
-              <section className="studio-card p-5 bg-white">
+              <section className="studio-card p-5 bg-[#FFF8EA]">
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <h2 className="font-display font-bold text-base text-charcoal">
+                    <h2 className="font-display font-bold text-base text-[#49372B]">
                       New Change Order
                     </h2>
-                    <p className="text-xs text-slateMuted">Speak or type extra work details & price</p>
+                    <p className="text-xs text-[#816D60]">Speak or type extra work details & price</p>
                   </div>
                 </div>
                 <VoiceCapture
@@ -510,11 +518,11 @@ export default function SupervisorPage() {
 
             {/* Offline Queue & Private Drafts Panel */}
             {(offlineQueue.length > 0 || activeDraft || activeNav === 'drafts') && (
-              <section className="studio-card p-4 bg-white space-y-4">
+              <section className="studio-card p-4 bg-[#FFF8EA] space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <WifiOff size={15} className="text-forest-500" />
-                    <h2 className="text-xs font-bold uppercase tracking-wide text-charcoal">
+                    <WifiOff size={15} className="text-[#6B1D2A]" />
+                    <h2 className="text-xs font-bold uppercase tracking-wide text-[#49372B]">
                       Offline Sync & Local Drafts
                     </h2>
                   </div>
@@ -523,7 +531,7 @@ export default function SupervisorPage() {
                       type="button"
                       onClick={() => syncOfflineQueue()}
                       disabled={syncing}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white text-xs font-bold disabled:opacity-50"
                     >
                       <CloudUpload size={13} /> {syncing ? 'Syncing…' : 'Sync All'}
                     </button>
@@ -532,14 +540,14 @@ export default function SupervisorPage() {
 
                 {/* Unconfirmed Private Draft (visually separated from confirmed queue) */}
                 {activeDraft && activeDraft.fields && (activeDraft.fields.item || activeDraft.fields.room || activeDraft.fields.total_price) && (
-                  <div className="bg-[#FAF9F6] border border-dashed border-[#C8CDC8] rounded-lg p-3 space-y-1.5">
+                  <div className="bg-[#FBF3E4] border border-dashed border-[#E8D8BD] rounded-lg p-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-slateMuted uppercase">Unconfirmed Private Draft</span>
+                      <span className="text-[11px] font-bold text-[#816D60] uppercase">Unconfirmed Private Draft</span>
                       <span className="px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-[10px] font-bold text-neutral-700">
                         Device Only
                       </span>
                     </div>
-                    <p className="text-xs font-bold text-charcoal capitalize">
+                    <p className="text-xs font-bold text-[#49372B] capitalize">
                       {activeDraft.fields.item || 'Draft item'} · {activeDraft.fields.room || 'No room'}
                       {activeDraft.fields.total_price ? ` · ${formatINR(activeDraft.fields.total_price)}` : ''}
                     </p>
@@ -547,7 +555,7 @@ export default function SupervisorPage() {
                       <button
                         type="button"
                         onClick={() => setActiveNav('workspace')}
-                        className="text-xs font-semibold text-forest-600 hover:underline"
+                        className="text-xs font-semibold text-[#6B1D2A] hover:underline"
                       >
                         Resume editing
                       </button>
@@ -564,16 +572,16 @@ export default function SupervisorPage() {
 
                 {/* Confirmed Queued Submissions */}
                 {offlineQueue.length === 0 ? (
-                  <p className="text-xs text-slateMuted">No confirmed items waiting in the sync queue.</p>
+                  <p className="text-xs text-[#816D60]">No confirmed items waiting in the sync queue.</p>
                 ) : (
                   <div className="space-y-2.5">
                     {offlineQueue.map(q => (
-                      <div key={q.client_request_id} className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl p-3 space-y-2">
+                      <div key={q.client_request_id} className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl p-3 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <span className="font-bold text-sm text-charcoal capitalize">{q.item}</span>
-                            <span className="text-xs text-slateMuted ml-1.5">×{q.quantity} · {q.room}</span>
-                            <p className="text-[11px] text-slateMuted mt-0.5">
+                            <span className="font-bold text-sm text-[#49372B] capitalize">{q.item}</span>
+                            <span className="text-xs text-[#816D60] ml-1.5">×{q.quantity} · {q.room}</span>
+                            <p className="text-[11px] text-[#816D60] mt-0.5">
                               Modified {formatDateTime(q.queuedAt)}
                             </p>
                           </div>
@@ -582,7 +590,7 @@ export default function SupervisorPage() {
                               ? 'bg-red-50 text-red-700 border border-red-200'
                               : q.syncStatus === 'partial_created'
                               ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                              : 'bg-forest-50 text-forest-700 border border-forest-200'
+                              : 'bg-[#FDF3F4] text-[#6B1D2A] border border-[#E8D8BD]'
                           }`}>
                             {q.syncStatus === 'partial_created' ? 'Partial — Retry Send' : q.syncStatus || 'Queued'}
                           </span>
@@ -595,14 +603,14 @@ export default function SupervisorPage() {
                         )}
 
                         <div className="flex items-center justify-between gap-2 pt-1">
-                          <span className="font-bold text-charcoal tabular-nums">{formatINR(q.total_price)}</span>
+                          <span className="font-bold text-[#49372B] tabular-nums">{formatINR(q.total_price)}</span>
                           <div className="flex items-center gap-1.5">
                             {isOnline && (
                               <button
                                 type="button"
                                 onClick={() => syncOfflineQueue(q.client_request_id)}
                                 disabled={syncing}
-                                className="px-2.5 py-1.5 rounded-lg bg-forest-500 text-white text-xs font-semibold"
+                                className="px-2.5 py-1.5 rounded-lg bg-[#6B1D2A] text-white text-xs font-semibold"
                               >
                                 Retry
                               </button>
@@ -610,7 +618,7 @@ export default function SupervisorPage() {
                             <button
                               type="button"
                               onClick={() => handleEditQueuedItem(q)}
-                              className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E3E5DF] text-xs font-semibold text-charcoal"
+                              className="px-2.5 py-1.5 rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-xs font-semibold text-[#49372B]"
                             >
                               Edit
                             </button>
@@ -640,7 +648,7 @@ export default function SupervisorPage() {
             clientRequests.length > 0 ? (
               <section>
                 <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-xs font-bold text-brass-700 uppercase tracking-wide">
+                  <h2 className="text-xs font-bold text-[#9A6210] uppercase tracking-wide">
                     Incoming Client Requests ({clientRequests.length})
                   </h2>
                 </div>
@@ -648,29 +656,29 @@ export default function SupervisorPage() {
                   {clientRequests.map(req => {
                     const isInstallLink = Boolean(req.linked_materials_order_number || req.specs?.installation_only)
                     return (
-                      <div key={req.id} className="studio-card border-brass-200 p-4 flex flex-col sm:flex-row gap-4 bg-white">
+                      <div key={req.id} className="studio-card border-[#F0D496] p-4 flex flex-col sm:flex-row gap-4 bg-[#FFF8EA]">
                         {req.specs?.photo_url && (
                           <img
                             src={req.specs.photo_url}
                             alt={req.item}
-                            className="w-full sm:w-28 h-28 rounded-lg object-cover border border-[#E3E5DF] shrink-0 bg-[#F5F5F0]"
+                            className="w-full sm:w-28 h-28 rounded-lg object-cover border border-[#E8D8BD] shrink-0 bg-[#F3E3C3]"
                           />
                         )}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2 flex-wrap">
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-xs font-bold text-slateMuted">#CO-{req.id}</span>
+                                <span className="text-xs font-bold text-[#816D60]">#CO-{req.id}</span>
                                 {isInstallLink && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-brass-50 border border-brass-200 text-brass-700 text-[11px] font-bold">
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FDF8EB] border border-[#F0D496] text-[#9A6210] text-[11px] font-bold">
                                     <Package size={11} /> Linked to {req.linked_materials_order_number || req.specs?.materials_order_number}
                                   </span>
                                 )}
                               </div>
-                              <h3 className="font-display font-bold text-base text-charcoal capitalize mt-0.5">
+                              <h3 className="font-display font-bold text-base text-[#49372B] capitalize mt-0.5">
                                 {req.quantity}× {req.item} ({req.room})
                               </h3>
-                              <p className="text-xs text-slateMuted mt-0.5">
+                              <p className="text-xs text-[#816D60] mt-0.5">
                                 Requested by {req.homeowner_name || 'Homeowner'}
                               </p>
                             </div>
@@ -682,11 +690,11 @@ export default function SupervisorPage() {
                           </div>
 
                           {isInstallLink && Array.isArray(req.specs?.ordered_materials) && (
-                            <div className="mt-2.5 bg-brass-50/70 border border-brass-200 rounded-lg p-3 text-xs space-y-1.5">
-                              <p className="font-bold text-charcoal">
+                            <div className="mt-2.5 bg-[#FDF8EB] border border-[#F0D496] rounded-lg p-3 text-xs space-y-1.5">
+                              <p className="font-bold text-[#49372B]">
                                 Materials Already Ordered Separately ({formatINR(req.specs.materials_total)}) — Quote Installation / Labour Only:
                               </p>
-                              <ul className="space-y-0.5 text-slateMuted">
+                              <ul className="space-y-0.5 text-[#816D60]">
                                 {req.specs.ordered_materials.map((m, idx) => (
                                   <li key={idx}>• {m.quantity}× {m.product_name} ({m.selling_unit})</li>
                                 ))}
@@ -695,11 +703,11 @@ export default function SupervisorPage() {
                           )}
 
                           {!isInstallLink && req.specs && (
-                            <div className="mt-2.5 bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg p-2.5 text-xs text-slateMuted grid grid-cols-2 gap-1">
-                              {req.specs.shape && <span><strong className="text-charcoal">Shape:</strong> {req.specs.shape}</span>}
-                              {req.specs.wood_type && <span><strong className="text-charcoal">Wood:</strong> {req.specs.wood_type}</span>}
-                              {req.specs.coating && <span><strong className="text-charcoal">Coating:</strong> {req.specs.coating}</span>}
-                              {req.specs.metal_type && <span><strong className="text-charcoal">Metal:</strong> {req.specs.metal_type}</span>}
+                            <div className="mt-2.5 bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg p-2.5 text-xs text-[#816D60] grid grid-cols-2 gap-1">
+                              {req.specs.shape && <span><strong className="text-[#49372B]">Shape:</strong> {req.specs.shape}</span>}
+                              {req.specs.wood_type && <span><strong className="text-[#49372B]">Wood:</strong> {req.specs.wood_type}</span>}
+                              {req.specs.coating && <span><strong className="text-[#49372B]">Coating:</strong> {req.specs.coating}</span>}
+                              {req.specs.metal_type && <span><strong className="text-[#49372B]">Metal:</strong> {req.specs.metal_type}</span>}
                             </div>
                           )}
 
@@ -707,14 +715,14 @@ export default function SupervisorPage() {
                             <button
                               type="button"
                               onClick={() => openDetail(req, true)}
-                              className="px-4 py-2 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold flex items-center gap-1.5"
+                              className="px-4 py-2 rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white text-xs font-bold flex items-center gap-1.5"
                             >
                               <CheckCircle size={14} /> {isInstallLink ? 'Set Installation Quote' : 'Accept & Set Price'}
                             </button>
                             <button
                               type="button"
                               onClick={() => handleDeclineRequest(req)}
-                              className="px-4 py-2 rounded-lg bg-white hover:bg-red-50 border border-[#E3E5DF] text-red-700 text-xs font-semibold flex items-center gap-1.5"
+                              className="px-4 py-2 rounded-lg bg-[#FFF8EA] hover:bg-red-50 border border-[#E8D8BD] text-red-700 text-xs font-semibold flex items-center gap-1.5"
                             >
                               <XCircle size={14} /> Decline
                             </button>
@@ -738,17 +746,17 @@ export default function SupervisorPage() {
           {(activeNav === 'workspace' || activeNav === 'orders') && (
             <section className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <h2 className="text-xs font-bold text-slateMuted uppercase tracking-wide">
+                <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
                   Recent Change Orders ({filteredOrders.length})
                 </h2>
                 <div className="relative w-full sm:w-56">
-                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slateMuted" />
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#816D60]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
                     placeholder="Search item, room, #CO..."
-                    className="w-full h-9 pl-8 pr-3 rounded-lg border border-[#E3E5DF] bg-white text-xs text-charcoal placeholder:text-slateMuted"
+                    className="w-full h-9 pl-8 pr-3 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] text-xs text-[#49372B] placeholder:text-[#816D60]"
                   />
                 </div>
               </div>
@@ -762,8 +770,8 @@ export default function SupervisorPage() {
                     onClick={() => setStatusFilter(f.id)}
                     className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                       statusFilter === f.id
-                        ? 'bg-forest-500 border-forest-500 text-white'
-                        : 'bg-white border-[#E3E5DF] text-slateMuted hover:text-charcoal'
+                        ? 'bg-[#6B1D2A] border-[#6B1D2A] text-white'
+                        : 'bg-[#FFF8EA] border-[#E8D8BD] text-[#816D60] hover:text-[#49372B]'
                     }`}
                   >
                     {f.label}
@@ -798,7 +806,7 @@ export default function SupervisorPage() {
         title={selectedChange ? `${selectedChange.item}` : ''}
         subtitle={selectedChange ? `#CO-${selectedChange.id} · ${selectedChange.room} · ×${selectedChange.quantity}` : ''}
         headerBadge={selectedChange && (
-          <span className="px-2 py-0.5 rounded bg-[#F5F5F0] border border-[#E3E5DF] text-xs font-bold tabular-nums">
+          <span className="px-2 py-0.5 rounded bg-[#F3E3C3] border border-[#E8D8BD] text-xs font-bold tabular-nums">
             v{selectedChange.version}
           </span>
         )}
@@ -807,14 +815,14 @@ export default function SupervisorPage() {
             <button
               type="button"
               onClick={() => setPrintableOrder(selectedChange)}
-              className="px-3.5 py-2.5 rounded-lg border border-[#E3E5DF] bg-white hover:bg-[#F5F5F0] text-xs font-semibold text-charcoal inline-flex items-center gap-1.5"
+              className="px-3.5 py-2.5 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B] inline-flex items-center gap-1.5"
             >
               <Printer size={14} /> Print / Save PDF
             </button>
             <button
               type="button"
               onClick={() => setSelectedChange(null)}
-              className="px-5 py-2.5 rounded-lg bg-charcoal text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-lg bg-[#49372B] hover:bg-[#521520] text-white text-xs font-bold"
             >
               Done
             </button>
@@ -829,7 +837,7 @@ export default function SupervisorPage() {
                 requestedByRole={selectedChange.requested_by_role}
                 totalPrice={selectedChange.total_price}
               />
-              <span className="text-xs text-slateMuted">
+              <span className="text-xs text-[#816D60]">
                 Updated {formatDateTime(selectedChange.updated_at)}
               </span>
             </div>
@@ -838,12 +846,12 @@ export default function SupervisorPage() {
 
             {/* Linked Materials Separation Notice */}
             {(selectedChange.linked_materials_order_number || selectedChange.specs?.installation_only) && (
-              <div className="bg-brass-50 border border-brass-200 rounded-lg p-3.5 text-xs space-y-1.5">
-                <p className="font-bold text-charcoal flex items-center gap-1.5">
-                  <Package size={14} className="text-brass-600" />
+              <div className="bg-[#FDF8EB] border border-[#F0D496] rounded-lg p-3.5 text-xs space-y-1.5">
+                <p className="font-bold text-[#49372B] flex items-center gap-1.5">
+                  <Package size={14} className="text-[#C07D18]" />
                   Linked Materials Order: {selectedChange.linked_materials_order_number || selectedChange.specs?.materials_order_number}
                 </p>
-                <p className="text-slateMuted">
+                <p className="text-[#816D60]">
                   Materials ordered separately ({formatINR(selectedChange.specs?.materials_total || selectedChange.linked_materials_total)}). Enter installation & carpentry labour cost only so the homeowner is never billed twice.
                 </p>
               </div>
@@ -851,12 +859,12 @@ export default function SupervisorPage() {
 
             {/* Started Record Immutability Lock */}
             {isStartedLocked && (
-              <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg p-3.5 space-y-2">
-                <div className="flex items-start gap-2 text-xs text-charcoal">
-                  <Lock size={15} className="text-forest-500 shrink-0 mt-0.5" />
+              <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg p-3.5 space-y-2">
+                <div className="flex items-start gap-2 text-xs text-[#49372B]">
+                  <Lock size={15} className="text-[#6B1D2A] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold">Work Already Started — Record Locked</p>
-                    <p className="text-slateMuted mt-0.5">
+                    <p className="text-[#816D60] mt-0.5">
                       Started at {formatDateTime(selectedChange.work_started_at)}. Scope and price are immutable for audit integrity.
                     </p>
                   </div>
@@ -868,7 +876,7 @@ export default function SupervisorPage() {
                     setSelectedChange(null)
                     setActiveNav('workspace')
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest-500 text-white text-xs font-bold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6B1D2A] text-white text-xs font-bold"
                 >
                   Create Follow-up Change Order <ArrowRight size={13} />
                 </button>
@@ -878,7 +886,7 @@ export default function SupervisorPage() {
             {/* Editable Fields (blocked if started) */}
             {!isStartedLocked && !editFieldTarget && (
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wide text-slateMuted mb-2 flex items-center gap-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#816D60] mb-2 flex items-center gap-1.5">
                   <Edit3 size={12} /> Tap any field to revise (increments version & requires fresh approval)
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -901,9 +909,9 @@ export default function SupervisorPage() {
             {!isStartedLocked && editFieldTarget && (editFieldTarget === 'total_price' || editFieldTarget === 'quantity') && (
               <div className="space-y-3">
                 {editFieldTarget === 'total_price' && (
-                  <div className="bg-brass-50 border border-brass-200 rounded-xl p-3 space-y-2.5">
+                  <div className="bg-[#FDF8EB] border border-[#F0D496] rounded-xl p-3 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-charcoal">
+                      <span className="text-xs font-bold text-[#49372B]">
                         Voice Quote (e.g. "Aath hazaar" / "45000")
                       </span>
                       <button
@@ -911,7 +919,7 @@ export default function SupervisorPage() {
                         onClick={quoteVoice.toggleListening}
                         disabled={quoteVoice.isSpeaking}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 text-white ${
-                          quoteVoice.status === 'listening' ? 'bg-red-700 mic-pulse' : 'bg-forest-500 hover:bg-forest-600'
+                          quoteVoice.status === 'listening' ? 'bg-red-700 mic-pulse' : 'bg-[#6B1D2A] hover:bg-[#521520]'
                         }`}
                       >
                         <Mic size={13} />
@@ -920,7 +928,7 @@ export default function SupervisorPage() {
                     </div>
 
                     {quoteVoice.interimTranscript && (
-                      <p className="text-xs italic text-charcoal">Hearing: "{quoteVoice.interimTranscript}"</p>
+                      <p className="text-xs italic text-[#49372B]">Hearing: "{quoteVoice.interimTranscript}"</p>
                     )}
 
                     {quoteAmbiguous && (
@@ -932,7 +940,7 @@ export default function SupervisorPage() {
                               key={opt}
                               type="button"
                               onClick={() => handleFieldPatch('total_price', opt)}
-                              className="py-2 rounded-lg bg-white hover:bg-forest-500 border border-amber-300 text-charcoal hover:text-white text-sm font-extrabold tabular-nums transition-colors"
+                              className="py-2 rounded-lg bg-[#FFF8EA] hover:bg-[#6B1D2A] border border-amber-300 text-[#49372B] hover:text-white text-sm font-extrabold tabular-nums transition-colors"
                             >
                               {quoteAmbiguous.formatted_options?.[idx] || formatINR(opt)}
                             </button>
@@ -953,7 +961,7 @@ export default function SupervisorPage() {
                           }
                         }}
                         placeholder='Or type "aath hazaar" / "9000"'
-                        className="flex-1 bg-white border border-[#E3E5DF] rounded-lg px-2.5 py-1.5 text-xs text-charcoal"
+                        className="flex-1 bg-[#FFF8EA] border border-[#E8D8BD] rounded-lg px-2.5 py-1.5 text-xs text-[#49372B]"
                       />
                       <button
                         type="button"
@@ -962,7 +970,7 @@ export default function SupervisorPage() {
                           handleVoicePriceTranscript(quoteManualText)
                           setQuoteManualText('')
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-charcoal text-white text-xs font-semibold"
+                        className="px-3 py-1.5 rounded-lg bg-[#49372B] hover:bg-[#521520] text-white text-xs font-semibold"
                       >
                         Apply
                       </button>
@@ -992,11 +1000,11 @@ export default function SupervisorPage() {
 
             {/* Confirm & Send Read-Back Panel */}
             {!isStartedLocked && (selectedChange.status === 'reapproval_needed' || selectedChange.status === 'draft') && selectedChange.total_price > 0 && !editFieldTarget && (
-              <div className="bg-forest-50 border border-forest-300 rounded-xl p-4 space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wide text-forest-700 flex items-center gap-1.5">
+              <div className="bg-[#F3E3C3]/75 border border-[#C07D18]/45 rounded-xl p-4 space-y-3">
+                <p className="text-xs font-bold uppercase tracking-wide text-[#6B1D2A] flex items-center gap-1.5">
                   <Volume2 size={14} /> Confirm Exact Read-Back Before Sending (v{selectedChange.version})
                 </p>
-                <p className="text-xs text-charcoal leading-relaxed">
+                <p className="text-xs text-[#49372B] leading-relaxed">
                   {selectedChange.quantity}× {selectedChange.item} in {selectedChange.room}
                   {selectedChange.finish ? `, ${selectedChange.finish}` : ''}. Total:{' '}
                   <strong>{formatINR(selectedChange.total_price)}</strong>{' '}
@@ -1006,7 +1014,7 @@ export default function SupervisorPage() {
                   type="button"
                   onClick={confirmAndSendRevision}
                   disabled={sendingRevision || isSpeaking}
-                  className="tap-target w-full rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
+                  className="tap-target w-full rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
                 >
                   <Check size={17} /> {sendingRevision ? 'Sending…' : 'Confirm & Send to Homeowner'}
                 </button>
@@ -1031,7 +1039,7 @@ export default function SupervisorPage() {
                       <button
                         type="button"
                         onClick={() => setShowWorkWarning(false)}
-                        className="tap-target rounded-lg bg-white border border-[#E3E5DF] text-charcoal font-semibold text-xs"
+                        className="tap-target rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-[#49372B] font-semibold text-xs"
                       >
                         Cancel
                       </button>
@@ -1052,8 +1060,8 @@ export default function SupervisorPage() {
                     disabled={startingWork}
                     className={`tap-target w-full rounded-lg font-bold text-sm flex items-center justify-center gap-2 ${
                       selectedChange.status === 'approved'
-                        ? 'bg-forest-500 hover:bg-forest-600 text-white shadow-action'
-                        : 'bg-[#FAF9F6] border border-[#E3E5DF] text-charcoal hover:bg-[#F5F5F0]'
+                        ? 'bg-[#6B1D2A] hover:bg-[#521520] text-white shadow-action'
+                        : 'bg-[#FBF3E4] border border-[#E8D8BD] text-[#49372B] hover:bg-[#F3E3C3]'
                     }`}
                   >
                     <Play size={16} />
@@ -1070,7 +1078,7 @@ export default function SupervisorPage() {
                 <button
                   type="button"
                   onClick={() => downloadApprovalProof(selectedChange, apr)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E3E5DF] hover:bg-[#F5F5F0] text-xs font-semibold text-charcoal"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B]"
                 >
                   <FileText size={13} /> Download Digital Record (.txt)
                 </button>
@@ -1131,13 +1139,13 @@ function SheetChip({ label, value, onClick, highlight = false, full = false }) {
     <button
       type="button"
       onClick={onClick}
-      className={`bg-[#FAF9F6] hover:bg-forest-50/50 border border-[#E3E5DF] hover:border-forest-400 rounded-lg px-3.5 py-2.5 text-left transition-colors ${
+      className={`bg-[#FBF3E4] hover:bg-[#FDF3F4]/60 border border-[#E8D8BD] hover:border-[#C07D18] rounded-lg px-3.5 py-2.5 text-left transition-colors ${
         full ? 'col-span-2' : ''
       }`}
     >
-      <span className="block text-[11px] text-slateMuted font-semibold">{label}</span>
+      <span className="block text-[11px] text-[#816D60] font-semibold">{label}</span>
       <span className={`block text-sm font-bold capitalize mt-0.5 ${
-        highlight ? 'text-forest-700 text-lg tabular-nums' : 'text-charcoal'
+        highlight ? 'text-[#6B1D2A] text-lg tabular-nums' : 'text-[#49372B]'
       }`}>
         {value}
       </span>

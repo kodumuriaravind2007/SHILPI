@@ -1,40 +1,54 @@
 import clsx from 'clsx'
 
-export function Logo({ size = 'md', showTagline = false, light = false, className = '' }) {
-  const iconSize = size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9'
-  const titleSize = size === 'sm' ? 'text-base' : size === 'lg' ? 'text-2xl' : 'text-lg'
+/**
+ * Official SHILPI brand mark using the supplied artwork assets.
+ *  - variant='full' renders the undistorted horizontal wordmark lockup
+ *    (House symbol + Shilpi / शिल्पी + EVERY CHANGE, ON RECORD)
+ *  - variant='symbol' renders the square architectural house symbol alone
+ */
+export function Logo({
+  size = 'md',
+  variant = 'full',
+  showDescriptor = false,
+  className = '',
+}) {
+  if (variant === 'symbol') {
+    const dim =
+      size === 'sm' ? 'h-9 w-9' :
+      size === 'lg' ? 'h-14 w-14' :
+      size === 'hero' ? 'h-20 w-20' :
+      'h-11 w-11'
+    return (
+      <div className={clsx('inline-flex items-center justify-center shrink-0', className)}>
+        <img
+          src="/assets/branding/shilpi-symbol.png"
+          alt="SHILPI Architectural Symbol"
+          className={clsx(dim, 'object-contain select-none')}
+          draggable={false}
+        />
+      </div>
+    )
+  }
+
+  const heightCls =
+    size === 'sm' ? 'h-10' :
+    size === 'lg' ? 'h-16 sm:h-20' :
+    size === 'hero' ? 'h-20 sm:h-24' :
+    'h-12'
 
   return (
-    <div className={clsx('inline-flex items-center gap-2.5', className)}>
-      <div className={clsx(iconSize, 'rounded-lg bg-forest-500 flex items-center justify-center shrink-0 shadow-sm border border-forest-600')}>
-        <svg viewBox="0 0 36 36" fill="none" className="w-6 h-6">
-          <path
-            d="M11 8.5h9.5L25 13v13.5a1.5 1.5 0 0 1-1.5 1.5h-12.5A1.5 1.5 0 0 1 9.5 26.5V10A1.5 1.5 0 0 1 11 8.5Z"
-            stroke="#FFFFFF"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <path d="M20 8.5V13h4.5" stroke="#B58A59" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M13.5 19l2.4 2.4 5.6-5.6" stroke="#B58A59" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-      <div className="min-w-0">
-        <span className={clsx(
-          'font-display font-extrabold tracking-[0.06em] block leading-none',
-          titleSize,
-          light ? 'text-white' : 'text-charcoal'
-        )}>
-          SHILPI
+    <div className={clsx('inline-flex flex-col items-start', className)}>
+      <img
+        src="/assets/branding/shilpi-logo-full.png"
+        alt="SHILPI — शिल्पी · EVERY CHANGE, ON RECORD"
+        className={clsx(heightCls, 'w-auto max-w-full object-contain object-left select-none')}
+        draggable={false}
+      />
+      {showDescriptor && (
+        <span className="mt-2 inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#816D60]">
+          AI-Powered Construction Change Intelligence &amp; Approval Platform.
         </span>
-        {showTagline && (
-          <span className={clsx(
-            'text-[11px] font-medium block mt-1',
-            light ? 'text-forest-100' : 'text-slateMuted'
-          )}>
-            Every change. Priced. Approved. Recorded.
-          </span>
-        )}
-      </div>
+      )}
     </div>
   )
 }

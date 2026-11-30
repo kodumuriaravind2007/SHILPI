@@ -4,6 +4,14 @@ import api, { clearStoredAuth, readStoredAuth } from '../utils/api'
 
 const initialStored = readStoredAuth()
 
+export const DEMO_ROLE_CREDENTIALS = {
+  supervisor: { email: 'supervisor@demo.com', password: 'demo1234', route: '/supervisor' },
+  homeowner: { email: 'homeowner@demo.com', password: 'demo1234', route: '/homeowner' },
+  studio_owner: { email: 'owner@demo.com', password: 'demo1234', route: '/dashboard' },
+}
+
+const pendingRolePromises = {}
+
 export const useAuthStore = create(
   persist(
     (set, get) => ({
@@ -33,6 +41,27 @@ export const useAuthStore = create(
         set({ token: data.access_token, user: userObj })
         api.defaults.headers.common['Authorization'] = `Bearer ${data.access_token}`
         return data
+      },
+
+      ensureRoleSession: async (targetRole = 'supervisor') => {
+        const current = get()
+        if (current.token && current.user?.role === targetRole) {
+          api.defaults.headers.common['Authorization'] = `Bearer ${current.token}`
+          return current.user
+        }
+        if (pendingRolePromises[targetRole]) {
+          return pendingRolePromises[targetRole]
+        }
+        const creds = DEMO_ROLE_CREDENTIALS[targetRole] || DEMO_ROLE_CREDENTIALS.supervisor
+        pendingRolePromises[targetRole] = (async () => {
+          try {
+            const data = await get().login(creds.email, creds.password)
+            return data
+          } finally {
+            delete pendingRolePromises[targetRole]
+          }
+        })()
+        return pendingRolePromises[targetRole]
       },
 
       register: async (payload) => {

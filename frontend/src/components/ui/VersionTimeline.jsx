@@ -96,8 +96,8 @@ export function VersionTimeline({ change, history = [], approvals = [] }) {
   events.sort((a, b) => new Date(a.ts) - new Date(b.ts))
 
   const dotCls = {
-    neutral: 'bg-[#F5F5F0] text-charcoal border-[#E3E5DF]',
-    brass: 'bg-brass-50 text-brass-700 border-brass-200',
+    neutral: 'bg-[#F3E3C3] text-[#49372B] border-[#E8D8BD]',
+    brass: 'bg-[#FDF8EB] text-[#9A6210] border-[#F0D496]',
     amber: 'bg-amber-50 text-amber-800 border-amber-200',
     orange: 'bg-orange-50 text-orange-800 border-orange-200',
     emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -108,10 +108,10 @@ export function VersionTimeline({ change, history = [], approvals = [] }) {
 
   return (
     <div className="space-y-3">
-      <h4 className="text-xs font-bold uppercase tracking-wide text-slateMuted">
+      <h4 className="text-xs font-bold uppercase tracking-wide text-[#816D60]">
         Version & Audit Timeline
       </h4>
-      <div className="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-[#E3E5DF]">
+      <div className="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-[#E8D8BD]">
         {events.map((ev) => {
           const Icon = ev.icon
           return (
@@ -119,9 +119,9 @@ export function VersionTimeline({ change, history = [], approvals = [] }) {
               <span className={`absolute -left-6 top-0.5 w-6 h-6 rounded-full border flex items-center justify-center ${dotCls[ev.tone] || dotCls.neutral}`}>
                 <Icon size={12} />
               </span>
-              <p className="text-xs font-bold text-charcoal capitalize leading-snug">{ev.title}</p>
-              {ev.detail && <p className="text-xs text-slateMuted mt-0.5 leading-snug">{ev.detail}</p>}
-              <p className="text-[11px] text-slateMuted mt-0.5 tabular-nums">{formatDateTime(ev.ts)}</p>
+              <p className="text-xs font-bold text-[#49372B] capitalize leading-snug">{ev.title}</p>
+              {ev.detail && <p className="text-xs text-[#816D60] mt-0.5 leading-snug">{ev.detail}</p>}
+              <p className="text-[11px] text-[#816D60] mt-0.5 tabular-nums">{formatDateTime(ev.ts)}</p>
             </div>
           )
         })}

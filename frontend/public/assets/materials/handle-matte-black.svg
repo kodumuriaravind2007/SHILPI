@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
-  <rect width="320" height="220" fill="#F5F5F0"/>
-  <rect x="34" y="32" width="252" height="156" rx="12" fill="#FFFFFF" stroke="#E3E5DF" stroke-width="1.5"/>
-  <path d="M68 124V102C68 91 77 82 88 82H232C243 82 252 91 252 102V124" stroke="#202925" stroke-width="14" stroke-linecap="round"/>
-  <rect x="60" y="124" width="16" height="12" rx="3" fill="#3A433E"/>
-  <rect x="244" y="124" width="16" height="12" rx="3" fill="#3A433E"/>
-  <text x="160" y="166" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#202925" text-anchor="middle">CLOSE-UP · 160mm MATTE BLACK ARCH</text>
-</svg>

@@ -4,6 +4,19 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-ivory: #FBF3E4;
+  --surface-cream: #FFF8EA;
+  --surface-panel: #F3E3C3;
+  --brand-burgundy: #6B1D2A;
+  --brand-burgundy-deep: #521520;
+  --brand-gold: #C07D18;
+  --text-cocoa: #49372B;
+  --text-muted: #816D60;
+  --border-warm: #E8D8BD;
+  --accent-sage: #CED6CA;
+}
+
 * {
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
@@ -16,8 +29,8 @@ html {
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #F5F5F0;
-  color: #202925;
+  background-color: var(--bg-ivory);
+  color: var(--text-cocoa);
   min-height: 100dvh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -36,9 +49,18 @@ body {
 .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
 .safe-bottom { padding-bottom: max(0.85rem, env(safe-area-inset-bottom)); }
 
-/* Architectural card */
+/* Architectural Cream Card */
 .studio-card {
-  @apply bg-white border border-[#E3E5DF] rounded-xl shadow-card;
+  background-color: var(--surface-cream);
+  border: 1px solid var(--border-warm);
+  @apply rounded-xl shadow-card;
+}
+
+/* Warm light architectural inset panel */
+.warm-panel {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-warm);
+  @apply rounded-xl;
 }
 
 /* Touch targets for site comfort */
@@ -49,7 +71,7 @@ body {
 
 /* Mic listening pulse (active only during actual recording) */
 @keyframes pulse-outer {
-  0% { transform: scale(1); opacity: 0.42; }
+  0% { transform: scale(1); opacity: 0.44; }
   100% { transform: scale(1.48); opacity: 0; }
 }
 
@@ -71,20 +93,20 @@ body {
   animation: pulse-outer 1.3s ease-out 0.45s infinite;
 }
 
-/* Functional status badges */
-.badge-draft { @apply bg-neutral-100 text-neutral-700 border border-neutral-300; }
-.badge-requested { @apply bg-[#FAF5EE] text-[#7D5A34] border border-[#E5CCB0]; }
-.badge-awaiting { @apply bg-amber-50 text-amber-800 border border-amber-300; }
+/* Functional status badges (distinct accessible contrast preserved) */
+.badge-draft { @apply bg-[#F3E3C3]/70 text-[#49372B] border border-[#E8D8BD]; }
+.badge-requested { @apply bg-[#FDF8EB] text-[#76490A] border border-[#F0D496]; }
+.badge-awaiting { @apply bg-amber-50 text-amber-900 border border-amber-300; }
 .badge-approved { @apply bg-emerald-50 text-emerald-800 border border-emerald-300; }
-.badge-reapproval { @apply bg-orange-50 text-orange-800 border border-orange-300; }
+.badge-reapproval { @apply bg-orange-50 text-orange-900 border border-orange-300; }
 .badge-rejected { @apply bg-red-50 text-red-800 border border-red-300; }
-.badge-queued { @apply bg-slate-100 text-slate-700 border border-slate-300 border-dashed; }
+.badge-queued { @apply bg-[#CED6CA]/40 text-[#49372B] border border-[#816D60]/40 border-dashed; }
 
 /* Edit chip field */
 .edit-chip {
-  @apply bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl px-3.5 py-2.5
+  @apply bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl px-3.5 py-2.5
          text-left transition-colors duration-150
-         hover:border-forest-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500;
+         hover:border-[#6B1D2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1D2A];
   min-height: 60px;
 }
 
@@ -94,7 +116,7 @@ body {
   100% { background-position: 400px 0; }
 }
 .skeleton {
-  background: linear-gradient(90deg, #ECECE6 25%, #E3E5DF 50%, #ECECE6 75%);
+  background: linear-gradient(90deg, #F3E3C3 25%, #FBF3E4 50%, #F3E3C3 75%);
   background-size: 800px 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 12px;
@@ -102,10 +124,15 @@ body {
 
 /* Number pad */
 .numpad-btn {
-  @apply bg-[#F5F5F0] hover:bg-[#EAEAE3] active:bg-[#E0E0D7]
-         border border-[#E3E5DF] rounded-lg text-lg font-bold text-[#202925]
+  @apply bg-[#FBF3E4] hover:bg-[#F3E3C3] active:bg-[#E8D8BD]
+         border border-[#E8D8BD] rounded-lg text-lg font-bold text-[#49372B]
          transition-colors duration-100 flex items-center justify-center tabular-nums;
   height: 52px;
+}
+
+/* Architectural 3D perspective helper */
+.perspective-scene {
+  perspective: 1200px;
 }
 
 /* Reduced motion support */
@@ -116,21 +143,20 @@ body {
   .animate-wave-1,
   .animate-wave-2,
   .animate-wave-3,
-  .animate-wave-4 {
+  .animate-wave-4,
+  .animate-float-gentle {
     animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
   }
 }
 
-/* Clean print formatting for digital approval record */
 @media print {
   body {
     background: #FFFFFF !important;
-    color: #000000 !important;
   }
   .no-print {
     display: none !important;
-  }
-  .print-only {
-    display: block !important;
   }
 }

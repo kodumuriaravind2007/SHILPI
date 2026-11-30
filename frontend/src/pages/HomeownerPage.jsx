@@ -239,8 +239,8 @@ export default function HomeownerPage() {
           onClick={() => setShowEnrollModal(true)}
           className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ${
             user?.voice_enrolled
-              ? 'bg-forest-50 border-forest-200 text-forest-700'
-              : 'bg-[#FAF9F6] border-[#E3E5DF] text-slateMuted hover:text-charcoal'
+              ? 'bg-[#FDF3F4] border-[#E8D8BD] text-[#6B1D2A]'
+              : 'bg-[#FBF3E4] border-[#E8D8BD] text-[#816D60] hover:text-[#49372B]'
           }`}
         >
           <Mic size={12} />
@@ -257,16 +257,16 @@ export default function HomeownerPage() {
       {/* Portal Header */}
       <div className="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="font-display font-extrabold text-2xl text-charcoal tracking-tight">
+          <h1 className="font-display font-extrabold text-2xl text-[#49372B] tracking-tight">
             {L.welcome}, {user?.name}
           </h1>
-          <p className="text-xs sm:text-sm text-slateMuted mt-0.5">{L.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#816D60] mt-0.5">{L.subtitle}</p>
         </div>
         {activeNav !== 'materials_shop' && (
           <button
             type="button"
             onClick={() => setActiveNav('materials_shop')}
-            className="self-start sm:self-auto px-4 py-2 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-action"
+            className="self-start sm:self-auto px-4 py-2 rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-action"
           >
             <ShoppingBag size={14} /> Open {L.navShop}
           </button>
@@ -299,21 +299,21 @@ export default function HomeownerPage() {
                           layout
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="studio-card border-amber-300 bg-white p-5 flex flex-col justify-between gap-4"
+                          className="studio-card border-[#C07D18]/75 bg-[#FFF8EA] p-5 flex flex-col justify-between gap-4"
                         >
                           <div className="space-y-3">
                             <div className="flex items-start justify-between gap-2">
                               <div>
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-[11px] font-bold text-slateMuted uppercase tracking-wide">
+                                  <span className="text-[11px] font-bold text-[#816D60] uppercase tracking-wide">
                                     Change Order #CO-{c.id}
                                   </span>
-                                  <span className="px-1.5 py-0.5 rounded bg-[#F5F5F0] border border-[#E3E5DF] text-[11px] font-bold text-charcoal tabular-nums">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#F3E3C3] border border-[#E8D8BD] text-[11px] font-bold text-[#49372B] tabular-nums">
                                     v{c.version}
                                   </span>
                                 </div>
-                                <p className="text-xs font-semibold text-forest-700 capitalize mt-1">{c.room}</p>
-                                <h3 className="font-display font-bold text-lg text-charcoal capitalize leading-snug">
+                                <p className="text-xs font-semibold text-[#6B1D2A] capitalize mt-1">{c.room}</p>
+                                <h3 className="font-display font-bold text-lg text-[#49372B] capitalize leading-snug">
                                   {c.item}
                                 </h3>
                               </div>
@@ -327,51 +327,51 @@ export default function HomeownerPage() {
                             )}
 
                             {isInstallOrder && (
-                              <div className="bg-brass-50 border border-brass-200 rounded-lg p-2.5 text-xs space-y-1">
-                                <p className="font-bold text-charcoal flex items-center gap-1.5">
-                                  <Package size={13} className="text-brass-600" />
+                              <div className="bg-[#FDF8EB] border border-[#F0D496] rounded-lg p-2.5 text-xs space-y-1">
+                                <p className="font-bold text-[#49372B] flex items-center gap-1.5">
+                                  <Package size={13} className="text-[#C07D18]" />
                                   Materials Ordered Separately ({matNum})
                                 </p>
-                                <p className="text-[11px] text-slateMuted">
+                                <p className="text-[11px] text-[#816D60]">
                                   Materials ({formatINR(matTotal)}) already ordered. Quote below is for installation labour only.
                                 </p>
                               </div>
                             )}
 
-                            <div className="grid grid-cols-2 gap-2 text-xs bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg p-3">
+                            <div className="grid grid-cols-2 gap-2 text-xs bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg p-3">
                               <div>
-                                <span className="text-slateMuted block text-[11px]">{L.qty}</span>
-                                <span className="font-bold text-charcoal tabular-nums">×{c.quantity}</span>
+                                <span className="text-[#816D60] block text-[11px]">{L.qty}</span>
+                                <span className="font-bold text-[#49372B] tabular-nums">×{c.quantity}</span>
                               </div>
                               <div>
-                                <span className="text-slateMuted block text-[11px]">{L.finish}</span>
-                                <span className="font-bold text-charcoal capitalize">{c.finish || 'Standard'}</span>
+                                <span className="text-[#816D60] block text-[11px]">{L.finish}</span>
+                                <span className="font-bold text-[#49372B] capitalize">{c.finish || 'Standard'}</span>
                               </div>
                             </div>
 
                             <div className="pt-1">
-                              <span className="text-xs text-slateMuted block">
+                              <span className="text-xs text-[#816D60] block">
                                 {isInstallOrder ? 'Additional Labour / Installation Quote' : L.total}
                               </span>
-                              <span className="text-3xl font-extrabold font-display text-charcoal tabular-nums">
+                              <span className="text-3xl font-extrabold font-display text-[#49372B] tabular-nums">
                                 {formatINR(c.total_price)}
                               </span>
                             </div>
                           </div>
 
-                          <div className="space-y-2 pt-2 border-t border-[#E3E5DF]">
+                          <div className="space-y-2 pt-2 border-t border-[#E8D8BD]">
                             <div className="grid grid-cols-2 gap-2.5">
                               <button
                                 type="button"
                                 onClick={() => setRejectTarget(c)}
-                                className="tap-target rounded-lg bg-white hover:bg-red-50 border border-red-200 text-red-700 font-bold text-xs flex items-center justify-center gap-1.5"
+                                className="tap-target rounded-lg bg-[#FFF8EA] hover:bg-red-50 border border-red-200 text-red-700 font-bold text-xs flex items-center justify-center gap-1.5"
                               >
                                 <XCircle size={15} /> {L.reject}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setApprovingTarget(c)}
-                                className="tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-action"
+                                className="tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-action"
                               >
                                 <CheckCircle size={15} /> {L.approve}
                               </button>
@@ -379,7 +379,7 @@ export default function HomeownerPage() {
                             <button
                               type="button"
                               onClick={() => openDetail(c)}
-                              className="w-full py-1.5 text-xs font-semibold text-slateMuted hover:text-charcoal flex items-center justify-center gap-1"
+                              className="w-full py-1.5 text-xs font-semibold text-[#816D60] hover:text-[#49372B] flex items-center justify-center gap-1"
                             >
                               <Eye size={13} /> {L.viewDetails} & History
                             </button>
@@ -405,13 +405,13 @@ export default function HomeownerPage() {
                         key={c.id}
                         type="button"
                         onClick={() => openDetail(c)}
-                        className="w-full text-left studio-card border-orange-300 bg-white p-4 space-y-2 hover:border-orange-400"
+                        className="w-full text-left studio-card border-orange-300 bg-[#FFF8EA] p-4 space-y-2 hover:border-orange-400"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <span className="text-[11px] font-bold text-slateMuted">#CO-{c.id} · v{c.version}</span>
-                            <h3 className="font-bold text-charcoal capitalize">{c.item}</h3>
-                            <p className="text-xs text-slateMuted capitalize">{c.room} · ×{c.quantity}</p>
+                            <span className="text-[11px] font-bold text-[#816D60]">#CO-{c.id} · v{c.version}</span>
+                            <h3 className="font-bold text-[#49372B] capitalize">{c.item}</h3>
+                            <p className="text-xs text-[#816D60] capitalize">{c.room} · ×{c.quantity}</p>
                           </div>
                           <StatusBadge status={c.status} />
                         </div>
@@ -431,7 +431,7 @@ export default function HomeownerPage() {
                     <button
                       type="button"
                       onClick={() => setActiveNav('materials_shop')}
-                      className="px-4 py-2.5 rounded-lg bg-forest-500 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                      className="px-4 py-2.5 rounded-lg bg-[#6B1D2A] text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
                       <ShoppingBag size={14} /> Open {L.navShop}
                     </button>
@@ -462,7 +462,7 @@ export default function HomeownerPage() {
         <div className="space-y-6">
           {myRequests.length > 0 && (
             <section className="space-y-3">
-              <h2 className="text-xs font-bold uppercase tracking-wide text-slateMuted">
+              <h2 className="text-xs font-bold uppercase tracking-wide text-[#816D60]">
                 Your Custom & Installation Requests ({myRequests.length})
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -471,18 +471,18 @@ export default function HomeownerPage() {
                     key={c.id}
                     type="button"
                     onClick={() => openDetail(c)}
-                    className="w-full text-left studio-card bg-white p-4 space-y-2 hover:border-forest-400"
+                    className="w-full text-left studio-card bg-[#FFF8EA] p-4 space-y-2 hover:border-[#C07D18]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-bold text-slateMuted">#CO-{c.id} · v{c.version}</span>
-                        <h3 className="font-bold text-charcoal capitalize">{c.item}</h3>
-                        <p className="text-xs text-slateMuted capitalize">{c.room} · ×{c.quantity}</p>
+                        <span className="text-[11px] font-bold text-[#816D60]">#CO-{c.id} · v{c.version}</span>
+                        <h3 className="font-bold text-[#49372B] capitalize">{c.item}</h3>
+                        <p className="text-xs text-[#816D60] capitalize">{c.room} · ×{c.quantity}</p>
                       </div>
                       <StatusBadge status={c.status} requestedByRole={c.requested_by_role} totalPrice={c.total_price} />
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-[#E3E5DF] text-xs">
-                      <span className="font-bold text-charcoal tabular-nums">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#E8D8BD] text-xs">
+                      <span className="font-bold text-[#49372B] tabular-nums">
                         {c.total_price > 0 ? formatINR(c.total_price) : 'Waiting for supervisor quote'}
                       </span>
                       <ClearanceBadge change={c} />
@@ -493,12 +493,12 @@ export default function HomeownerPage() {
             </section>
           )}
 
-          <div className="studio-card p-5 sm:p-6 bg-white">
-            <div className="mb-5 pb-4 border-b border-[#E3E5DF]">
-              <h2 className="text-lg font-bold font-display text-charcoal">
+          <div className="studio-card p-5 sm:p-6 bg-[#FFF8EA]">
+            <div className="mb-5 pb-4 border-b border-[#E8D8BD]">
+              <h2 className="text-lg font-bold font-display text-[#49372B]">
                 Request Custom Carpentry Work
               </h2>
-              <p className="text-xs text-slateMuted mt-1">
+              <p className="text-xs text-[#816D60] mt-1">
                 Configure custom woodwork specs and request an itemized supervisor quote. You approve the final quote before any work begins.
               </p>
             </div>
@@ -526,19 +526,19 @@ export default function HomeownerPage() {
                 key={c.id}
                 type="button"
                 onClick={() => openDetail(c)}
-                className="w-full text-left studio-card bg-white p-4 space-y-2.5 hover:border-forest-400"
+                className="w-full text-left studio-card bg-[#FFF8EA] p-4 space-y-2.5 hover:border-[#C07D18]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[11px] font-bold text-slateMuted">#CO-{c.id} · v{c.version}</span>
-                    <h3 className="font-bold text-base text-charcoal capitalize">{c.item}</h3>
-                    <p className="text-xs text-slateMuted capitalize">{c.room} · ×{c.quantity}</p>
+                    <span className="text-[11px] font-bold text-[#816D60]">#CO-{c.id} · v{c.version}</span>
+                    <h3 className="font-bold text-base text-[#49372B] capitalize">{c.item}</h3>
+                    <p className="text-xs text-[#816D60] capitalize">{c.room} · ×{c.quantity}</p>
                   </div>
-                  <span className="text-lg font-extrabold font-display text-charcoal tabular-nums">
+                  <span className="text-lg font-extrabold font-display text-[#49372B] tabular-nums">
                     {formatINR(c.approved_total_price ?? c.total_price)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-[#E3E5DF]">
+                <div className="flex items-center justify-between pt-2 border-t border-[#E8D8BD]">
                   <StatusBadge status={c.status} />
                   <ClearanceBadge change={c} />
                 </div>
@@ -559,14 +559,14 @@ export default function HomeownerPage() {
             <button
               type="button"
               onClick={() => setPrintableOrder(selectedChange)}
-              className="px-3.5 py-2 rounded-lg border border-[#E3E5DF] bg-white hover:bg-[#F5F5F0] text-xs font-semibold text-charcoal inline-flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B] inline-flex items-center gap-1.5"
             >
               <Printer size={14} /> Print Record
             </button>
             <button
               type="button"
               onClick={() => setSelectedChange(null)}
-              className="px-5 py-2 rounded-lg bg-charcoal text-white text-xs font-bold"
+              className="px-5 py-2 rounded-lg bg-[#49372B] hover:bg-[#521520] text-white text-xs font-bold"
             >
               Close
             </button>
@@ -585,15 +585,15 @@ export default function HomeownerPage() {
                 </p>
                 {approvalsData.length > 0 && (
                   <div className="grid grid-cols-2 gap-2 pt-1">
-                    <div className="bg-white border border-orange-200 rounded-lg p-2.5">
-                      <span className="text-[11px] text-slateMuted block">Previous v{approvalsData[approvalsData.length - 1].version_at_decision}</span>
-                      <span className="font-bold text-charcoal tabular-nums text-sm">
+                    <div className="bg-[#FFF8EA] border border-orange-200 rounded-lg p-2.5">
+                      <span className="text-[11px] text-[#816D60] block">Previous v{approvalsData[approvalsData.length - 1].version_at_decision}</span>
+                      <span className="font-bold text-[#49372B] tabular-nums text-sm">
                         {formatINR(approvalsData[approvalsData.length - 1].total_price_at_decision)}
                       </span>
                     </div>
-                    <div className="bg-white border border-forest-300 rounded-lg p-2.5">
-                      <span className="text-[11px] text-slateMuted block">Revised v{selectedChange.version}</span>
-                      <span className="font-extrabold text-forest-700 tabular-nums text-sm">
+                    <div className="bg-[#FFF8EA] border border-[#6B1D2A] rounded-lg p-2.5">
+                      <span className="text-[11px] text-[#816D60] block">Revised v{selectedChange.version}</span>
+                      <span className="font-extrabold text-[#6B1D2A] tabular-nums text-sm">
                         {formatINR(selectedChange.total_price)}
                       </span>
                     </div>
@@ -604,21 +604,21 @@ export default function HomeownerPage() {
 
             {/* Linked Materials Order Breakdown (Never Double Charged) */}
             {(selectedChange.linked_materials_order_number || selectedChange.specs?.installation_only) && (
-              <div className="bg-brass-50 border border-brass-200 rounded-xl p-4 space-y-2 text-xs">
-                <p className="font-bold text-charcoal flex items-center gap-1.5">
-                  <Package size={14} className="text-brass-600" />
+              <div className="bg-[#FDF8EB] border border-[#F0D496] rounded-xl p-4 space-y-2 text-xs">
+                <p className="font-bold text-[#49372B] flex items-center gap-1.5">
+                  <Package size={14} className="text-[#C07D18]" />
                   Materials Already Ordered ({selectedChange.linked_materials_order_number || selectedChange.specs?.materials_order_number})
                 </p>
-                <p className="text-slateMuted">
-                  Materials Paid/Ordered Separately: <strong className="text-charcoal">{formatINR(selectedChange.specs?.materials_total ?? selectedChange.linked_materials_total)}</strong>.
+                <p className="text-[#816D60]">
+                  Materials Paid/Ordered Separately: <strong className="text-[#49372B]">{formatINR(selectedChange.specs?.materials_total ?? selectedChange.linked_materials_total)}</strong>.
                   The quoted amount below covers <strong>installation & carpentry labour only</strong>.
                 </p>
                 {Array.isArray(selectedChange.specs?.ordered_materials) && (
-                  <ul className="bg-white border border-brass-200 rounded-lg p-2.5 space-y-1">
+                  <ul className="bg-[#FFF8EA] border border-[#F0D496] rounded-lg p-2.5 space-y-1">
                     {selectedChange.specs.ordered_materials.map((m, i) => (
                       <li key={i} className="flex justify-between">
                         <span>{m.quantity}× {m.product_name}</span>
-                        <span className="tabular-nums text-slateMuted">{formatINR((m.line_total_paise || 0) / 100)}</span>
+                        <span className="tabular-nums text-[#816D60]">{formatINR((m.line_total_paise || 0) / 100)}</span>
                       </li>
                     ))}
                   </ul>
@@ -645,14 +645,14 @@ export default function HomeownerPage() {
                 <button
                   type="button"
                   onClick={() => setRejectTarget(selectedChange)}
-                  className="tap-target rounded-lg bg-white border border-red-200 hover:bg-red-50 text-red-700 font-bold text-sm flex items-center justify-center gap-1.5"
+                  className="tap-target rounded-lg bg-[#FFF8EA] border border-red-200 hover:bg-red-50 text-red-700 font-bold text-sm flex items-center justify-center gap-1.5"
                 >
                   <XCircle size={16} /> {L.reject}
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSelectedChange(null); setApprovingTarget(selectedChange) }}
-                  className="tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-action"
+                  className="tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-action"
                 >
                   <CheckCircle size={16} /> {L.approve}
                 </button>
@@ -727,9 +727,9 @@ export default function HomeownerPage() {
 
 function DetailField({ label, value, highlight = false, full = false }) {
   return (
-    <div className={`bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg px-3.5 py-2.5 ${full ? 'col-span-2' : ''}`}>
-      <p className="text-[11px] font-semibold text-slateMuted">{label}</p>
-      <p className={`font-bold capitalize mt-0.5 ${highlight ? 'text-charcoal text-xl tabular-nums' : 'text-charcoal text-sm'}`}>
+    <div className={`bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg px-3.5 py-2.5 ${full ? 'col-span-2' : ''}`}>
+      <p className="text-[11px] font-semibold text-[#816D60]">{label}</p>
+      <p className={`font-bold capitalize mt-0.5 ${highlight ? 'text-[#49372B] text-xl tabular-nums' : 'text-[#49372B] text-sm'}`}>
         {value}
       </p>
     </div>

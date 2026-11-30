@@ -27,16 +27,16 @@ export function NumPad({
   const presets = isQuantity ? [1, 2, 3, 4, 6] : [5000, 8000, 9000, 15000, 45000]
 
   return (
-    <div className="bg-white border border-[#E3E5DF] rounded-xl p-4 shadow-card">
+    <div className="bg-[#FFF8EA] border border-[#E8D8BD] rounded-xl p-4 shadow-card">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-slateMuted text-xs font-semibold uppercase tracking-wide">{label}</p>
-        <button type="button" onClick={onCancel} className="text-slateMuted hover:text-charcoal p-1">
+        <p className="text-[#816D60] text-xs font-semibold uppercase tracking-wide">{label}</p>
+        <button type="button" onClick={onCancel} className="text-[#816D60] hover:text-[#49372B] p-1">
           <X size={18} />
         </button>
       </div>
 
-      <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg py-3 px-4 mb-3 text-center">
-        <span className="text-3xl font-extrabold font-display text-charcoal tabular-nums">
+      <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg py-3 px-4 mb-3 text-center">
+        <span className="text-3xl font-extrabold font-display text-[#49372B] tabular-nums">
           {display}
         </span>
       </div>
@@ -47,7 +47,7 @@ export function NumPad({
             key={p}
             type="button"
             onClick={() => setInput(String(p))}
-            className="shrink-0 px-3 py-1.5 rounded-lg bg-[#F5F5F0] hover:bg-forest-50 border border-[#E3E5DF] text-xs font-semibold text-charcoal tabular-nums"
+            className="shrink-0 px-3 py-1.5 rounded-lg bg-[#F3E3C3] hover:bg-[#FDF3F4] border border-[#E8D8BD] text-xs font-semibold text-[#49372B] tabular-nums transition-colors"
           >
             {isQuantity ? `×${p}` : formatINR(p)}
           </button>
@@ -63,7 +63,7 @@ export function NumPad({
             className={clsx(
               'numpad-btn',
               k === 'del' && 'text-red-700',
-              k === 'clear' && 'text-xs font-semibold text-slateMuted uppercase'
+              k === 'clear' && 'text-xs font-semibold text-[#816D60] uppercase'
             )}
           >
             {k === 'del' ? <Delete size={20} /> : k === 'clear' ? 'Clear' : k}
@@ -75,7 +75,7 @@ export function NumPad({
         <button
           type="button"
           onClick={onCancel}
-          className="tap-target rounded-lg bg-[#F5F5F0] hover:bg-[#E3E5DF] border border-[#E3E5DF] text-charcoal font-semibold text-sm"
+          className="tap-target rounded-lg bg-[#F3E3C3] hover:bg-[#E8D8BD] border border-[#E8D8BD] text-[#49372B] font-semibold text-sm transition-colors"
         >
           Cancel
         </button>
@@ -83,7 +83,7 @@ export function NumPad({
           type="button"
           onClick={() => onConfirm(numVal)}
           disabled={!input || numVal <= 0}
-          className="tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 disabled:opacity-40"
+          className="tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
         >
           <Check size={17} /> Apply
         </button>
@@ -96,10 +96,10 @@ export function DropdownPad({ options, label, currentValue, onSelect, onCancel }
   const [customVal, setCustomVal] = useState('')
 
   return (
-    <div className="bg-white border border-[#E3E5DF] rounded-xl p-4 shadow-card">
+    <div className="bg-[#FFF8EA] border border-[#E8D8BD] rounded-xl p-4 shadow-card">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-slateMuted text-xs font-semibold uppercase tracking-wide">{label}</p>
-        <button type="button" onClick={onCancel} className="text-slateMuted hover:text-charcoal p-1">
+        <p className="text-[#816D60] text-xs font-semibold uppercase tracking-wide">{label}</p>
+        <button type="button" onClick={onCancel} className="text-[#816D60] hover:text-[#49372B] p-1">
           <X size={18} />
         </button>
       </div>
@@ -115,8 +115,8 @@ export function DropdownPad({ options, label, currentValue, onSelect, onCancel }
               className={clsx(
                 'min-h-[46px] rounded-lg px-3 py-2 text-sm font-semibold capitalize text-left transition-colors border',
                 active
-                  ? 'bg-forest-50 border-forest-500 text-forest-700'
-                  : 'bg-[#FAF9F6] hover:bg-[#F5F5F0] border-[#E3E5DF] text-charcoal'
+                  ? 'bg-[#FDF3F4] border-[#6B1D2A] text-[#6B1D2A]'
+                  : 'bg-[#FBF3E4] hover:bg-[#F3E3C3] border-[#E8D8BD] text-[#49372B]'
               )}
             >
               {opt}
@@ -137,12 +137,12 @@ export function DropdownPad({ options, label, currentValue, onSelect, onCancel }
           value={customVal}
           onChange={e => setCustomVal(e.target.value)}
           placeholder="Or type custom..."
-          className="flex-1 bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg px-3 py-2.5 text-sm text-charcoal placeholder-slateMuted focus:outline-none focus:border-forest-500"
+          className="flex-1 bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg px-3 py-2.5 text-sm text-[#49372B] placeholder-[#816D60] focus:outline-none focus:border-[#6B1D2A]"
         />
         <button
           type="submit"
           disabled={!customVal.trim()}
-          className="px-4 rounded-lg bg-forest-500 text-white text-sm font-semibold disabled:opacity-40"
+          className="px-4 rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white text-sm font-semibold disabled:opacity-40 transition-colors"
         >
           Set
         </button>

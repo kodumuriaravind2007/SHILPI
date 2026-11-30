@@ -413,16 +413,16 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
   return (
     <div className="space-y-5">
       {/* Shop Header & Two Shopping Modes */}
-      <div className="studio-card p-4 sm:p-5 bg-white">
+      <div className="studio-card p-4 sm:p-5 bg-[#FFF8EA]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-display font-extrabold text-xl text-charcoal">{L.title}</h2>
-              <span className="px-2 py-0.5 rounded bg-brass-50 border border-brass-200 text-brass-700 text-[11px] font-bold">
+              <h2 className="font-display font-extrabold text-xl text-[#49372B]">{L.title}</h2>
+              <span className="px-2 py-0.5 rounded bg-[#FDF8EB] border border-[#F0D496] text-[#9A6210] text-[11px] font-bold">
                 Demo Catalogue
               </span>
             </div>
-            <p className="text-xs text-slateMuted mt-0.5">{L.subtitle}</p>
+            <p className="text-xs text-[#816D60] mt-0.5">{L.subtitle}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -431,7 +431,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               onClick={() => { setLatestOrder(null); setView('wardrobe') }}
               className={clsx(
                 'px-3.5 py-2 rounded-lg text-xs font-bold border transition-colors',
-                view === 'wardrobe' ? 'bg-forest-500 border-forest-500 text-white' : 'bg-[#FAF9F6] border-[#E3E5DF] text-charcoal hover:border-forest-400'
+                view === 'wardrobe' ? 'bg-[#6B1D2A] border-[#6B1D2A] text-white' : 'bg-[#FBF3E4] border-[#E8D8BD] text-[#49372B] hover:border-[#C07D18]'
               )}
             >
               1. {L.modeWardrobe}
@@ -441,7 +441,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               onClick={() => { setLatestOrder(null); setView('catalog') }}
               className={clsx(
                 'px-3.5 py-2 rounded-lg text-xs font-bold border transition-colors',
-                view === 'catalog' ? 'bg-forest-500 border-forest-500 text-white' : 'bg-[#FAF9F6] border-[#E3E5DF] text-charcoal hover:border-forest-400'
+                view === 'catalog' ? 'bg-[#6B1D2A] border-[#6B1D2A] text-white' : 'bg-[#FBF3E4] border-[#E8D8BD] text-[#49372B] hover:border-[#C07D18]'
               )}
             >
               2. {L.modeCatalog}
@@ -451,12 +451,12 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               onClick={() => { setLatestOrder(null); setView('cart') }}
               className={clsx(
                 'px-3.5 py-2 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 transition-colors',
-                view === 'cart' ? 'bg-charcoal border-charcoal text-white' : 'bg-white border-[#E3E5DF] text-charcoal hover:border-charcoal'
+                view === 'cart' ? 'bg-[#521520] border-[#521520] text-white' : 'bg-[#FFF8EA] border-[#E8D8BD] text-[#49372B] hover:border-[#C07D18]'
               )}
             >
               <ShoppingCart size={14} /> {L.modeCart}
               {cartCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded bg-brass-500 text-white text-[10px] tabular-nums">
+                <span className="px-1.5 py-0.5 rounded bg-[#FDF8EB]0 text-white text-[10px] tabular-nums">
                   {cartCount}
                 </span>
               )}
@@ -466,7 +466,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               onClick={() => setView('orders')}
               className={clsx(
                 'px-3.5 py-2 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 transition-colors',
-                view === 'orders' ? 'bg-charcoal border-charcoal text-white' : 'bg-white border-[#E3E5DF] text-charcoal hover:border-charcoal'
+                view === 'orders' ? 'bg-[#521520] border-[#521520] text-white' : 'bg-[#FFF8EA] border-[#E8D8BD] text-[#49372B] hover:border-[#C07D18]'
               )}
             >
               <Package size={14} /> {L.modeOrders} ({orders.length})
@@ -475,8 +475,8 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
         </div>
 
         {/* Separation disclaimer */}
-        <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg px-3.5 py-2.5 flex items-start gap-2 text-xs text-slateMuted">
-          <Info size={14} className="text-forest-500 shrink-0 mt-0.5" />
+        <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg px-3.5 py-2.5 flex items-start gap-2 text-xs text-[#816D60]">
+          <Info size={14} className="text-[#6B1D2A] shrink-0 mt-0.5" />
           <span>{L.installNotIncluded}</span>
         </div>
       </div>
@@ -488,7 +488,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
         ) : (
           <div className="space-y-4 pb-24">
             {/* Step Progress Tabs (Clickable to jump back & edit without losing selections) */}
-            <div className="studio-card p-3 bg-white flex gap-1.5 overflow-x-auto">
+            <div className="studio-card p-3 bg-[#FFF8EA] flex gap-1.5 overflow-x-auto">
               {[
                 { id: 1, label: '1. Name & Room' },
                 { id: 2, label: '2. Body Material' },
@@ -504,10 +504,10 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   className={clsx(
                     'shrink-0 px-3 py-2 rounded-lg text-xs font-bold transition-colors border',
                     wizStep === st.id
-                      ? 'bg-forest-500 border-forest-500 text-white'
+                      ? 'bg-[#6B1D2A] border-[#6B1D2A] text-white'
                       : st.id < wizStep
-                      ? 'bg-forest-50 border-forest-200 text-forest-700'
-                      : 'bg-[#FAF9F6] border-[#E3E5DF] text-slateMuted'
+                      ? 'bg-[#FDF3F4] border-[#E8D8BD] text-[#6B1D2A]'
+                      : 'bg-[#FBF3E4] border-[#E8D8BD] text-[#816D60]'
                   )}
                 >
                   {st.label}
@@ -515,22 +515,22 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               ))}
             </div>
 
-            <div className="studio-card p-5 bg-white space-y-5">
+            <div className="studio-card p-5 bg-[#FFF8EA] space-y-5">
               {/* Step 1: Name & Room */}
               {wizStep === 1 && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-display font-bold text-lg text-charcoal">
+                    <h3 className="font-display font-bold text-lg text-[#49372B]">
                       Name your wardrobe & choose its room
                     </h3>
-                    <p className="text-xs text-slateMuted mt-0.5">
+                    <p className="text-xs text-[#816D60] mt-0.5">
                       We will suggest editable material estimates tailored to this wardrobe (almirah / almara).
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="wardrobe-name-input" className="block text-xs font-bold text-charcoal mb-1.5">
+                      <label htmlFor="wardrobe-name-input" className="block text-xs font-bold text-[#49372B] mb-1.5">
                         Wardrobe Name
                       </label>
                       <input
@@ -539,11 +539,11 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                         value={wardrobeName}
                         onChange={e => setWardrobeName(e.target.value)}
                         placeholder="e.g. Guest Bedroom Wardrobe"
-                        className="w-full h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3.5 text-sm font-semibold text-charcoal focus:outline-none focus:border-forest-500"
+                        className="w-full h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3.5 text-sm font-semibold text-[#49372B] focus:outline-none focus:border-[#6B1D2A]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-charcoal mb-1.5">Room</label>
+                      <label className="block text-xs font-bold text-[#49372B] mb-1.5">Room</label>
                       <div className="grid grid-cols-2 gap-2">
                         {(guide.rooms || ['guest bedroom', 'master bedroom', 'kids room', 'study room']).map(rm => (
                           <button
@@ -553,8 +553,8 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                             className={clsx(
                               'h-11 px-3 rounded-lg border text-xs font-bold capitalize text-left transition-colors',
                               wardrobeRoom === rm
-                                ? 'bg-forest-500 border-forest-500 text-white'
-                                : 'bg-[#FAF9F6] border-[#E3E5DF] text-charcoal hover:border-forest-400'
+                                ? 'bg-[#6B1D2A] border-[#6B1D2A] text-white'
+                                : 'bg-[#FBF3E4] border-[#E8D8BD] text-[#49372B] hover:border-[#C07D18]'
                             )}
                           >
                             {rm}
@@ -571,10 +571,10 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                 <div className="space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-display font-bold text-lg text-charcoal">Choose Body Material</h3>
-                      <p className="text-xs text-slateMuted">Select plywood sheets or solid wood planks with clear dimensions & demo pricing.</p>
+                      <h3 className="font-display font-bold text-lg text-[#49372B]">Choose Body Material</h3>
+                      <p className="text-xs text-[#816D60]">Select plywood sheets or solid wood planks with clear dimensions & demo pricing.</p>
                     </div>
-                    <div className="inline-flex bg-[#F5F5F0] p-1 rounded-lg border border-[#E3E5DF]">
+                    <div className="inline-flex bg-[#F3E3C3] p-1 rounded-lg border border-[#E8D8BD]">
                       {[
                         { id: 'plywood', label: 'Plywood (per sheet)' },
                         { id: 'solid_wood', label: 'Solid Wood (per plank)' },
@@ -585,7 +585,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                           onClick={() => setBodyGroup(tab.id)}
                           className={clsx(
                             'px-3 py-1.5 rounded-md text-xs font-bold transition-colors',
-                            bodyGroup === tab.id ? 'bg-forest-500 text-white' : 'text-slateMuted hover:text-charcoal'
+                            bodyGroup === tab.id ? 'bg-[#6B1D2A] text-white' : 'text-[#816D60] hover:text-[#49372B]'
                           )}
                         >
                           {tab.label}
@@ -604,34 +604,34 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                           disabled={!p.in_stock}
                           onClick={() => setSelectedBodyId(p.id)}
                           className={clsx(
-                            'rounded-xl border text-left overflow-hidden flex flex-col transition-colors bg-white disabled:opacity-50',
-                            active ? 'border-forest-500 ring-2 ring-forest-500/20' : 'border-[#E3E5DF] hover:border-forest-400'
+                            'rounded-xl border text-left overflow-hidden flex flex-col transition-colors bg-[#FFF8EA] disabled:opacity-50',
+                            active ? 'border-[#6B1D2A] ring-2 ring-[#C07D18]/25' : 'border-[#E8D8BD] hover:border-[#C07D18]'
                           )}
                         >
-                          <img src={p.image_url} alt={p.name} className="w-full h-32 object-cover border-b border-[#E3E5DF]" />
+                          <img src={p.image_url} alt={p.name} className="w-full h-32 object-cover border-b border-[#E8D8BD]" />
                           <div className="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
                             <div>
                               <div className="flex items-start justify-between gap-1">
-                                <p className="font-bold text-sm text-charcoal">{p.name}</p>
-                                {active && <Check size={16} className="text-forest-500 shrink-0" />}
+                                <p className="font-bold text-sm text-[#49372B]">{p.name}</p>
+                                {active && <Check size={16} className="text-[#6B1D2A] shrink-0" />}
                               </div>
-                              <p className="text-xs text-slateMuted mt-1">{p.spec_summary}</p>
+                              <p className="text-xs text-[#816D60] mt-1">{p.spec_summary}</p>
                               {p.specs?.thickness && (
-                                <p className="text-[11px] font-semibold text-charcoal mt-1">
+                                <p className="text-[11px] font-semibold text-[#49372B] mt-1">
                                   Sheet: {p.specs.sheet_size} · Thickness: {p.specs.thickness}
                                 </p>
                               )}
                               {p.specs?.wood_type && (
-                                <p className="text-[11px] font-semibold text-charcoal mt-1">
+                                <p className="text-[11px] font-semibold text-[#49372B] mt-1">
                                   Wood: {p.specs.wood_type} · {p.specs.dimensions}
                                 </p>
                               )}
                             </div>
-                            <div className="pt-2 border-t border-[#E3E5DF] flex items-center justify-between">
-                              <span className="font-extrabold font-display text-base text-forest-700 tabular-nums">
-                                {formatINR(p.price)} <span className="text-xs font-normal text-slateMuted">{p.selling_unit}</span>
+                            <div className="pt-2 border-t border-[#E8D8BD] flex items-center justify-between">
+                              <span className="font-extrabold font-display text-base text-[#6B1D2A] tabular-nums">
+                                {formatINR(p.price)} <span className="text-xs font-normal text-[#816D60]">{p.selling_unit}</span>
                               </span>
-                              <span className="text-[10px] font-bold text-brass-700 bg-brass-50 px-1.5 py-0.5 rounded">Demo Price</span>
+                              <span className="text-[10px] font-bold text-[#9A6210] bg-[#FDF8EB] px-1.5 py-0.5 rounded">Demo Price</span>
                             </div>
                           </div>
                         </button>
@@ -640,15 +640,15 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   </div>
 
                   {selectedBody && (
-                    <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-bold text-charcoal">
+                        <p className="text-xs font-bold text-[#49372B]">
                           Estimated {selectedBody.unit_label_short}s needed
-                          <span className="ml-2 px-2 py-0.5 rounded bg-brass-50 border border-brass-200 text-[10px] font-bold text-brass-700">
+                          <span className="ml-2 px-2 py-0.5 rounded bg-[#FDF8EB] border border-[#F0D496] text-[10px] font-bold text-[#9A6210]">
                             Editable Estimate
                           </span>
                         </p>
-                        <p className="text-[11px] text-slateMuted mt-0.5">Adjust based on your carpenter&apos;s measurement.</p>
+                        <p className="text-[11px] text-[#816D60] mt-0.5">Adjust based on your carpenter&apos;s measurement.</p>
                       </div>
                       <QtyStepper value={bodyQty} onChange={setBodyQty} unit={selectedBody.unit_label_short} />
                     </div>
@@ -660,10 +660,10 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               {wizStep === 3 && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-display font-bold text-lg text-charcoal">
+                    <h3 className="font-display font-bold text-lg text-[#49372B]">
                       Choose Surface Finish ({bodyGroup === 'plywood' ? 'For Plywood' : 'For Solid Wood'})
                     </h3>
-                    <p className="text-xs text-slateMuted">Only finishes compatible with your chosen body material are shown.</p>
+                    <p className="text-xs text-[#816D60]">Only finishes compatible with your chosen body material are shown.</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -675,30 +675,30 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                           type="button"
                           onClick={() => setSelectedFinishId(f.id)}
                           className={clsx(
-                            'rounded-xl border text-left overflow-hidden flex flex-col transition-colors bg-white',
-                            active ? 'border-forest-500 ring-2 ring-forest-500/20' : 'border-[#E3E5DF] hover:border-forest-400'
+                            'rounded-xl border text-left overflow-hidden flex flex-col transition-colors bg-[#FFF8EA]',
+                            active ? 'border-[#6B1D2A] ring-2 ring-[#C07D18]/25' : 'border-[#E8D8BD] hover:border-[#C07D18]'
                           )}
                         >
-                          <img src={f.image_url} alt={f.name} className="w-full h-32 object-cover border-b border-[#E3E5DF]" />
+                          <img src={f.image_url} alt={f.name} className="w-full h-32 object-cover border-b border-[#E8D8BD]" />
                           <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
                             <div>
                               <div className="flex items-start justify-between gap-1">
-                                <p className="font-bold text-sm text-charcoal">{f.name}</p>
-                                {active && <Check size={16} className="text-forest-500 shrink-0" />}
+                                <p className="font-bold text-sm text-[#49372B]">{f.name}</p>
+                                {active && <Check size={16} className="text-[#6B1D2A] shrink-0" />}
                               </div>
                               <div className="flex items-center gap-2 mt-1.5">
                                 {f.specs?.color_hex && (
                                   <span
                                     style={{ backgroundColor: f.specs.color_hex }}
-                                    className="w-5 h-5 rounded border border-[#E3E5DF] shrink-0"
+                                    className="w-5 h-5 rounded border border-[#E8D8BD] shrink-0"
                                   />
                                 )}
-                                <span className="text-xs text-slateMuted">{f.specs?.texture || f.spec_summary}</span>
+                                <span className="text-xs text-[#816D60]">{f.specs?.texture || f.spec_summary}</span>
                               </div>
                             </div>
-                            <div className="pt-2 border-t border-[#E3E5DF] flex items-center justify-between">
-                              <span className="font-extrabold font-display text-base text-forest-700 tabular-nums">
-                                {formatINR(f.price)} <span className="text-xs font-normal text-slateMuted">{f.selling_unit}</span>
+                            <div className="pt-2 border-t border-[#E8D8BD] flex items-center justify-between">
+                              <span className="font-extrabold font-display text-base text-[#6B1D2A] tabular-nums">
+                                {formatINR(f.price)} <span className="text-xs font-normal text-[#816D60]">{f.selling_unit}</span>
                               </span>
                             </div>
                           </div>
@@ -708,11 +708,11 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   </div>
 
                   {selectedFinish && (
-                    <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-bold text-charcoal">
+                        <p className="text-xs font-bold text-[#49372B]">
                           Estimated finish quantity
-                          <span className="ml-2 px-2 py-0.5 rounded bg-brass-50 border border-brass-200 text-[10px] font-bold text-brass-700">
+                          <span className="ml-2 px-2 py-0.5 rounded bg-[#FDF8EB] border border-[#F0D496] text-[10px] font-bold text-[#9A6210]">
                             Editable Estimate
                           </span>
                         </p>
@@ -727,8 +727,8 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               {wizStep === 4 && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-display font-bold text-lg text-charcoal">Choose Handles & Quantity</h3>
-                    <p className="text-xs text-slateMuted">Compare close-up profile views and finish tones.</p>
+                    <h3 className="font-display font-bold text-lg text-[#49372B]">Choose Handles & Quantity</h3>
+                    <p className="text-xs text-[#816D60]">Compare close-up profile views and finish tones.</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -740,21 +740,21 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                           type="button"
                           onClick={() => setSelectedHandleId(h.id)}
                           className={clsx(
-                            'rounded-xl border text-left overflow-hidden flex flex-col transition-colors bg-white',
-                            active ? 'border-forest-500 ring-2 ring-forest-500/20' : 'border-[#E3E5DF] hover:border-forest-400'
+                            'rounded-xl border text-left overflow-hidden flex flex-col transition-colors bg-[#FFF8EA]',
+                            active ? 'border-[#6B1D2A] ring-2 ring-[#C07D18]/25' : 'border-[#E8D8BD] hover:border-[#C07D18]'
                           )}
                         >
-                          <img src={h.image_url} alt={h.name} className="w-full h-36 object-cover border-b border-[#E3E5DF]" />
+                          <img src={h.image_url} alt={h.name} className="w-full h-36 object-cover border-b border-[#E8D8BD]" />
                           <div className="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
                             <div>
                               <div className="flex items-start justify-between gap-1">
-                                <p className="font-bold text-xs text-charcoal">{h.name}</p>
-                                {active && <Check size={15} className="text-forest-500 shrink-0" />}
+                                <p className="font-bold text-xs text-[#49372B]">{h.name}</p>
+                                {active && <Check size={15} className="text-[#6B1D2A] shrink-0" />}
                               </div>
-                              <p className="text-[11px] text-slateMuted mt-0.5">{h.spec_summary}</p>
+                              <p className="text-[11px] text-[#816D60] mt-0.5">{h.spec_summary}</p>
                             </div>
-                            <p className="font-extrabold font-display text-sm text-forest-700 tabular-nums pt-2 border-t border-[#E3E5DF]">
-                              {formatINR(h.price)} <span className="text-[11px] font-normal text-slateMuted">{h.selling_unit}</span>
+                            <p className="font-extrabold font-display text-sm text-[#6B1D2A] tabular-nums pt-2 border-t border-[#E8D8BD]">
+                              {formatINR(h.price)} <span className="text-[11px] font-normal text-[#816D60]">{h.selling_unit}</span>
                             </p>
                           </div>
                         </button>
@@ -763,10 +763,10 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   </div>
 
                   {selectedHandle && (
-                    <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-bold text-charcoal">Number of Handles</p>
-                        <p className="text-[11px] text-slateMuted">Sold per piece ({formatINR(selectedHandle.price)} each)</p>
+                        <p className="text-xs font-bold text-[#49372B]">Number of Handles</p>
+                        <p className="text-[11px] text-[#816D60]">Sold per piece ({formatINR(selectedHandle.price)} each)</p>
                       </div>
                       <QtyStepper value={handleQty} onChange={setHandleQty} unit="piece" />
                     </div>
@@ -778,21 +778,21 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               {wizStep === 5 && (
                 <div className="space-y-5">
                   <div>
-                    <h3 className="font-display font-bold text-lg text-charcoal">Optional Fittings — Hinges & Drawer Channels</h3>
-                    <p className="text-xs text-slateMuted">Selling units (per pair or per set) are clearly marked on each fitting.</p>
+                    <h3 className="font-display font-bold text-lg text-[#49372B]">Optional Fittings — Hinges & Drawer Channels</h3>
+                    <p className="text-xs text-[#816D60]">Selling units (per pair or per set) are clearly marked on each fitting.</p>
                   </div>
 
                   {/* Hinges */}
-                  <div className="border border-[#E3E5DF] rounded-xl p-4 space-y-3">
+                  <div className="border border-[#E8D8BD] rounded-xl p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={includeHinges}
                           onChange={e => setIncludeHinges(e.target.checked)}
-                          className="rounded border-[#E3E5DF] text-forest-500 focus:ring-forest-500"
+                          className="rounded border-[#E8D8BD] text-[#6B1D2A] focus:ring-[#C07D18]"
                         />
-                        <span className="text-sm font-bold text-charcoal">Include Door Hinges</span>
+                        <span className="text-sm font-bold text-[#49372B]">Include Door Hinges</span>
                       </label>
                       {includeHinges && selectedHinge && (
                         <QtyStepper value={hingeQty} onChange={setHingeQty} unit={selectedHinge.unit_label_short} />
@@ -808,16 +808,16 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                               type="button"
                               onClick={() => setSelectedHingeId(h.id)}
                               className={clsx(
-                                'p-3 rounded-xl border text-left flex items-center gap-3 bg-white',
-                                active ? 'border-forest-500 ring-1 ring-forest-500' : 'border-[#E3E5DF]'
+                                'p-3 rounded-xl border text-left flex items-center gap-3 bg-[#FFF8EA]',
+                                active ? 'border-[#6B1D2A] ring-1 ring-[#C07D18]' : 'border-[#E8D8BD]'
                               )}
                             >
-                              <img src={h.image_url} alt={h.name} className="w-16 h-16 rounded-lg object-cover border border-[#E3E5DF] shrink-0" />
+                              <img src={h.image_url} alt={h.name} className="w-16 h-16 rounded-lg object-cover border border-[#E8D8BD] shrink-0" />
                               <div className="min-w-0 flex-1">
-                                <p className="text-xs font-bold text-charcoal">{h.name}</p>
-                                <p className="text-[11px] text-slateMuted">{h.spec_summary}</p>
-                                <p className="text-xs font-extrabold text-forest-700 mt-1 tabular-nums">
-                                  {formatINR(h.price)} <span className="font-semibold text-brass-700">({h.selling_unit})</span>
+                                <p className="text-xs font-bold text-[#49372B]">{h.name}</p>
+                                <p className="text-[11px] text-[#816D60]">{h.spec_summary}</p>
+                                <p className="text-xs font-extrabold text-[#6B1D2A] mt-1 tabular-nums">
+                                  {formatINR(h.price)} <span className="font-semibold text-[#9A6210]">({h.selling_unit})</span>
                                 </p>
                               </div>
                             </button>
@@ -828,16 +828,16 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   </div>
 
                   {/* Drawer Channels */}
-                  <div className="border border-[#E3E5DF] rounded-xl p-4 space-y-3">
+                  <div className="border border-[#E8D8BD] rounded-xl p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={includeChannels}
                           onChange={e => setIncludeChannels(e.target.checked)}
-                          className="rounded border-[#E3E5DF] text-forest-500 focus:ring-forest-500"
+                          className="rounded border-[#E8D8BD] text-[#6B1D2A] focus:ring-[#C07D18]"
                         />
-                        <span className="text-sm font-bold text-charcoal">Include Drawer Channels</span>
+                        <span className="text-sm font-bold text-[#49372B]">Include Drawer Channels</span>
                       </label>
                       {includeChannels && selectedChannel && (
                         <QtyStepper value={channelQty} onChange={setChannelQty} unit={selectedChannel.unit_label_short} />
@@ -853,16 +853,16 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                               type="button"
                               onClick={() => setSelectedChannelId(c.id)}
                               className={clsx(
-                                'p-3 rounded-xl border text-left flex items-center gap-3 bg-white',
-                                active ? 'border-forest-500 ring-1 ring-forest-500' : 'border-[#E3E5DF]'
+                                'p-3 rounded-xl border text-left flex items-center gap-3 bg-[#FFF8EA]',
+                                active ? 'border-[#6B1D2A] ring-1 ring-[#C07D18]' : 'border-[#E8D8BD]'
                               )}
                             >
-                              <img src={c.image_url} alt={c.name} className="w-16 h-16 rounded-lg object-cover border border-[#E3E5DF] shrink-0" />
+                              <img src={c.image_url} alt={c.name} className="w-16 h-16 rounded-lg object-cover border border-[#E8D8BD] shrink-0" />
                               <div className="min-w-0 flex-1">
-                                <p className="text-xs font-bold text-charcoal">{c.name}</p>
-                                <p className="text-[11px] text-slateMuted">{c.spec_summary}</p>
-                                <p className="text-xs font-extrabold text-forest-700 mt-1 tabular-nums">
-                                  {formatINR(c.price)} <span className="font-semibold text-brass-700">({c.selling_unit})</span>
+                                <p className="text-xs font-bold text-[#49372B]">{c.name}</p>
+                                <p className="text-[11px] text-[#816D60]">{c.spec_summary}</p>
+                                <p className="text-xs font-extrabold text-[#6B1D2A] mt-1 tabular-nums">
+                                  {formatINR(c.price)} <span className="font-semibold text-[#9A6210]">({c.selling_unit})</span>
                                 </p>
                               </div>
                             </button>
@@ -879,32 +879,32 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-display font-bold text-lg text-charcoal">
+                      <h3 className="font-display font-bold text-lg text-[#49372B]">
                         Itemised Review — {wardrobeName}
                       </h3>
-                      <p className="text-xs text-slateMuted capitalize">
+                      <p className="text-xs text-[#816D60] capitalize">
                         Room: {wardrobeRoom} · Site: {siteName}
                       </p>
                     </div>
-                    <span className="px-2.5 py-1 rounded bg-brass-50 border border-brass-200 text-xs font-bold text-brass-700">
+                    <span className="px-2.5 py-1 rounded bg-[#FDF8EB] border border-[#F0D496] text-xs font-bold text-[#9A6210]">
                       Demo Prices · Installation Excluded
                     </span>
                   </div>
 
-                  <div className="divide-y divide-[#E3E5DF] border border-[#E3E5DF] rounded-xl overflow-hidden">
+                  <div className="divide-y divide-[#E8D8BD] border border-[#E8D8BD] rounded-xl overflow-hidden">
                     {wardrobeLines.map((line, idx) => (
-                      <div key={idx} className="p-3.5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div key={idx} className="p-3.5 bg-[#FFF8EA] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <img src={line.product.image_url} alt={line.product.name} className="w-14 h-14 rounded-lg object-cover border border-[#E3E5DF] shrink-0" />
+                          <img src={line.product.image_url} alt={line.product.name} className="w-14 h-14 rounded-lg object-cover border border-[#E8D8BD] shrink-0" />
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-[10px] font-bold uppercase text-slateMuted">{line.roleLabel}</span>
+                              <span className="text-[10px] font-bold uppercase text-[#816D60]">{line.roleLabel}</span>
                               {line.isEstimate && (
-                                <span className="text-[10px] font-bold text-brass-700 bg-brass-50 px-1.5 py-0.5 rounded">Editable Estimate</span>
+                                <span className="text-[10px] font-bold text-[#9A6210] bg-[#FDF8EB] px-1.5 py-0.5 rounded">Editable Estimate</span>
                               )}
                             </div>
-                            <p className="font-bold text-sm text-charcoal">{line.product.name}</p>
-                            <p className="text-xs text-slateMuted">
+                            <p className="font-bold text-sm text-[#49372B]">{line.product.name}</p>
+                            <p className="text-xs text-[#816D60]">
                               {formatINR(line.product.price)} {line.product.selling_unit} × {line.quantity}
                             </p>
                           </div>
@@ -914,11 +914,11 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                           <button
                             type="button"
                             onClick={() => setWizStep(line.step)}
-                            className="text-xs font-semibold text-forest-600 hover:underline"
+                            className="text-xs font-semibold text-[#6B1D2A] hover:underline"
                           >
                             Change
                           </button>
-                          <span className="font-extrabold font-display text-base text-charcoal tabular-nums">
+                          <span className="font-extrabold font-display text-base text-[#49372B] tabular-nums">
                             {formatINRPaise(line.product.price_paise * line.quantity)}
                           </span>
                         </div>
@@ -926,12 +926,12 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                     ))}
                   </div>
 
-                  <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl p-4 flex items-center justify-between">
+                  <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl p-4 flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-bold text-charcoal uppercase">Estimated Materials Total</p>
-                      <p className="text-[11px] text-slateMuted">Installation labour quoted separately by your supervisor</p>
+                      <p className="text-xs font-bold text-[#49372B] uppercase">Estimated Materials Total</p>
+                      <p className="text-[11px] text-[#816D60]">Installation labour quoted separately by your supervisor</p>
                     </div>
-                    <span className="text-2xl font-extrabold font-display text-forest-700 tabular-nums">
+                    <span className="text-2xl font-extrabold font-display text-[#6B1D2A] tabular-nums">
                       {formatINRPaise(wardrobeRunningTotalPaise)}
                     </span>
                   </div>
@@ -940,7 +940,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                     type="button"
                     onClick={handleAddBundleToCart}
                     disabled={addingBundle || wardrobeLines.length === 0}
-                    className="tap-target w-full rounded-xl bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
+                    className="tap-target w-full rounded-xl bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
                   >
                     <ShoppingCart size={17} /> {addingBundle ? 'Adding to cart…' : L.addBundleToCart}
                   </button>
@@ -948,12 +948,12 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               )}
 
               {/* Step Back / Next Navigation */}
-              <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#E3E5DF]">
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#E8D8BD]">
                 <button
                   type="button"
                   onClick={() => setWizStep(s => Math.max(1, s - 1))}
                   disabled={wizStep === 1}
-                  className="tap-target px-4 rounded-lg border border-[#E3E5DF] bg-white text-xs font-bold text-charcoal inline-flex items-center gap-1.5 disabled:opacity-40"
+                  className="tap-target px-4 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] text-xs font-bold text-[#49372B] inline-flex items-center gap-1.5 disabled:opacity-40"
                 >
                   <ArrowLeft size={14} /> Back
                 </button>
@@ -961,7 +961,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   <button
                     type="button"
                     onClick={() => setWizStep(s => Math.min(6, s + 1))}
-                    className="tap-target px-5 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                    className="tap-target px-5 rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white text-xs font-bold inline-flex items-center gap-1.5"
                   >
                     Next Step <ArrowRight size={14} />
                   </button>
@@ -972,9 +972,9 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
             {/* Sticky Thumb-Reach Running Total Bar */}
             {wizStep < 6 && (
               <div className="fixed bottom-16 lg:bottom-4 left-4 right-4 lg:left-[272px] lg:right-8 z-20 max-w-4xl mx-auto">
-                <div className="bg-charcoal text-white rounded-xl px-4 py-3 shadow-elevated flex items-center justify-between gap-3 border border-forest-800">
+                <div className="bg-[#521520] text-white rounded-xl px-4 py-3 shadow-elevated flex items-center justify-between gap-3 border border-[#C07D18]/50">
                   <div>
-                    <p className="text-[11px] text-forest-200 font-semibold">
+                    <p className="text-[11px] text-[#F3E3C3] font-semibold">
                       {wardrobeName} ({wardrobeRoom})
                     </p>
                     <p className="text-lg font-extrabold font-display tabular-nums">
@@ -984,7 +984,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   <button
                     type="button"
                     onClick={() => setWizStep(6)}
-                    className="tap-target px-4 rounded-lg bg-brass-500 hover:bg-brass-600 text-white text-xs font-bold shrink-0"
+                    className="tap-target px-4 rounded-lg bg-[#C07D18] hover:bg-[#A66A12] text-white text-xs font-bold shrink-0"
                   >
                     {L.reviewSelections}
                   </button>
@@ -998,23 +998,23 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
       {/* ================= VIEW 2: SHOP INDIVIDUAL ITEMS ================= */}
       {view === 'catalog' && (
         <div className="space-y-4">
-          <div className="studio-card p-4 bg-white space-y-3">
+          <div className="studio-card p-4 bg-[#FFF8EA] space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
               <div className="md:col-span-6 relative">
-                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slateMuted" />
+                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#816D60]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder='Search "matte black handle", "plywood", "wardrobe", "almirah", "almara"...'
-                  className="w-full h-11 pl-9 pr-3 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] text-sm text-charcoal placeholder:text-slateMuted"
+                  className="w-full h-11 pl-9 pr-3 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] text-sm text-[#49372B] placeholder:text-[#816D60]"
                 />
               </div>
               <div className="md:col-span-3">
                 <select
                   value={maxPriceFilter}
                   onChange={e => setMaxPriceFilter(e.target.value)}
-                  className="w-full h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3 text-xs font-semibold text-charcoal"
+                  className="w-full h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3 text-xs font-semibold text-[#49372B]"
                 >
                   <option value="">Any Price</option>
                   <option value="500">Under ₹500</option>
@@ -1022,12 +1022,12 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   <option value="3000">Under ₹3,000</option>
                 </select>
               </div>
-              <label className="md:col-span-3 h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3 flex items-center gap-2 text-xs font-semibold text-charcoal cursor-pointer">
+              <label className="md:col-span-3 h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3 flex items-center gap-2 text-xs font-semibold text-[#49372B] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={e => setInStockOnly(e.target.checked)}
-                  className="rounded border-[#E3E5DF] text-forest-500"
+                  className="rounded border-[#E8D8BD] text-[#6B1D2A]"
                 />
                 In stock only
               </label>
@@ -1042,8 +1042,8 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   className={clsx(
                     'shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors',
                     categoryFilter === c.id
-                      ? 'bg-forest-500 border-forest-500 text-white'
-                      : 'bg-white border-[#E3E5DF] text-slateMuted hover:text-charcoal'
+                      ? 'bg-[#6B1D2A] border-[#6B1D2A] text-white'
+                      : 'bg-[#FFF8EA] border-[#E8D8BD] text-[#816D60] hover:text-[#49372B]'
                   )}
                 >
                   {c.label}
@@ -1052,14 +1052,14 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
             </div>
 
             {catalogData?.recognized_wardrobe_intent && (
-              <div className="bg-forest-50 border border-forest-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-forest-800 flex items-center gap-1.5">
+              <div className="bg-[#FDF3F4] border border-[#E8D8BD] rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-[#6B1D2A] flex items-center gap-1.5">
                   <Sparkles size={14} /> Showing wardrobe / almirah / almara materials. Want a guided step-by-step build?
                 </span>
                 <button
                   type="button"
                   onClick={() => setView('wardrobe')}
-                  className="px-3 py-1.5 rounded-lg bg-forest-500 text-white font-bold text-xs"
+                  className="px-3 py-1.5 rounded-lg bg-[#6B1D2A] text-white font-bold text-xs"
                 >
                   Open Wardrobe Builder
                 </button>
@@ -1080,10 +1080,10 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
               {products.map(prod => {
                 const qty = cardQtyMap[prod.id] || 1
                 return (
-                  <div key={prod.id} className="studio-card bg-white overflow-hidden flex flex-col justify-between">
+                  <div key={prod.id} className="group studio-card bg-[#FFF8EA] overflow-hidden flex flex-col justify-between transition-all hover:shadow-elevated hover:border-[#C07D18]/70">
                     <div>
-                      <div className="relative bg-[#F5F5F0] border-b border-[#E3E5DF]">
-                        <img src={prod.image_url} alt={prod.name} className="w-full h-40 object-cover" />
+                      <div className="relative bg-[#F3E3C3] border-b border-[#E8D8BD] overflow-hidden">
+                        <img src={prod.image_url} alt={prod.name} className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" />
                         <span className={clsx(
                           'absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-bold border',
                           prod.in_stock
@@ -1096,20 +1096,20 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
 
                       <div className="p-4 space-y-1.5">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[11px] font-bold uppercase text-slateMuted">{prod.category.replace('_', ' ')}</span>
-                          <span className="text-[10px] font-bold text-brass-700 bg-brass-50 px-1.5 py-0.5 rounded">Demo Price</span>
+                          <span className="text-[11px] font-bold uppercase text-[#816D60]">{prod.category.replace('_', ' ')}</span>
+                          <span className="text-[10px] font-bold text-[#9A6210] bg-[#FDF8EB] px-1.5 py-0.5 rounded">Demo Price</span>
                         </div>
-                        <h3 className="font-display font-bold text-base text-charcoal leading-snug">{prod.name}</h3>
-                        <p className="text-xs text-slateMuted">{prod.spec_summary}</p>
+                        <h3 className="font-display font-bold text-base text-[#49372B] leading-snug">{prod.name}</h3>
+                        <p className="text-xs text-[#816D60]">{prod.spec_summary}</p>
                       </div>
                     </div>
 
-                    <div className="p-4 pt-2 border-t border-[#E3E5DF] space-y-3">
+                    <div className="p-4 pt-2 border-t border-[#E8D8BD] space-y-3">
                       <div className="flex items-baseline justify-between">
-                        <span className="text-xl font-extrabold font-display text-charcoal tabular-nums">
+                        <span className="text-xl font-extrabold font-display text-[#49372B] tabular-nums">
                           {formatINR(prod.price)}
                         </span>
-                        <span className="text-xs font-semibold text-slateMuted">{prod.selling_unit}</span>
+                        <span className="text-xs font-semibold text-[#816D60]">{prod.selling_unit}</span>
                       </div>
 
                       {prod.in_stock ? (
@@ -1122,14 +1122,14 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                           <button
                             type="button"
                             onClick={() => handleAddIndividual(prod, false)}
-                            className="flex-1 tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold px-3"
+                            className="flex-1 tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white text-xs font-bold px-3"
                           >
                             Add to Cart
                           </button>
                           <button
                             type="button"
                             onClick={() => handleAddIndividual(prod, true)}
-                            className="tap-target rounded-lg bg-charcoal hover:bg-forest-700 text-white text-xs font-bold px-3"
+                            className="tap-target rounded-lg bg-[#49372B] hover:bg-[#521520] text-white text-xs font-bold px-3 transition-colors"
                           >
                             Buy Now
                           </button>
@@ -1138,7 +1138,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                         <button
                           type="button"
                           disabled
-                          className="w-full tap-target rounded-lg bg-neutral-100 border border-[#E3E5DF] text-slateMuted text-xs font-bold cursor-not-allowed"
+                          className="w-full tap-target rounded-lg bg-neutral-100 border border-[#E8D8BD] text-[#816D60] text-xs font-bold cursor-not-allowed"
                         >
                           Currently Unavailable
                         </button>
@@ -1173,10 +1173,10 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
             description="Build a guided wardrobe or browse individual plywood, laminates, handles, hinges, and channels."
             action={
               <div className="flex flex-wrap gap-2 justify-center">
-                <button type="button" onClick={() => setView('wardrobe')} className="px-4 py-2 rounded-lg bg-forest-500 text-white text-xs font-bold">
+                <button type="button" onClick={() => setView('wardrobe')} className="px-4 py-2 rounded-lg bg-[#6B1D2A] text-white text-xs font-bold">
                   {L.modeWardrobe}
                 </button>
-                <button type="button" onClick={() => setView('catalog')} className="px-4 py-2 rounded-lg bg-white border border-[#E3E5DF] text-charcoal text-xs font-bold">
+                <button type="button" onClick={() => setView('catalog')} className="px-4 py-2 rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-[#49372B] text-xs font-bold">
                   {L.modeCatalog}
                 </button>
               </div>
@@ -1197,9 +1197,9 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   </div>
                   <div className="space-y-1.5">
                     {unavailableConflict.unavailable_items?.map(u => (
-                      <div key={u.cart_item_id} className="bg-white border border-red-200 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
+                      <div key={u.cart_item_id} className="bg-[#FFF8EA] border border-red-200 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
                         <div>
-                          <span className="font-bold text-charcoal">{u.product_name}</span>
+                          <span className="font-bold text-[#49372B]">{u.product_name}</span>
                           <span className="text-red-700 ml-2">({u.reason})</span>
                         </div>
                         <button
@@ -1227,8 +1227,8 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                   </div>
                   <div className="space-y-1.5">
                     {priceConflict.price_changes?.map(pc => (
-                      <div key={pc.product_id} className="bg-white border border-amber-200 rounded-lg p-2.5 flex items-center justify-between text-xs">
-                        <span className="font-bold text-charcoal">{pc.product_name} (×{pc.quantity})</span>
+                      <div key={pc.product_id} className="bg-[#FFF8EA] border border-amber-200 rounded-lg p-2.5 flex items-center justify-between text-xs">
+                        <span className="font-bold text-[#49372B]">{pc.product_name} (×{pc.quantity})</span>
                         <span className="tabular-nums">
                           <span className="line-through text-red-700 mr-2">{formatINR(pc.old_price)}</span>
                           <strong className="text-emerald-700">{formatINR(pc.new_price)}</strong>
@@ -1240,22 +1240,22 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                     type="button"
                     onClick={() => handlePlaceOrder(true)}
                     disabled={checkingOut}
-                    className="tap-target w-full rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-xs"
+                    className="tap-target w-full rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-xs"
                   >
                     Accept Updated Prices & {L.placeOrder}
                   </button>
                 </div>
               )}
 
-              <div className="studio-card bg-white divide-y divide-[#E3E5DF] overflow-hidden">
+              <div className="studio-card bg-[#FFF8EA] divide-y divide-[#E8D8BD] overflow-hidden">
                 {cart.items.map(item => (
                   <div key={item.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
-                      <img src={item.image_url} alt={item.product_name} className="w-16 h-16 rounded-lg object-cover border border-[#E3E5DF] shrink-0" />
+                      <img src={item.image_url} alt={item.product_name} className="w-16 h-16 rounded-lg object-cover border border-[#E8D8BD] shrink-0" />
                       <div className="min-w-0">
-                        <p className="font-bold text-sm text-charcoal">{item.product_name}</p>
-                        <p className="text-xs text-slateMuted truncate">{item.selected_variant || item.spec_summary}</p>
-                        <p className="text-xs font-semibold text-forest-700 mt-1 tabular-nums">
+                        <p className="font-bold text-sm text-[#49372B]">{item.product_name}</p>
+                        <p className="text-xs text-[#816D60] truncate">{item.selected_variant || item.spec_summary}</p>
+                        <p className="text-xs font-semibold text-[#6B1D2A] mt-1 tabular-nums">
                           {formatINR(item.unit_price)} {item.selling_unit}
                         </p>
                         {!item.available && (
@@ -1272,7 +1272,7 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
                         max={Math.max(item.quantity, item.stock_qty || 1)}
                         onChange={(v) => handleUpdateCartQty(item.id, v)}
                       />
-                      <span className="font-extrabold font-display text-base text-charcoal tabular-nums min-w-[76px] text-right">
+                      <span className="font-extrabold font-display text-base text-[#49372B] tabular-nums min-w-[76px] text-right">
                         {formatINR(item.line_total)}
                       </span>
                       <button
@@ -1290,71 +1290,71 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
             </div>
 
             {/* Checkout Summary Card */}
-            <div className="lg:col-span-5 studio-card p-5 bg-white space-y-4">
-              <h3 className="font-display font-bold text-base text-charcoal">Checkout & Delivery Review</h3>
+            <div className="lg:col-span-5 studio-card p-5 bg-[#FFF8EA] space-y-4">
+              <h3 className="font-display font-bold text-base text-[#49372B]">Checkout & Delivery Review</h3>
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-bold text-charcoal mb-1">Project Site</label>
+                  <label className="block font-bold text-[#49372B] mb-1">Project Site</label>
                   <input
                     type="text"
                     readOnly
                     value={siteName || ''}
-                    className="w-full h-10 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3 font-semibold text-charcoal"
+                    className="w-full h-10 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3 font-semibold text-[#49372B]"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-charcoal mb-1">Site Delivery Address</label>
+                  <label className="block font-bold text-[#49372B] mb-1">Site Delivery Address</label>
                   <input
                     type="text"
                     value={deliveryAddress}
                     onChange={e => setDeliveryAddress(e.target.value)}
-                    className="w-full h-10 rounded-lg border border-[#E3E5DF] bg-white px-3 text-charcoal"
+                    className="w-full h-10 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] px-3 text-[#49372B]"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-charcoal mb-1">Delivery / Gate Note (optional)</label>
+                  <label className="block font-bold text-[#49372B] mb-1">Delivery / Gate Note (optional)</label>
                   <input
                     type="text"
                     value={deliveryNotes}
                     onChange={e => setDeliveryNotes(e.target.value)}
                     placeholder="e.g. Call site supervisor Ravi on arrival"
-                    className="w-full h-10 rounded-lg border border-[#E3E5DF] bg-white px-3 text-charcoal"
+                    className="w-full h-10 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] px-3 text-[#49372B]"
                   />
                 </div>
               </div>
 
-              <div className="border-t border-[#E3E5DF] pt-3 space-y-2 text-xs">
-                <div className="flex justify-between text-slateMuted">
+              <div className="border-t border-[#E8D8BD] pt-3 space-y-2 text-xs">
+                <div className="flex justify-between text-[#816D60]">
                   <span>Materials Subtotal</span>
-                  <span className="font-bold text-charcoal tabular-nums">{formatINR(cart.materials_subtotal)}</span>
+                  <span className="font-bold text-[#49372B] tabular-nums">{formatINR(cart.materials_subtotal)}</span>
                 </div>
-                <div className="flex justify-between text-slateMuted">
+                <div className="flex justify-between text-[#816D60]">
                   <span>Demo Delivery & Handling</span>
-                  <span className="font-semibold text-charcoal tabular-nums">{formatINR(cart.delivery_charge)}</span>
+                  <span className="font-semibold text-[#49372B] tabular-nums">{formatINR(cart.delivery_charge)}</span>
                 </div>
-                <div className="flex justify-between text-slateMuted">
+                <div className="flex justify-between text-[#816D60]">
                   <span>Carpentry / Site Installation</span>
-                  <span className="font-semibold text-brass-700">Not included (quote separately)</span>
+                  <span className="font-semibold text-[#9A6210]">Not included (quote separately)</span>
                 </div>
-                <div className="flex justify-between items-baseline pt-2 border-t border-[#E3E5DF]">
-                  <span className="font-bold text-sm text-charcoal">Order Total</span>
-                  <span className="text-2xl font-extrabold font-display text-forest-700 tabular-nums">
+                <div className="flex justify-between items-baseline pt-2 border-t border-[#E8D8BD]">
+                  <span className="font-bold text-sm text-[#49372B]">Order Total</span>
+                  <span className="text-2xl font-extrabold font-display text-[#6B1D2A] tabular-nums">
                     {formatINR(cart.total)}
                   </span>
                 </div>
               </div>
 
-              <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg p-3 text-xs flex items-center justify-between">
-                <span className="font-semibold text-slateMuted">Payment Method</span>
-                <span className="font-bold text-charcoal">{L.payLater}</span>
+              <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg p-3 text-xs flex items-center justify-between">
+                <span className="font-semibold text-[#816D60]">Payment Method</span>
+                <span className="font-bold text-[#49372B]">{L.payLater}</span>
               </div>
 
               <button
                 type="button"
                 onClick={() => handlePlaceOrder(false)}
                 disabled={checkingOut}
-                className="tap-target w-full rounded-xl bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm shadow-action disabled:opacity-50"
+                className="tap-target w-full rounded-xl bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm shadow-action disabled:opacity-50"
               >
                 {checkingOut ? 'Verifying prices & placing order…' : L.placeOrder}
               </button>
@@ -1394,23 +1394,23 @@ export default function MaterialsShop({ siteId, siteName, siteAddress, language 
 
 function QtyStepper({ value, onChange, unit, max = 500 }) {
   return (
-    <div className="inline-flex items-center gap-1.5 bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg p-1">
+    <div className="inline-flex items-center gap-1.5 bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg p-1">
       <button
         type="button"
         onClick={() => onChange(Math.max(1, value - 1))}
         aria-label="Decrease quantity"
-        className="w-8 h-8 rounded bg-white border border-[#E3E5DF] flex items-center justify-center text-charcoal hover:bg-[#F5F5F0]"
+        className="w-8 h-8 rounded bg-[#FFF8EA] border border-[#E8D8BD] flex items-center justify-center text-[#49372B] hover:bg-[#F3E3C3]"
       >
         <Minus size={14} />
       </button>
-      <span className="px-2 text-xs font-extrabold text-charcoal tabular-nums min-w-[28px] text-center">
+      <span className="px-2 text-xs font-extrabold text-[#49372B] tabular-nums min-w-[28px] text-center">
         {value}{unit ? ` ${unit}` : ''}
       </span>
       <button
         type="button"
         onClick={() => onChange(Math.min(max, value + 1))}
         aria-label="Increase quantity"
-        className="w-8 h-8 rounded bg-white border border-[#E3E5DF] flex items-center justify-center text-charcoal hover:bg-[#F5F5F0]"
+        className="w-8 h-8 rounded bg-[#FFF8EA] border border-[#E8D8BD] flex items-center justify-center text-[#49372B] hover:bg-[#F3E3C3]"
       >
         <Plus size={14} />
       </button>
@@ -1422,48 +1422,48 @@ function OrderReceiptCard({ order, L, installRoom = 'guest bedroom', onChangeIns
   const [room, setRoom] = useState(order.room || installRoom || 'guest bedroom')
 
   return (
-    <div className="studio-card p-5 bg-white space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E3E5DF]">
+    <div className="studio-card p-5 bg-[#FFF8EA] space-y-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E8D8BD]">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1 text-emerald-700 font-bold text-xs">
               <CheckCircle2 size={15} /> {L.orderConfirmed}
             </span>
-            <span className="px-2 py-0.5 rounded bg-[#F5F5F0] border border-[#E3E5DF] text-xs font-extrabold text-charcoal tabular-nums">
+            <span className="px-2 py-0.5 rounded bg-[#F3E3C3] border border-[#E8D8BD] text-xs font-extrabold text-[#49372B] tabular-nums">
               {order.order_number}
             </span>
           </div>
-          <p className="text-xs text-slateMuted mt-1">
+          <p className="text-xs text-[#816D60] mt-1">
             {formatDateTime(order.created_at)} · {order.payment_label || L.payLater}
             {order.room ? ` · Room: ${order.room}` : ''}
           </p>
         </div>
 
         <div className="text-right">
-          <span className="text-xs text-slateMuted block">Order Total</span>
-          <span className="text-xl font-extrabold font-display text-charcoal tabular-nums">
+          <span className="text-xs text-[#816D60] block">Order Total</span>
+          <span className="text-xl font-extrabold font-display text-[#49372B] tabular-nums">
             {formatINR(order.total)}
           </span>
         </div>
       </div>
 
-      <div className="divide-y divide-[#E3E5DF] border border-[#E3E5DF] rounded-lg overflow-hidden text-xs">
+      <div className="divide-y divide-[#E8D8BD] border border-[#E8D8BD] rounded-lg overflow-hidden text-xs">
         {order.items?.map(it => (
-          <div key={it.id} className="p-3 flex items-center justify-between gap-2 bg-[#FAF9F6]">
+          <div key={it.id} className="p-3 flex items-center justify-between gap-2 bg-[#FBF3E4]">
             <div>
-              <p className="font-bold text-charcoal">{it.product_name}</p>
-              <p className="text-slateMuted">
+              <p className="font-bold text-[#49372B]">{it.product_name}</p>
+              <p className="text-[#816D60]">
                 {it.quantity} × {formatINR(it.unit_price)} ({it.selling_unit})
               </p>
             </div>
-            <span className="font-bold text-charcoal tabular-nums">{formatINR(it.line_total)}</span>
+            <span className="font-bold text-[#49372B] tabular-nums">{formatINR(it.line_total)}</span>
           </div>
         ))}
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         {order.linked_change_order_id ? (
-          <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-forest-50 border border-forest-200 text-xs font-semibold text-forest-700">
+          <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FDF3F4] border border-[#E8D8BD] text-xs font-semibold text-[#6B1D2A]">
             <Wrench size={14} />
             <span>
               Installation Quote Linked (#CO-{order.linked_change_order_id} · Status: {order.linked_change_order_status || 'requested'})
@@ -1475,7 +1475,7 @@ function OrderReceiptCard({ order, L, installRoom = 'guest bedroom', onChangeIns
               value={room}
               onChange={e => { setRoom(e.target.value); onChangeInstallRoom?.(e.target.value) }}
               aria-label="Room for installation"
-              className="h-10 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-2.5 text-xs font-semibold text-charcoal capitalize"
+              className="h-10 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-2.5 text-xs font-semibold text-[#49372B] capitalize"
             >
               {['guest bedroom', 'master bedroom', 'kids room', 'study room', 'living room', 'kitchen'].map(r => (
                 <option key={r} value={r}>{r}</option>
@@ -1485,7 +1485,7 @@ function OrderReceiptCard({ order, L, installRoom = 'guest bedroom', onChangeIns
               type="button"
               onClick={() => onRequestInstall?.(room)}
               disabled={requesting}
-              className="tap-target px-4 rounded-lg bg-brass-500 hover:bg-brass-600 text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
+              className="tap-target px-4 rounded-lg bg-[#C07D18] hover:bg-[#A66A12] text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
             >
               <Wrench size={14} /> {requesting ? 'Sending…' : L.requestInstall}
             </button>
@@ -1496,7 +1496,7 @@ function OrderReceiptCard({ order, L, installRoom = 'guest bedroom', onChangeIns
           <button
             type="button"
             onClick={onViewOrders}
-            className="text-xs font-bold text-forest-600 hover:underline self-start sm:self-center"
+            className="text-xs font-bold text-[#6B1D2A] hover:underline self-start sm:self-center"
           >
             View All Orders →
           </button>

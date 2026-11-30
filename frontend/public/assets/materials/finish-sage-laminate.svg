@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
-  <rect width="320" height="220" fill="#F5F5F0"/>
-  <rect x="54" y="42" width="160" height="140" rx="10" fill="#667B6E" stroke="#4A5D52" stroke-width="1.5"/>
-  <rect x="106" y="62" width="160" height="128" rx="10" fill="#7D9184" stroke="#4A5D52" stroke-width="1.5"/>
-  <text x="186" y="118" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#FFF" text-anchor="middle">SAGE GREEN</text>
-  <text x="186" y="135" font-family="Inter,sans-serif" font-size="10" fill="#E2EBE6" text-anchor="middle">1mm Architectural Matte</text>
-</svg>

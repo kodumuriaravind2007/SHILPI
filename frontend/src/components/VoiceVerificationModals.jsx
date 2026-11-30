@@ -13,7 +13,7 @@ function MicLevelBars({ level = 0, active = false, hasVoice = false }) {
   const bars = [0.35, 0.55, 0.78, 0.95, 1.0, 0.92, 0.74, 0.52, 0.34]
   return (
     <div className="flex flex-col items-center gap-1.5">
-      <div className="flex items-end justify-center gap-1 h-7 px-3 py-1 rounded-full bg-[#F5F5F0] border border-[#E3E5DF]">
+      <div className="flex items-end justify-center gap-1 h-7 px-3 py-1 rounded-full bg-[#F3E3C3] border border-[#E8D8BD]">
         {bars.map((mult, idx) => {
           const h = active ? Math.max(4, Math.min(20, Math.round((level / 100) * 20 * mult + (level > 4 ? 3 : 0)))) : 4
           return (
@@ -22,14 +22,14 @@ function MicLevelBars({ level = 0, active = false, hasVoice = false }) {
               style={{ height: `${h}px` }}
               className={clsx(
                 'w-1 rounded-full transition-all duration-75',
-                !active ? 'bg-[#C8CDC8]' : hasVoice ? 'bg-emerald-600' : 'bg-forest-500'
+                !active ? 'bg-[#E8D8BD]' : hasVoice ? 'bg-emerald-600' : 'bg-[#6B1D2A]'
               )}
             />
           )
         })}
       </div>
       {active && (
-        <span className={clsx('text-[11px] font-semibold', hasVoice ? 'text-emerald-700' : 'text-slateMuted')}>
+        <span className={clsx('text-[11px] font-semibold', hasVoice ? 'text-emerald-700' : 'text-[#816D60]')}>
           {hasVoice ? 'Voice signal detected' : 'Listening… speak clearly into microphone'}
         </span>
       )}
@@ -198,7 +198,7 @@ export function VoiceEnrollmentModal({ isOpen, userName, language = 'en', onEnro
   }
 
   return (
-    <div className="fixed inset-0 bg-charcoal/55 backdrop-blur-xs z-50 flex items-center justify-center p-4" onClick={onSkip}>
+    <div className="fixed inset-0 bg-[#49372B]/55 backdrop-blur-xs z-50 flex items-center justify-center p-4" onClick={onSkip}>
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
         onClick={e => e.stopPropagation()}
@@ -206,49 +206,49 @@ export function VoiceEnrollmentModal({ isOpen, userName, language = 'en', onEnro
       >
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-200 flex items-center justify-center text-forest-500">
+            <div className="w-10 h-10 rounded-lg bg-[#FDF3F4] border border-[#E8D8BD] flex items-center justify-center text-[#6B1D2A]">
               <Mic size={20} />
             </div>
             <div>
-              <h3 className="text-base font-bold font-display text-charcoal">Optional Voice Reference</h3>
-              <p className="text-xs text-slateMuted">For attaching spoken confirmation evidence</p>
+              <h3 className="text-base font-bold font-display text-[#49372B]">Optional Voice Reference</h3>
+              <p className="text-xs text-[#816D60]">For attaching spoken confirmation evidence</p>
             </div>
           </div>
           {onSkip && (
-            <button type="button" onClick={onSkip} aria-label="Close" className="text-slateMuted hover:text-charcoal p-1">
+            <button type="button" onClick={onSkip} aria-label="Close" className="text-[#816D60] hover:text-[#49372B] p-1">
               <X size={18} />
             </button>
           )}
         </div>
 
-        <p className="text-xs text-slateMuted leading-relaxed mb-3">
+        <p className="text-xs text-[#816D60] leading-relaxed mb-3">
           Your signed-in SHILPI account is always your primary approval authorization. Optionally, you may record a short voice sample to store spoken confirmation audio alongside approvals and compute a basic acoustic similarity indicator (not a production biometric identity guarantee).
         </p>
 
-        <label className="flex items-start gap-2.5 p-3 rounded-lg bg-[#FAF9F6] border border-[#E3E5DF] mb-4 cursor-pointer">
+        <label className="flex items-start gap-2.5 p-3 rounded-lg bg-[#FBF3E4] border border-[#E8D8BD] mb-4 cursor-pointer">
           <input
             type="checkbox"
             checked={consentChecked}
             onChange={e => setConsentChecked(e.target.checked)}
-            className="mt-0.5 rounded border-[#E3E5DF] text-forest-500 focus:ring-forest-500"
+            className="mt-0.5 rounded border-[#E8D8BD] text-[#6B1D2A] focus:ring-[#C07D18]"
           />
-          <span className="text-xs text-charcoal leading-snug">
+          <span className="text-xs text-[#49372B] leading-snug">
             I consent to SHILPI recording my microphone audio and saving it as optional approval evidence.
           </span>
         </label>
 
-        <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg p-3.5 mb-4">
+        <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg p-3.5 mb-4">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] uppercase tracking-wide font-bold text-forest-700">Sample sentence</span>
+            <span className="text-[11px] uppercase tracking-wide font-bold text-[#6B1D2A]">Sample sentence</span>
             <button
               type="button"
               onClick={() => speak(`Please say: ${samplePhrase}`, 'en')}
-              className="text-xs text-forest-600 flex items-center gap-1 font-semibold"
+              className="text-xs text-[#6B1D2A] flex items-center gap-1 font-semibold"
             >
               <Volume2 size={13} /> Listen
             </button>
           </div>
-          <p className="text-sm font-bold text-charcoal">"{samplePhrase}"</p>
+          <p className="text-sm font-bold text-[#49372B]">"{samplePhrase}"</p>
           {spokenText && (
             <p className="text-xs text-emerald-700 mt-2 font-medium">Heard: "{spokenText}"</p>
           )}
@@ -269,12 +269,12 @@ export function VoiceEnrollmentModal({ isOpen, userName, language = 'en', onEnro
             disabled={processing || !consentChecked}
             className={clsx(
               'w-16 h-16 rounded-full flex items-center justify-center text-white transition-colors shadow-sm disabled:opacity-45',
-              recording ? 'bg-red-700 mic-pulse' : 'bg-forest-500 hover:bg-forest-600'
+              recording ? 'bg-red-700 mic-pulse' : 'bg-[#6B1D2A] hover:bg-[#521520]'
             )}
           >
             {recording ? <Square size={20} fill="currentColor" /> : <Mic size={24} />}
           </button>
-          <p className="text-xs font-semibold text-charcoal text-center">
+          <p className="text-xs font-semibold text-[#49372B] text-center">
             {processing
               ? 'Analyzing audio sample…'
               : recording
@@ -289,7 +289,7 @@ export function VoiceEnrollmentModal({ isOpen, userName, language = 'en', onEnro
           <button
             type="button"
             onClick={onSkip}
-            className="w-full mt-4 text-xs text-slateMuted hover:text-charcoal py-1.5 font-semibold"
+            className="w-full mt-4 text-xs text-[#816D60] hover:text-[#49372B] py-1.5 font-semibold"
           >
             Skip — Use standard account approvals only
           </button>
@@ -505,7 +505,7 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
   const linkedOrderNum = change.linked_materials_order_number || change.specs?.materials_order_number
 
   return (
-    <div className="fixed inset-0 bg-charcoal/55 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-[#49372B]/55 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center sm:p-4" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
         onClick={e => e.stopPropagation()}
@@ -513,41 +513,41 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
       >
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <span className="px-2.5 py-0.5 rounded bg-forest-50 border border-forest-200 text-forest-700 text-[11px] font-bold">
+            <span className="px-2.5 py-0.5 rounded bg-[#FDF3F4] border border-[#E8D8BD] text-[#6B1D2A] text-[11px] font-bold">
               Confirmation · Step {step} of 2 · v{change.version}
             </span>
-            <h3 className="text-lg sm:text-xl font-bold font-display text-charcoal mt-2">
+            <h3 className="text-lg sm:text-xl font-bold font-display text-[#49372B] mt-2">
               {step === 1
                 ? `You are approving this exact work for ${formatINR(change.total_price)}.`
                 : 'Optional Recorded Voice Evidence'}
             </h3>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 text-slateMuted hover:text-charcoal rounded-lg hover:bg-[#F5F5F0]">
+          <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 text-[#816D60] hover:text-[#49372B] rounded-lg hover:bg-[#F3E3C3]">
             <X size={18} />
           </button>
         </div>
 
         {/* Exact Version Summary */}
-        <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl p-4 mb-4 space-y-2">
+        <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl p-4 mb-4 space-y-2">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-[11px] font-bold text-slateMuted">#CO-{change.id} · Version {change.version}</span>
-              <p className="font-bold text-charcoal capitalize text-base">
+              <span className="text-[11px] font-bold text-[#816D60]">#CO-{change.id} · Version {change.version}</span>
+              <p className="font-bold text-[#49372B] capitalize text-base">
                 {change.quantity}× {change.item} ({change.room})
               </p>
-              {change.finish && <p className="text-xs text-slateMuted capitalize mt-0.5">Finish: {change.finish}</p>}
+              {change.finish && <p className="text-xs text-[#816D60] capitalize mt-0.5">Finish: {change.finish}</p>}
             </div>
-            <span className="text-2xl font-extrabold font-display text-charcoal tabular-nums shrink-0">
+            <span className="text-2xl font-extrabold font-display text-[#49372B] tabular-nums shrink-0">
               {formatINR(change.total_price)}
             </span>
           </div>
 
           {linkedOrderNum && (
-            <div className="bg-brass-50 border border-brass-200 rounded-lg p-2.5 text-xs text-charcoal flex items-start gap-2">
-              <Package size={14} className="text-brass-600 shrink-0 mt-0.5" />
+            <div className="bg-[#FDF8EB] border border-[#F0D496] rounded-lg p-2.5 text-xs text-[#49372B] flex items-start gap-2">
+              <Package size={14} className="text-[#C07D18] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Installation / Labour Quote Only</p>
-                <p className="text-[11px] text-slateMuted">
+                <p className="text-[11px] text-[#816D60]">
                   Materials in order <strong>{linkedOrderNum}</strong>
                   {linkedMaterialsTotal != null ? ` (${formatINR(linkedMaterialsTotal)})` : ''} were ordered separately and are NOT billed again here.
                 </p>
@@ -572,21 +572,21 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
         <AnimatePresence mode="wait">
           {step === 1 ? (
             <motion.div key="step1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-3">
-              <p className="text-xs text-slateMuted leading-relaxed">
+              <p className="text-xs text-[#816D60] leading-relaxed">
                 Confirming authorizes work for this exact scope and price (<strong>{formatINR(change.total_price)}</strong>, version {change.version}) under your authenticated homeowner session.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="tap-target rounded-lg bg-white border border-[#E3E5DF] hover:bg-[#F5F5F0] text-charcoal font-semibold text-sm"
+                  className="tap-target rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] hover:bg-[#F3E3C3] text-[#49372B] font-semibold text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-action"
+                  className="tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-action"
                 >
                   <CheckCircle size={17} /> Continue to Confirm →
                 </button>
@@ -595,14 +595,14 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
           ) : (
             <motion.div key="step2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
               {/* Primary direct authenticated authorization */}
-              <div className="border border-forest-200 bg-forest-50/60 rounded-xl p-4 space-y-3">
+              <div className="border border-[#E8D8BD] bg-[#F3E3C3]/60 rounded-xl p-4 space-y-3">
                 <div className="flex items-start gap-2.5">
-                  <UserCheck size={18} className="text-forest-600 shrink-0 mt-0.5" />
+                  <UserCheck size={18} className="text-[#6B1D2A] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-charcoal">
+                    <p className="text-xs font-bold text-[#49372B]">
                       Authorize via Authenticated Homeowner Account
                     </p>
-                    <p className="text-[11px] text-slateMuted mt-0.5">
+                    <p className="text-[11px] text-[#816D60] mt-0.5">
                       Primary authorization tied to your signed-in account, exact version v{change.version}, and {formatINR(change.total_price)}.
                     </p>
                   </div>
@@ -611,7 +611,7 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
                   type="button"
                   onClick={() => submitFinalApproval({ declinedVoice: true })}
                   disabled={submitting || recording}
-                  className="tap-target w-full rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
+                  className="tap-target w-full rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
                 >
                   <ShieldCheck size={17} />
                   {submitting ? 'Submitting approval…' : `Approve ${formatINR(change.total_price)} Now`}
@@ -619,15 +619,15 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
               </div>
 
               {/* Optional voice evidence section with explicit consent */}
-              <div className="border border-[#E3E5DF] bg-[#FAF9F6] rounded-xl p-4 space-y-3">
+              <div className="border border-[#E8D8BD] bg-[#FBF3E4] rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-charcoal">
+                  <p className="text-xs font-bold text-[#49372B]">
                     Optional: Attach Spoken Confirmation Evidence
                   </p>
                   <button
                     type="button"
                     onClick={() => speak(`Please say: ${requiredPhrase}`, 'en')}
-                    className="text-xs font-semibold text-forest-600 flex items-center gap-1"
+                    className="text-xs font-semibold text-[#6B1D2A] flex items-center gap-1"
                   >
                     <Volume2 size={13} /> Listen
                   </button>
@@ -638,22 +638,22 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
                     type="checkbox"
                     checked={consentChecked}
                     onChange={e => setConsentChecked(e.target.checked)}
-                    className="mt-0.5 rounded border-[#E3E5DF] text-forest-500 focus:ring-forest-500"
+                    className="mt-0.5 rounded border-[#E8D8BD] text-[#6B1D2A] focus:ring-[#C07D18]"
                   />
-                  <span className="text-[11px] text-slateMuted leading-snug">
+                  <span className="text-[11px] text-[#816D60] leading-snug">
                     I consent to recording microphone audio as optional spoken evidence. {voiceEnrolled ? '(Acoustic similarity indicator will compare against your saved reference sample.)' : ''}
                   </span>
                 </label>
 
-                <div className="bg-white border border-[#E3E5DF] rounded-lg p-3">
-                  <p className="text-xs font-bold text-charcoal">Say: "{requiredPhrase}"</p>
+                <div className="bg-[#FFF8EA] border border-[#E8D8BD] rounded-lg p-3">
+                  <p className="text-xs font-bold text-[#49372B]">Say: "{requiredPhrase}"</p>
                   {spokenPhrase && (
                     <p className="text-xs text-emerald-700 mt-1 font-medium">Captured: "{spokenPhrase}"</p>
                   )}
                 </div>
 
                 {pendingProof ? (
-                  <div className="bg-white border border-[#E3E5DF] rounded-lg p-3 space-y-2.5">
+                  <div className="bg-[#FFF8EA] border border-[#E8D8BD] rounded-lg p-3 space-y-2.5">
                     <p className="text-xs font-bold text-emerald-700">
                       Audio recorded ({pendingProof.durationSec}s). Browser speech-to-text was unavailable; preview below and submit:
                     </p>
@@ -666,7 +666,7 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
                           startVoiceProof()
                         }}
                         disabled={submitting}
-                        className="tap-target rounded-lg bg-white border border-[#E3E5DF] text-charcoal font-semibold text-xs flex items-center justify-center gap-1.5"
+                        className="tap-target rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-[#49372B] font-semibold text-xs flex items-center justify-center gap-1.5"
                       >
                         <RotateCcw size={14} /> Re-record
                       </button>
@@ -679,7 +679,7 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
                           declinedVoice: false,
                         })}
                         disabled={submitting}
-                        className="tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-xs flex items-center justify-center gap-1.5"
+                        className="tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-xs flex items-center justify-center gap-1.5"
                       >
                         <CheckCircle size={14} /> Submit with Audio
                       </button>
@@ -694,12 +694,12 @@ export function TwoStepApprovalModal({ change, language = 'en', voiceEnrolled = 
                       disabled={submitting || !consentChecked}
                       className={clsx(
                         'w-14 h-14 rounded-full flex items-center justify-center text-white transition-colors disabled:opacity-40',
-                        recording ? 'bg-red-700 mic-pulse' : 'bg-charcoal hover:bg-forest-600'
+                        recording ? 'bg-red-700 mic-pulse' : 'bg-[#6B1D2A] hover:bg-[#521520]'
                       )}
                     >
                       {recording ? <Square size={18} fill="currentColor" /> : <Mic size={22} />}
                     </button>
-                    <p className="text-[11px] font-semibold text-slateMuted text-center">
+                    <p className="text-[11px] font-semibold text-[#816D60] text-center">
                       {recording
                         ? 'Recording… tap Stop to submit with voice evidence'
                         : consentChecked

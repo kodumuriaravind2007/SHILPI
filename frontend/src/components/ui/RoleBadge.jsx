@@ -6,19 +6,19 @@ const ROLE_META = {
     label: 'Site Supervisor',
     short: 'Supervisor',
     icon: HardHat,
-    cls: 'bg-[#FAF5EE] text-[#7D5A34] border-[#E5CCB0]',
+    cls: 'bg-[#F3E3C3]/70 text-[#76490A] border-[#E8D8BD]',
   },
   homeowner: {
     label: 'Homeowner',
     short: 'Homeowner',
     icon: Home,
-    cls: 'bg-forest-50 text-forest-700 border-forest-200',
+    cls: 'bg-[#FDF3F4] text-[#6B1D2A] border-[#F2C5CC]',
   },
   studio_owner: {
     label: 'Studio Owner',
     short: 'Studio Owner',
     icon: BarChart3,
-    cls: 'bg-neutral-100 text-charcoal border-[#E3E5DF]',
+    cls: 'bg-[#CED6CA]/45 text-[#49372B] border-[#E8D8BD]',
   },
 }
 

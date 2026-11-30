@@ -44,15 +44,16 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Handle 401 globally (skip redirect loop on public auth pages)
+// Handle 401 globally without forcing a login wall
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    const path = window.location.pathname
-    const isPublic = ['/login', '/register', '/forgot-password', '/reset-password', '/verify-email', '/privacy', '/terms'].some(p => path.startsWith(p))
-    if (err.response?.status === 401 && !isPublic) {
+    const reqUrl = err.config?.url || ''
+    if (err.response?.status === 401 && !reqUrl.includes('/auth/token')) {
       clearStoredAuth()
-      window.location.href = '/login'
+      if (!['/privacy', '/terms'].some(p => window.location.pathname.startsWith(p))) {
+        window.location.reload()
+      }
     }
     return Promise.reject(err)
   }

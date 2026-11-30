@@ -50,19 +50,19 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-[#F5F5F0] flex flex-col justify-center items-center px-4 py-10">
+    <div className="min-h-dvh bg-[#FBF3E4] flex flex-col justify-center items-center px-4 py-10">
       <div className="w-full max-w-md space-y-5">
         <div className="flex items-center justify-between">
           <Logo size="md" />
-          <Link to="/login" className="text-xs font-semibold text-forest-600 hover:underline inline-flex items-center gap-1">
-            <ArrowLeft size={13} /> Back to Sign In
+          <Link to="/" className="text-xs font-semibold text-[#6B1D2A] hover:underline inline-flex items-center gap-1">
+            <ArrowLeft size={13} /> Back to SHILPI
           </Link>
         </div>
 
-        <form onSubmit={handleSubmit} className="studio-card p-6 bg-white space-y-4">
+        <form onSubmit={handleSubmit} className="studio-card p-6 bg-[#FFF8EA] space-y-4">
           <div>
-            <h1 className="font-display font-bold text-xl text-charcoal">Create SHILPI Account</h1>
-            <p className="text-xs text-slateMuted mt-0.5">
+            <h1 className="font-display font-bold text-xl text-[#49372B]">Create SHILPI Account</h1>
+            <p className="text-xs text-[#816D60] mt-0.5">
               Provisions an isolated workspace project separated from demo sites.
             </p>
           </div>
@@ -75,33 +75,33 @@ export default function RegisterPage() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-charcoal mb-1">Full Name</label>
+            <label className="block text-xs font-semibold text-[#49372B] mb-1">Full Name</label>
             <input
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="e.g. Aarav Mehta"
-              className="w-full h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3.5 text-sm text-charcoal"
+              className="w-full h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3.5 text-sm text-[#49372B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-charcoal mb-1">Email Address</label>
+            <label className="block text-xs font-semibold text-[#49372B] mb-1">Email Address</label>
             <input
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="aarav@studio.in"
-              className="w-full h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3.5 text-sm text-charcoal"
+              className="w-full h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3.5 text-sm text-[#49372B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-charcoal mb-1">Role</label>
+            <label className="block text-xs font-semibold text-[#49372B] mb-1">Role</label>
             <select
               value={role}
               onChange={e => setRole(e.target.value)}
-              className="w-full h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3 text-sm font-semibold text-charcoal"
+              className="w-full h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3 text-sm font-semibold text-[#49372B]"
             >
               <option value="studio_owner">Studio Owner</option>
               <option value="supervisor">Site Supervisor</option>
@@ -110,30 +110,30 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-charcoal mb-1">Project / Site Name</label>
+            <label className="block text-xs font-semibold text-[#49372B] mb-1">Project / Site Name</label>
             <input
               type="text"
               value={studioSiteName}
               onChange={e => setStudioSiteName(e.target.value)}
               placeholder="e.g. Jubilee Hills Residence"
-              className="w-full h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3.5 text-sm text-charcoal"
+              className="w-full h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3.5 text-sm text-[#49372B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-charcoal mb-1">Password (min 8 characters)</label>
+            <label className="block text-xs font-semibold text-[#49372B] mb-1">Password (min 8 characters)</label>
             <div className="relative">
               <input
                 type={showPass ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="At least 8 characters"
-                className="w-full h-11 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-3.5 pr-10 text-sm text-charcoal"
+                className="w-full h-11 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-3.5 pr-10 text-sm text-[#49372B]"
               />
               <button
                 type="button"
                 onClick={() => setShowPass(!showPass)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slateMuted"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#816D60]"
               >
                 {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -143,15 +143,15 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
+            className="w-full tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action disabled:opacity-50"
           >
             <UserPlus size={16} /> {loading ? 'Creating Account…' : 'Create Account'}
           </button>
 
-          <p className="text-[11px] text-slateMuted text-center leading-relaxed">
+          <p className="text-[11px] text-[#816D60] text-center leading-relaxed">
             By registering, you agree to our{' '}
-            <Link to="/terms" className="text-forest-600 underline">Terms of Service</Link> and{' '}
-            <Link to="/privacy" className="text-forest-600 underline">Privacy Policy</Link>.
+            <Link to="/terms" className="text-[#6B1D2A] underline">Terms of Service</Link> and{' '}
+            <Link to="/privacy" className="text-[#6B1D2A] underline">Privacy Policy</Link>.
           </p>
         </form>
       </div>

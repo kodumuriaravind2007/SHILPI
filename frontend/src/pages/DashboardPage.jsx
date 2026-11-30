@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { motion } from 'framer-motion'
 import {
   TrendingUp, Clock, BarChart3, IndianRupee, RefreshCw,
   ShieldCheck, ShieldAlert, ListChecks, Package, Activity, Printer,
@@ -207,7 +208,7 @@ export default function DashboardPage() {
           type="button"
           onClick={() => { qc.invalidateQueries(); toast.success('Refreshed live studio data') }}
           aria-label="Refresh"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E3E5DF] text-xs font-semibold text-charcoal hover:bg-[#F5F5F0]"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FBF3E4] border border-[#E8D8BD] text-xs font-semibold text-[#49372B] hover:bg-[#F3E3C3]"
         >
           <RefreshCw size={13} /> Refresh
         </button>
@@ -222,18 +223,18 @@ export default function DashboardPage() {
       {/* Dashboard Header */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="font-display font-extrabold text-2xl text-charcoal tracking-tight">
+          <h1 className="font-display font-extrabold text-2xl text-[#49372B] tracking-tight">
             Studio Overview
           </h1>
-          <p className="text-xs sm:text-sm text-slateMuted mt-0.5">
+          <p className="text-xs sm:text-sm text-[#816D60] mt-0.5">
             Monitor additional work, homeowner approvals and work-start compliance.
           </p>
         </div>
         {sitesLoading ? null : !siteId ? (
           <span className="text-xs text-red-700 font-semibold">No authorized studio sites assigned</span>
         ) : (
-          <div className="text-xs text-slateMuted">
-            Active Site: <strong className="text-charcoal">{siteName}</strong>
+          <div className="text-xs text-[#816D60]">
+            Active Site: <strong className="text-[#49372B]">{siteName}</strong>
           </div>
         )}
       </div>
@@ -274,53 +275,54 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Prominent Compliance Visualization + Pipeline */}
             <div className="lg:col-span-5 space-y-5">
-              <section className="studio-card p-5 bg-white">
-                <h2 className="text-xs font-bold text-slateMuted uppercase tracking-wide mb-4 flex items-center gap-1.5">
-                  <TrendingUp size={14} className="text-forest-500" /> Approval Before Work Commenced
+              <section className="studio-card p-5 bg-[#FFF8EA]">
+                <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide mb-4 flex items-center gap-1.5">
+                  <TrendingUp size={14} className="text-[#6B1D2A]" /> Approval Before Work Commenced
                 </h2>
 
                 <div className="flex items-center gap-5">
                   <div className="relative shrink-0">
                     <svg width="112" height="112" viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="42" fill="none" stroke="#E3E5DF" strokeWidth="10" />
-                      <circle
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="#E8D8BD" strokeWidth="10" />
+                      <motion.circle
                         cx="50" cy="50" r="42"
                         fill="none"
-                        stroke={startedCount === 0 ? '#9CA3AF' : pct >= 80 ? '#15803D' : pct >= 50 ? '#B45309' : '#B91C1C'}
+                        stroke={startedCount === 0 ? '#A89789' : pct >= 80 ? '#15803D' : pct >= 50 ? '#C07D18' : '#B91C1C'}
                         strokeWidth="10"
                         strokeLinecap="round"
                         strokeDasharray={circumference}
-                        strokeDashoffset={startedCount === 0 ? circumference : circumference * (1 - pct / 100)}
+                        initial={{ strokeDashoffset: circumference }}
+                        animate={{ strokeDashoffset: startedCount === 0 ? circumference : circumference * (1 - pct / 100) }}
+                        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                         transform="rotate(-90 50 50)"
-                        style={{ transition: 'stroke-dashoffset 0.7s ease' }}
                       />
-                      <text x="50" y="55" textAnchor="middle" fill="#202925" fontSize="22" fontWeight="800" fontFamily="Plus Jakarta Sans">
+                      <text x="50" y="55" textAnchor="middle" fill="#49372B" fontSize="22" fontWeight="800" fontFamily="Plus Jakarta Sans">
                         {statsLoading ? '…' : startedCount === 0 ? '—' : `${pct}%`}
                       </text>
                     </svg>
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <p className="text-lg font-extrabold font-display text-charcoal leading-snug">
+                    <p className="text-lg font-extrabold font-display text-[#49372B] leading-snug">
                       {statsLoading ? 'Loading…' : stats?.pct_label || 'No work started yet.'}
                     </p>
                     {startedCount > 0 ? (
                       <div className="mt-3 space-y-1.5 text-xs">
                         <div className="flex justify-between">
-                          <span className="text-slateMuted">Approved before start</span>
+                          <span className="text-[#816D60]">Approved before start</span>
                           <span className="font-bold text-emerald-700 tabular-nums">{stats?.approved_before_start_count}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slateMuted">Started without prior approval</span>
+                          <span className="text-[#816D60]">Started without prior approval</span>
                           <span className="font-bold text-red-700 tabular-nums">{stats?.started_without_approval_count}</span>
                         </div>
-                        <div className="flex justify-between pt-1.5 border-t border-[#E3E5DF]">
-                          <span className="text-slateMuted">Materials orders placed</span>
-                          <span className="font-bold text-charcoal tabular-nums">{stats?.materials_orders_count ?? 0}</span>
+                        <div className="flex justify-between pt-1.5 border-t border-[#E8D8BD]">
+                          <span className="text-[#816D60]">Materials orders placed</span>
+                          <span className="font-bold text-[#49372B] tabular-nums">{stats?.materials_orders_count ?? 0}</span>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-xs text-slateMuted mt-1.5">
+                      <p className="text-xs text-[#816D60] mt-1.5">
                         Compliance calculates once site work starts on at least one change order. Materials purchases alone do not affect this metric.
                       </p>
                     )}
@@ -329,8 +331,8 @@ export default function DashboardPage() {
               </section>
 
               {/* Change Order Pipeline */}
-              <section className="studio-card p-5 bg-white space-y-3">
-                <h2 className="text-xs font-bold text-slateMuted uppercase tracking-wide">
+              <section className="studio-card p-5 bg-[#FFF8EA] space-y-3">
+                <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
                   Change Order Pipeline
                 </h2>
                 <div className="space-y-2 text-xs">
@@ -346,10 +348,10 @@ export default function DashboardPage() {
                     return (
                       <div key={row.key} className="space-y-1">
                         <div className="flex justify-between font-semibold">
-                          <span className="text-charcoal">{row.label}</span>
-                          <span className="tabular-nums text-charcoal">{count}</span>
+                          <span className="text-[#49372B]">{row.label}</span>
+                          <span className="tabular-nums text-[#49372B]">{count}</span>
                         </div>
-                        <div className="h-2 rounded-full bg-[#F5F5F0] overflow-hidden">
+                        <div className="h-2 rounded-full bg-[#F3E3C3] overflow-hidden">
                           <div className={`h-full rounded-full ${row.color}`} style={{ width: `${widthPct}%` }} />
                         </div>
                       </div>
@@ -359,12 +361,12 @@ export default function DashboardPage() {
               </section>
 
               {/* Demo Plan Pricing */}
-              <section className="studio-card p-5 bg-white">
+              <section className="studio-card p-5 bg-[#FFF8EA]">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-bold text-charcoal uppercase tracking-wide flex items-center gap-1.5">
-                    <IndianRupee size={14} className="text-forest-500" /> Studio Pricing
+                  <h3 className="text-xs font-bold text-[#49372B] uppercase tracking-wide flex items-center gap-1.5">
+                    <IndianRupee size={14} className="text-[#6B1D2A]" /> Studio Pricing
                   </h3>
-                  <span className="px-2 py-0.5 rounded bg-brass-50 border border-brass-200 text-[10px] font-bold text-brass-700">
+                  <span className="px-2 py-0.5 rounded bg-[#FDF8EB] border border-[#F0D496] text-[10px] font-bold text-[#9A6210]">
                     Demo Plan Pricing
                   </span>
                 </div>
@@ -373,15 +375,15 @@ export default function DashboardPage() {
                     <div
                       key={p.label}
                       className={`rounded-xl p-3.5 border ${
-                        p.highlight ? 'bg-forest-50/70 border-forest-300' : 'bg-[#FAF9F6] border-[#E3E5DF]'
+                        p.highlight ? 'bg-[#FDF3F4] border-[#C07D18]' : 'bg-[#FBF3E4] border-[#E8D8BD]'
                       }`}
                     >
-                      <p className="text-xs font-bold text-charcoal">{p.label}</p>
-                      <p className="text-2xl font-extrabold font-display mt-1 text-charcoal tabular-nums">
+                      <p className="text-xs font-bold text-[#49372B]">{p.label}</p>
+                      <p className="text-2xl font-extrabold font-display mt-1 text-[#49372B] tabular-nums">
                         {p.price}
                       </p>
-                      <p className="text-[11px] text-slateMuted">{p.period}</p>
-                      <p className="text-[11px] text-slateMuted mt-1.5 leading-snug">{p.note}</p>
+                      <p className="text-[11px] text-[#816D60]">{p.period}</p>
+                      <p className="text-[11px] text-[#816D60] mt-1.5 leading-snug">{p.note}</p>
                     </div>
                   ))}
                 </div>
@@ -400,23 +402,23 @@ export default function DashboardPage() {
                 onOpenOrder={openOrder}
               />
 
-              <section className="studio-card p-5 bg-white space-y-3">
-                <h2 className="text-xs font-bold text-slateMuted uppercase tracking-wide">
+              <section className="studio-card p-5 bg-[#FFF8EA] space-y-3">
+                <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
                   Recent Site Activity
                 </h2>
                 {activityLoading ? (
                   <LoadingSkeleton count={3} heightClass="h-12" gridClass="space-y-2" />
                 ) : activity.length === 0 ? (
-                  <p className="text-xs text-slateMuted">No recorded site events yet.</p>
+                  <p className="text-xs text-[#816D60]">No recorded site events yet.</p>
                 ) : (
-                  <div className="divide-y divide-[#E3E5DF]">
+                  <div className="divide-y divide-[#E8D8BD]">
                     {activity.slice(0, 8).map(ev => (
                       <div key={ev.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                         <div>
-                          <p className="font-bold text-charcoal">{ev.title}</p>
-                          <p className="text-slateMuted">{ev.detail} · {ev.actor}</p>
+                          <p className="font-bold text-[#49372B]">{ev.title}</p>
+                          <p className="text-[#816D60]">{ev.detail} · {ev.actor}</p>
                         </div>
-                        <span className="text-[11px] text-slateMuted shrink-0 tabular-nums">
+                        <span className="text-[11px] text-[#816D60] shrink-0 tabular-nums">
                           {formatDateTime(ev.timestamp)}
                         </span>
                       </div>
@@ -445,13 +447,13 @@ export default function DashboardPage() {
       {/* ================= VIEW 3: MATERIALS ORDERS & CATALOGUE ================= */}
       {activeNav === 'materials' && (
         <div className="space-y-6">
-          <section className="studio-card p-5 bg-white space-y-4">
+          <section className="studio-card p-5 bg-[#FFF8EA] space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="font-display font-bold text-lg text-charcoal">
+                <h2 className="font-display font-bold text-lg text-[#49372B]">
                   Homeowner Materials Orders — {siteName} ({matOrders.length})
                 </h2>
-                <p className="text-xs text-slateMuted">
+                <p className="text-xs text-[#816D60]">
                   Order numbers and itemized receipts match what the homeowner sees. Installation requests create linked change orders separately.
                 </p>
               </div>
@@ -468,27 +470,27 @@ export default function DashboardPage() {
             ) : (
               <div className="space-y-3">
                 {matOrders.map(ord => (
-                  <div key={ord.id} className="border border-[#E3E5DF] rounded-xl p-4 bg-[#FAF9F6] space-y-2.5">
+                  <div key={ord.id} className="border border-[#E8D8BD] rounded-xl p-4 bg-[#FBF3E4] space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-forest-500 text-white text-xs font-extrabold tabular-nums">
+                          <span className="px-2 py-0.5 rounded bg-[#6B1D2A] hover:bg-[#521520] text-white text-xs font-extrabold tabular-nums">
                             {ord.order_number}
                           </span>
-                          <span className="text-sm font-bold text-charcoal">
+                          <span className="text-sm font-bold text-[#49372B]">
                             {ord.wardrobe_name || ord.room || 'Materials Order'}
                           </span>
                         </div>
-                        <p className="text-xs text-slateMuted mt-0.5">
+                        <p className="text-xs text-[#816D60] mt-0.5">
                           {ord.homeowner_name} · {formatDateTime(ord.created_at)} · {ord.payment_label}
                         </p>
                       </div>
-                      <span className="text-lg font-extrabold font-display text-charcoal tabular-nums">
+                      <span className="text-lg font-extrabold font-display text-[#49372B] tabular-nums">
                         {formatINR(ord.total)}
                       </span>
                     </div>
 
-                    <div className="bg-white border border-[#E3E5DF] rounded-lg divide-y divide-[#E3E5DF] text-xs">
+                    <div className="bg-[#FFF8EA] border border-[#E8D8BD] rounded-lg divide-y divide-[#E8D8BD] text-xs">
                       {ord.items?.map(it => (
                         <div key={it.id} className="px-3 py-2 flex justify-between gap-2">
                           <span>{it.quantity}× {it.product_name} ({it.selling_unit})</span>
@@ -498,7 +500,7 @@ export default function DashboardPage() {
                     </div>
 
                     {ord.linked_change_order_id && (
-                      <p className="text-xs font-semibold text-forest-700">
+                      <p className="text-xs font-semibold text-[#6B1D2A]">
                         Linked Installation Quote: #CO-{ord.linked_change_order_id} ({ord.linked_change_order_status})
                       </p>
                     )}
@@ -509,20 +511,20 @@ export default function DashboardPage() {
           </section>
 
           {/* Studio Owner Catalogue Price & Stock Controls */}
-          <section className="studio-card p-5 bg-white space-y-4">
+          <section className="studio-card p-5 bg-[#FFF8EA] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-display font-bold text-base text-charcoal">
+                <h2 className="font-display font-bold text-base text-[#49372B]">
                   Studio Demo Catalogue Prices & Stock
                 </h2>
-                <p className="text-xs text-slateMuted">
+                <p className="text-xs text-[#816D60]">
                   Update demo material prices or stock availability for {siteName}, or reset back to demo defaults.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleResetCatalogue}
-                className="px-3 py-2 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] hover:bg-[#F5F5F0] text-xs font-bold text-charcoal inline-flex items-center gap-1.5"
+                className="px-3 py-2 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] hover:bg-[#F3E3C3] text-xs font-bold text-[#49372B] inline-flex items-center gap-1.5"
               >
                 <RotateCcw size={13} /> Reset Demo Catalogue
               </button>
@@ -531,7 +533,7 @@ export default function DashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E3E5DF] text-slateMuted uppercase">
+                  <tr className="border-b border-[#E8D8BD] text-[#816D60] uppercase">
                     <th className="py-2 pr-3">Material</th>
                     <th className="py-2 pr-3">Unit</th>
                     <th className="py-2 pr-3">Price (₹)</th>
@@ -539,18 +541,18 @@ export default function DashboardPage() {
                     <th className="py-2 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3E5DF]">
+                <tbody className="divide-y divide-[#E8D8BD]">
                   {(catalogData?.products || []).map(p => (
                     <tr key={p.id}>
-                      <td className="py-2.5 pr-3 font-semibold text-charcoal">{p.name}</td>
-                      <td className="py-2.5 pr-3 text-slateMuted">{p.selling_unit}</td>
+                      <td className="py-2.5 pr-3 font-semibold text-[#49372B]">{p.name}</td>
+                      <td className="py-2.5 pr-3 text-[#816D60]">{p.selling_unit}</td>
                       <td className="py-2.5 pr-3">
                         <input
                           type="number"
                           min="1"
                           value={editingPriceMap[p.id] ?? p.price}
                           onChange={e => setEditingPriceMap(prev => ({ ...prev, [p.id]: e.target.value }))}
-                          className="w-24 h-8 rounded border border-[#E3E5DF] px-2 text-xs font-bold tabular-nums"
+                          className="w-24 h-8 rounded border border-[#E8D8BD] px-2 text-xs font-bold tabular-nums"
                         />
                       </td>
                       <td className="py-2.5 pr-3">
@@ -564,14 +566,14 @@ export default function DashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleUpdateProduct(p, { price_rupees: Number(editingPriceMap[p.id] ?? p.price) })}
-                          className="px-2.5 py-1 rounded bg-forest-500 text-white font-semibold"
+                          className="px-2.5 py-1 rounded bg-[#6B1D2A] hover:bg-[#521520] text-white font-semibold"
                         >
                           Save ₹
                         </button>
                         <button
                           type="button"
                           onClick={() => handleUpdateProduct(p, { in_stock: !p.in_stock, stock_qty: !p.in_stock ? 25 : 0 })}
-                          className="px-2.5 py-1 rounded border border-[#E3E5DF] bg-white font-semibold text-charcoal"
+                          className="px-2.5 py-1 rounded border border-[#E8D8BD] bg-[#FFF8EA] font-semibold text-[#49372B]"
                         >
                           {p.in_stock ? 'Mark OOS' : 'Restock'}
                         </button>
@@ -588,23 +590,23 @@ export default function DashboardPage() {
       {/* ================= VIEW 4: ACTIVITY, BACKUPS & DIAGNOSTICS ================= */}
       {activeNav === 'reports' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 studio-card p-5 bg-white space-y-3">
-            <h2 className="font-display font-bold text-base text-charcoal">
+          <div className="lg:col-span-7 studio-card p-5 bg-[#FFF8EA] space-y-3">
+            <h2 className="font-display font-bold text-base text-[#49372B]">
               Full Site Activity Log ({activity.length})
             </h2>
             {activityLoading ? (
               <LoadingSkeleton count={4} heightClass="h-12" gridClass="space-y-2" />
             ) : activity.length === 0 ? (
-              <p className="text-xs text-slateMuted">No events recorded yet.</p>
+              <p className="text-xs text-[#816D60]">No events recorded yet.</p>
             ) : (
-              <div className="divide-y divide-[#E3E5DF]">
+              <div className="divide-y divide-[#E8D8BD]">
                 {activity.map(ev => (
                   <div key={ev.id} className="py-3 flex items-start justify-between gap-3 text-xs">
                     <div>
-                      <p className="font-bold text-charcoal">{ev.title}</p>
-                      <p className="text-slateMuted">{ev.detail} · {ev.actor}</p>
+                      <p className="font-bold text-[#49372B]">{ev.title}</p>
+                      <p className="text-[#816D60]">{ev.detail} · {ev.actor}</p>
                     </div>
-                    <span className="text-[11px] text-slateMuted shrink-0 tabular-nums">
+                    <span className="text-[11px] text-[#816D60] shrink-0 tabular-nums">
                       {formatDateTime(ev.timestamp)}
                     </span>
                   </div>
@@ -615,35 +617,35 @@ export default function DashboardPage() {
 
           <div className="lg:col-span-5 space-y-5">
             {/* Database Backups */}
-            <section className="studio-card p-5 bg-white space-y-3">
+            <section className="studio-card p-5 bg-[#FFF8EA] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display font-bold text-sm text-charcoal flex items-center gap-1.5">
-                  <Database size={15} className="text-forest-500" /> SQLite Database Backups
+                <h2 className="font-display font-bold text-sm text-[#49372B] flex items-center gap-1.5">
+                  <Database size={15} className="text-[#6B1D2A]" /> SQLite Database Backups
                 </h2>
                 <button
                   type="button"
                   onClick={handleCreateBackup}
-                  className="px-3 py-1.5 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold"
+                  className="px-3 py-1.5 rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white text-xs font-bold"
                 >
                   Create Backup
                 </button>
               </div>
               <div className="space-y-2">
                 {(backupsData?.backups || []).length === 0 ? (
-                  <p className="text-xs text-slateMuted">No backup snapshots created yet.</p>
+                  <p className="text-xs text-[#816D60]">No backup snapshots created yet.</p>
                 ) : (
                   backupsData.backups.map(b => (
-                    <div key={b.filename} className="p-2.5 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] flex items-center justify-between gap-2 text-xs">
+                    <div key={b.filename} className="p-2.5 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] flex items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
-                        <p className="font-bold text-charcoal truncate">{b.filename}</p>
-                        <p className="text-[11px] text-slateMuted">
+                        <p className="font-bold text-[#49372B] truncate">{b.filename}</p>
+                        <p className="text-[11px] text-[#816D60]">
                           {Math.round(b.size_bytes / 1024)} KB · {formatDateTime(b.created_at)}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleDownloadBackup(b.filename)}
-                        className="px-2.5 py-1.5 rounded bg-white border border-[#E3E5DF] text-charcoal font-semibold inline-flex items-center gap-1"
+                        className="px-2.5 py-1.5 rounded bg-[#FFF8EA] border border-[#E8D8BD] text-[#49372B] font-semibold inline-flex items-center gap-1"
                       >
                         <Download size={12} /> Download
                       </button>
@@ -654,19 +656,19 @@ export default function DashboardPage() {
             </section>
 
             {/* Real Telemetry & Error Health */}
-            <section className="studio-card p-5 bg-white space-y-3">
-              <h2 className="font-display font-bold text-sm text-charcoal">
+            <section className="studio-card p-5 bg-[#FFF8EA] space-y-3">
+              <h2 className="font-display font-bold text-sm text-[#49372B]">
                 Recorded Telemetry & Error Log
               </h2>
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E3E5DF]">
-                  <span className="text-slateMuted block">Tracked Events</span>
+                <div className="p-3 rounded-lg bg-[#FBF3E4] border border-[#E8D8BD]">
+                  <span className="text-[#816D60] block">Tracked Events</span>
                   <span className="text-xl font-extrabold font-display tabular-nums">
                     {telemetryData?.total_events ?? 0}
                   </span>
                 </div>
-                <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E3E5DF]">
-                  <span className="text-slateMuted block">Logged Errors</span>
+                <div className="p-3 rounded-lg bg-[#FBF3E4] border border-[#E8D8BD]">
+                  <span className="text-[#816D60] block">Logged Errors</span>
                   <span className="text-xl font-extrabold font-display tabular-nums">
                     {telemetryData?.total_errors ?? 0}
                   </span>
@@ -697,14 +699,14 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => setPrintableOrder(selectedOrder)}
-              className="px-3.5 py-2 rounded-lg border border-[#E3E5DF] bg-white hover:bg-[#F5F5F0] text-xs font-semibold text-charcoal inline-flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] hover:bg-[#F3E3C3] text-xs font-semibold text-[#49372B] inline-flex items-center gap-1.5"
             >
               <Printer size={14} /> Print / Save PDF
             </button>
             <button
               type="button"
               onClick={() => setSelectedOrder(null)}
-              className="px-5 py-2 rounded-lg bg-charcoal text-white text-xs font-bold"
+              className="px-5 py-2 rounded-lg bg-[#49372B] hover:bg-[#521520] text-white text-xs font-bold"
             >
               Close
             </button>
@@ -713,9 +715,9 @@ export default function DashboardPage() {
       >
         {selectedOrder && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl p-3.5">
+            <div className="flex items-center justify-between bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl p-3.5">
               <StatusBadge status={selectedOrder.status} />
-              <span className="text-xl font-extrabold font-display text-charcoal tabular-nums">
+              <span className="text-xl font-extrabold font-display text-[#49372B] tabular-nums">
                 {formatINR(selectedOrder.total_price)}
               </span>
             </div>
@@ -762,26 +764,26 @@ export default function DashboardPage() {
 
 function ChangeOrdersLedger({ changes, isLoading, searchQuery, setSearchQuery, statusFilter, setStatusFilter, onOpenOrder }) {
   return (
-    <section className="studio-card p-5 bg-white space-y-4">
+    <section className="studio-card p-5 bg-[#FFF8EA] space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <h2 className="text-xs font-bold text-slateMuted uppercase tracking-wide">
+        <h2 className="text-xs font-bold text-[#816D60] uppercase tracking-wide">
           Change Orders Ledger ({changes.length})
         </h2>
         <div className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-48">
-            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slateMuted" />
+            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#816D60]" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Filter items..."
-              className="w-full h-8 pl-7 pr-2.5 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] text-xs text-charcoal"
+              className="w-full h-8 pl-7 pr-2.5 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] text-xs text-[#49372B]"
             />
           </div>
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            className="h-8 rounded-lg border border-[#E3E5DF] bg-[#FAF9F6] px-2 text-xs font-semibold text-charcoal"
+            className="h-8 rounded-lg border border-[#E8D8BD] bg-[#FBF3E4] px-2 text-xs font-semibold text-[#49372B]"
           >
             <option value="all">All Statuses</option>
             <option value="awaiting_approval">Awaiting Approval</option>
@@ -804,7 +806,7 @@ function ChangeOrdersLedger({ changes, isLoading, searchQuery, setSearchQuery, s
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#E3E5DF] text-slateMuted uppercase">
+              <tr className="border-b border-[#E8D8BD] text-[#816D60] uppercase">
                 <th className="py-2 pr-3">ID</th>
                 <th className="py-2 pr-3">Work Item</th>
                 <th className="py-2 pr-3">Status</th>
@@ -812,23 +814,23 @@ function ChangeOrdersLedger({ changes, isLoading, searchQuery, setSearchQuery, s
                 <th className="py-2 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E3E5DF]">
+            <tbody className="divide-y divide-[#E8D8BD]">
               {changes.map(c => (
                 <tr
                   key={c.id}
                   onClick={() => onOpenOrder(c)}
-                  className="hover:bg-[#FAF9F6] cursor-pointer transition-colors"
+                  className="hover:bg-[#FBF3E4] cursor-pointer transition-colors"
                 >
-                  <td className="py-3 pr-3 font-bold text-slateMuted tabular-nums">
+                  <td className="py-3 pr-3 font-bold text-[#816D60] tabular-nums">
                     #CO-{c.id} <span className="text-[10px]">v{c.version}</span>
                   </td>
                   <td className="py-3 pr-3">
-                    <span className="font-bold text-charcoal capitalize block">{c.item}</span>
-                    <span className="text-[11px] text-slateMuted capitalize">{c.room} · ×{c.quantity}</span>
+                    <span className="font-bold text-[#49372B] capitalize block">{c.item}</span>
+                    <span className="text-[11px] text-[#816D60] capitalize">{c.room} · ×{c.quantity}</span>
                   </td>
                   <td className="py-3 pr-3"><StatusBadge status={c.status} /></td>
                   <td className="py-3 pr-3"><ClearanceBadge change={c} /></td>
-                  <td className="py-3 text-right font-extrabold font-display text-sm text-charcoal tabular-nums">
+                  <td className="py-3 text-right font-extrabold font-display text-sm text-[#49372B] tabular-nums">
                     {formatINR(c.total_price)}
                   </td>
                 </tr>

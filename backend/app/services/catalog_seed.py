@@ -28,7 +28,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 250000,  # ₹2,500 per sheet (matches Scenario B)
         "in_stock": True,
         "stock_qty": 45,
-        "image_url": "/assets/materials/plywood-bwr.svg",
+        "image_url": "/assets/materials/plywood-bwr.jpg",
     },
     {
         "sku": "PLY-BWP-18",
@@ -49,7 +49,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 340000,  # ₹3,400 per sheet
         "in_stock": True,
         "stock_qty": 32,
-        "image_url": "/assets/materials/plywood-bwp.svg",
+        "image_url": "/assets/materials/plywood-bwp.jpg",
     },
     {
         "sku": "PLY-HDHMR-18",
@@ -70,7 +70,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 285000,  # ₹2,850 per sheet
         "in_stock": True,
         "stock_qty": 28,
-        "image_url": "/assets/materials/plywood-hdhmr.svg",
+        "image_url": "/assets/materials/plywood-hdhmr.jpg",
     },
     # --- Solid Wood ---
     {
@@ -92,7 +92,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 420000,  # ₹4,200 per plank
         "in_stock": True,
         "stock_qty": 24,
-        "image_url": "/assets/materials/solidwood-teak.svg",
+        "image_url": "/assets/materials/solidwood-teak.jpg",
     },
     {
         "sku": "SW-SHEESHAM-08",
@@ -113,7 +113,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 290000,  # ₹2,900 per plank
         "in_stock": True,
         "stock_qty": 30,
-        "image_url": "/assets/materials/solidwood-sheesham.svg",
+        "image_url": "/assets/materials/solidwood-sheesham.jpg",
     },
     # --- Surface Finishes ---
     {
@@ -134,7 +134,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 145000,  # ₹1,450 per sheet
         "in_stock": True,
         "stock_qty": 60,
-        "image_url": "/assets/materials/finish-ivory-laminate.svg",
+        "image_url": "/assets/materials/finish-ivory-laminate.jpg",
     },
     {
         "sku": "FIN-LAM-SAGE",
@@ -154,7 +154,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 165000,  # ₹1,650 per sheet
         "in_stock": True,
         "stock_qty": 40,
-        "image_url": "/assets/materials/finish-sage-laminate.svg",
+        "image_url": "/assets/materials/finish-sage-laminate.jpg",
     },
     {
         "sku": "FIN-VEN-WALNUT",
@@ -174,7 +174,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 260000,  # ₹2,600 per sheet
         "in_stock": True,
         "stock_qty": 22,
-        "image_url": "/assets/materials/finish-walnut-veneer.svg",
+        "image_url": "/assets/materials/finish-walnut-veneer.jpg",
     },
     {
         "sku": "FIN-PU-CLEAR",
@@ -194,7 +194,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 120000,  # ₹1,200 per set
         "in_stock": True,
         "stock_qty": 35,
-        "image_url": "/assets/materials/finish-pu-coat.svg",
+        "image_url": "/assets/materials/finish-pu-coat.jpg",
     },
     {
         "sku": "FIN-OIL-TEAK",
@@ -214,7 +214,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 95000,  # ₹950 per set
         "in_stock": True,
         "stock_qty": 30,
-        "image_url": "/assets/materials/finish-teak-oil.svg",
+        "image_url": "/assets/materials/finish-teak-oil.jpg",
     },
     # --- Handles ---
     {
@@ -235,7 +235,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 15000,  # ₹150 per piece (matches Scenario B)
         "in_stock": True,
         "stock_qty": 120,
-        "image_url": "/assets/materials/handle-matte-black.svg",
+        "image_url": "/assets/materials/handle-matte-black.jpg",
     },
     {
         "sku": "HND-BRS-160",
@@ -255,7 +255,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 32000,  # ₹320 per piece
         "in_stock": True,
         "stock_qty": 80,
-        "image_url": "/assets/materials/handle-brushed-brass.svg",
+        "image_url": "/assets/materials/handle-brushed-brass.jpg",
     },
     {
         "sku": "HND-SS-200",
@@ -275,7 +275,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 21000,  # ₹210 per piece
         "in_stock": True,
         "stock_qty": 95,
-        "image_url": "/assets/materials/handle-ss-profile.svg",
+        "image_url": "/assets/materials/handle-ss-profile.jpg",
     },
     {
         "sku": "HND-BRZ-KNOB",
@@ -295,7 +295,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 18000,  # ₹180 per piece
         "in_stock": True,
         "stock_qty": 70,
-        "image_url": "/assets/materials/handle-bronze-knob.svg",
+        "image_url": "/assets/materials/handle-bronze-knob.jpg",
     },
     # --- Hinges ---
     {
@@ -314,7 +314,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 42000,  # ₹420 per pair
         "in_stock": True,
         "stock_qty": 90,
-        "image_url": "/assets/materials/hinge-softclose.svg",
+        "image_url": "/assets/materials/hinge-softclose.jpg",
     },
     {
         "sku": "HNG-SS304-PAIR",
@@ -332,7 +332,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 65000,  # ₹650 per pair
         "in_stock": True,
         "stock_qty": 55,
-        "image_url": "/assets/materials/hinge-ss304.svg",
+        "image_url": "/assets/materials/hinge-ss304.jpg",
     },
     # --- Drawer Channels ---
     {
@@ -352,7 +352,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 55000,  # ₹550 per pair
         "in_stock": True,
         "stock_qty": 65,
-        "image_url": "/assets/materials/channel-telescopic.svg",
+        "image_url": "/assets/materials/channel-telescopic.jpg",
     },
     {
         "sku": "CHN-TANDEM-20",
@@ -371,7 +371,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 185000,  # ₹1,850 per set
         "in_stock": True,
         "stock_qty": 30,
-        "image_url": "/assets/materials/channel-tandem.svg",
+        "image_url": "/assets/materials/channel-tandem.jpg",
     },
     # --- Out-of-stock demo item for Scenario D visibility & availability filtering ---
     {
@@ -391,7 +391,7 @@ DEMO_CATALOG_PRODUCTS = [
         "price_paise": 220000,  # ₹2,200 per piece
         "in_stock": False,
         "stock_qty": 0,
-        "image_url": "/assets/materials/solidwood-louver.svg",
+        "image_url": "/assets/materials/solidwood-louver.jpg",
     },
 ]
 
@@ -418,6 +418,8 @@ async def ensure_demo_catalog(db: AsyncSession, site_id: int | None = None, rese
                 existing.stock_qty = item["stock_qty"]
                 existing.image_url = item["image_url"]
                 existing.is_active = True
+            elif existing.image_url and existing.image_url.endswith(".svg"):
+                existing.image_url = item["image_url"]
         else:
             db.add(MaterialsProduct(
                 site_id=site_id,

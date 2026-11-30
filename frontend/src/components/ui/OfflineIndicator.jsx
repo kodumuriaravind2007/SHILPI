@@ -19,7 +19,7 @@ export function OfflineIndicator({ isOnline = true, pendingCount = 0, syncing = 
           type="button"
           onClick={onSync}
           disabled={syncing}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-500 hover:bg-forest-600 text-white text-xs font-semibold disabled:opacity-60"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#6B1D2A] hover:bg-[#521520] text-[#FFF8EA] text-xs font-semibold disabled:opacity-60"
         >
           <RefreshCw size={12} className={syncing ? 'animate-spin' : ''} />
           <span>{syncing ? 'Syncing…' : `Sync (${pendingCount})`}</span>
@@ -27,7 +27,7 @@ export function OfflineIndicator({ isOnline = true, pendingCount = 0, syncing = 
       )}
 
       {lastSyncAt && (
-        <span className="hidden xl:inline text-[11px] text-slateMuted">
+        <span className="hidden xl:inline text-[11px] text-[#816D60]">
           Synced {new Date(lastSyncAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
         </span>
       )}

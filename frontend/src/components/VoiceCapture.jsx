@@ -550,7 +550,7 @@ export default function VoiceCapture({
   return (
     <div className="flex flex-col gap-3.5">
       {/* Status Pill + Reply Voice + Wood/Metal Specs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E3E5DF]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E8D8BD]">
         <div className="flex items-center gap-2">
           <span className={clsx(
             'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border',
@@ -559,10 +559,10 @@ export default function VoiceCapture({
               : stage === VOICE_STAGE.AMBIGUOUS_PAIR || stage === VOICE_STAGE.ASKING_MISSING
               ? 'bg-amber-50 text-amber-800 border-amber-200'
               : stage === VOICE_STAGE.CONFIRMING
-              ? 'bg-forest-50 text-forest-700 border-forest-200'
+              ? 'bg-[#FDF3F4] text-[#6B1D2A] border-[#E8D8BD]'
               : stage === VOICE_STAGE.SUBMITTED
               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-              : 'bg-[#F5F5F0] text-charcoal border-[#E3E5DF]'
+              : 'bg-[#F3E3C3] text-[#49372B] border-[#E8D8BD]'
           )}>
             {stateLabel}
           </span>
@@ -570,9 +570,9 @@ export default function VoiceCapture({
             type="button"
             onClick={() => speak('Ready. Tell me what extra work was requested.', language)}
             disabled={isSpeaking}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slateMuted hover:text-forest-600 disabled:opacity-50"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#816D60] hover:text-[#6B1D2A] disabled:opacity-50"
           >
-            <Play size={11} className="fill-current text-forest-500" />
+            <Play size={11} className="fill-current text-[#6B1D2A]" />
             <span className="hidden sm:inline">{activeVoiceName}</span>
           </button>
         </div>
@@ -580,19 +580,19 @@ export default function VoiceCapture({
         <button
           type="button"
           onClick={() => setShowSpecBuilder(true)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F5F5F0] hover:bg-[#EAEAE3] border border-[#E3E5DF] text-xs font-semibold text-charcoal"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F3E3C3] hover:bg-[#E8D8BD] border border-[#E8D8BD] text-xs font-semibold text-[#49372B]"
         >
-          <Layers size={13} className="text-forest-500" />
+          <Layers size={13} className="text-[#6B1D2A]" />
           {fields.specs ? 'Edit Carpentry Specs' : '+ Carpentry Specs'}
         </button>
       </div>
 
       {parentChangeOrder && (
-        <div className="bg-brass-50 border border-brass-200 rounded-lg px-3 py-2 flex items-center justify-between gap-2 text-xs">
+        <div className="bg-[#FDF8EB] border border-[#F0D496] rounded-lg px-3 py-2 flex items-center justify-between gap-2 text-xs">
           <span>
             Follow-up to started <strong>#CO-{parentChangeOrder.id}</strong> ({parentChangeOrder.item})
           </span>
-          <button type="button" onClick={() => resetForm(true)} className="text-slateMuted hover:text-charcoal font-semibold">
+          <button type="button" onClick={() => resetForm(true)} className="text-[#816D60] hover:text-[#49372B] font-semibold">
             Clear link
           </button>
         </div>
@@ -649,7 +649,7 @@ export default function VoiceCapture({
               <button
                 type="button"
                 onClick={() => { clearErrors(); openFallbackForField(nextMissingField(fields) || 'item') }}
-                className="tap-target rounded-lg bg-white border border-[#E3E5DF] text-charcoal font-semibold text-xs flex items-center justify-center gap-1.5"
+                className="tap-target rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-[#49372B] font-semibold text-xs flex items-center justify-center gap-1.5"
               >
                 <Keyboard size={15} /> Manual Keypad
               </button>
@@ -675,18 +675,18 @@ export default function VoiceCapture({
 
       {/* Spoken Prompt Banner */}
       {(assistantPrompt || isSpeaking) && (
-        <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl px-3.5 py-3 flex items-center gap-3">
+        <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl px-3.5 py-3 flex items-center gap-3">
           <div className={clsx(
             'w-9 h-9 rounded-lg flex items-center justify-center shrink-0',
-            isSpeaking ? 'bg-forest-500 text-white' : 'bg-forest-50 text-forest-700 border border-forest-200'
+            isSpeaking ? 'bg-[#6B1D2A] text-white' : 'bg-[#FDF3F4] text-[#6B1D2A] border border-[#E8D8BD]'
           )}>
             <Volume2 size={17} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-forest-700">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B1D2A]">
               {isSpeaking ? 'Speaking · Mic paused' : 'Clarification / Prompt'}
             </p>
-            <p className="text-sm text-charcoal font-semibold leading-snug mt-0.5">
+            <p className="text-sm text-[#49372B] font-semibold leading-snug mt-0.5">
               {assistantPrompt}
             </p>
           </div>
@@ -695,11 +695,11 @@ export default function VoiceCapture({
 
       {/* Real-time Transcript */}
       {(interimTranscript || rawTranscript) && (
-        <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl px-3.5 py-2.5">
-          <p className="text-[11px] uppercase tracking-wide text-slateMuted font-bold mb-0.5">
+        <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-xl px-3.5 py-2.5">
+          <p className="text-[11px] uppercase tracking-wide text-[#816D60] font-bold mb-0.5">
             {interimTranscript ? 'Live Transcript…' : 'Recognized Speech'}
           </p>
-          <p className="text-sm text-charcoal italic">
+          <p className="text-sm text-[#49372B] italic">
             "{interimTranscript || rawTranscript}"
           </p>
         </div>
@@ -721,7 +721,7 @@ export default function VoiceCapture({
                   key={val}
                   type="button"
                   onClick={() => resolveAmbiguousSelection(val)}
-                  className="tap-target rounded-xl bg-white hover:bg-forest-500 border-2 border-amber-300 hover:border-forest-500 text-charcoal hover:text-white font-extrabold text-xl tabular-nums transition-colors py-3"
+                  className="tap-target rounded-xl bg-[#FFF8EA] hover:bg-[#6B1D2A] border-2 border-[#C07D18] hover:border-[#6B1D2A] text-[#49372B] hover:text-white font-extrabold text-xl tabular-nums transition-colors py-3"
                 >
                   {ambiguousObj.formatted_options?.[idx] || (ambiguousObj.field === 'quantity' ? `×${val}` : formatINR(val))}
                 </button>
@@ -748,7 +748,7 @@ export default function VoiceCapture({
               <button
                 type="button"
                 onClick={() => { setUncertainValue(null); handleFieldFailure('total_price', language) }}
-                className="tap-target rounded-lg bg-white border border-[#E3E5DF] text-charcoal font-semibold text-sm"
+                className="tap-target rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-[#49372B] font-semibold text-sm"
               >
                 No, repeat
               </button>
@@ -761,7 +761,7 @@ export default function VoiceCapture({
                   setUncertainValue(null)
                   triggerReadback(updated, language, true)
                 }}
-                className="tap-target rounded-lg bg-forest-500 text-white font-bold text-sm"
+                className="tap-target rounded-lg bg-[#6B1D2A] text-white font-bold text-sm"
               >
                 Yes, {formatINR(uncertainValue)}
               </button>
@@ -809,11 +809,11 @@ export default function VoiceCapture({
             />
           </div>
           {fields.specs && (
-            <div className="bg-[#FAF9F6] border border-[#E3E5DF] rounded-lg px-3 py-2 text-xs text-slateMuted flex flex-wrap gap-x-3 gap-y-1">
-              <span><strong className="text-charcoal">Shape:</strong> {fields.specs.shape}</span>
-              <span><strong className="text-charcoal">Wood:</strong> {fields.specs.wood_type}</span>
-              <span><strong className="text-charcoal">Coating:</strong> {fields.specs.coating}</span>
-              <span><strong className="text-charcoal">Metal:</strong> {fields.specs.metal_type}</span>
+            <div className="bg-[#FBF3E4] border border-[#E8D8BD] rounded-lg px-3 py-2 text-xs text-[#816D60] flex flex-wrap gap-x-3 gap-y-1">
+              <span><strong className="text-[#49372B]">Shape:</strong> {fields.specs.shape}</span>
+              <span><strong className="text-[#49372B]">Wood:</strong> {fields.specs.wood_type}</span>
+              <span><strong className="text-[#49372B]">Coating:</strong> {fields.specs.coating}</span>
+              <span><strong className="text-[#49372B]">Metal:</strong> {fields.specs.metal_type}</span>
             </div>
           )}
         </div>
@@ -876,10 +876,10 @@ export default function VoiceCapture({
         {stage === VOICE_STAGE.CONFIRMING && readbackText && !fallbackMode && !ambiguousObj && (
           <motion.div
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="bg-forest-50 border border-forest-300 rounded-xl p-4"
+            className="bg-[#F3E3C3]/75 border border-[#C07D18]/45 rounded-xl p-4"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] text-forest-700 font-bold uppercase tracking-wide flex items-center gap-1.5">
+              <span className="text-[11px] text-[#6B1D2A] font-bold uppercase tracking-wide flex items-center gap-1.5">
                 <Volume2 size={14} /> {isSpeaking ? 'Reading aloud…' : 'Read-Back Confirmation'}
               </span>
               {!isOnline && (
@@ -895,20 +895,20 @@ export default function VoiceCapture({
               </div>
             )}
 
-            <p className="text-sm text-charcoal leading-relaxed font-semibold mb-3">
+            <p className="text-sm text-[#49372B] leading-relaxed font-semibold mb-3">
               {readbackText}
             </p>
 
-            <div className="bg-white border border-[#E3E5DF] rounded-lg p-3 mb-4 space-y-2">
+            <div className="bg-[#FFF8EA] border border-[#E8D8BD] rounded-lg p-3 mb-4 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slateMuted">Quantity ({fields.quantity || 1}):</span>
-                <span className="text-charcoal font-semibold">{digitByDigit(fields.quantity || 1)}</span>
+                <span className="text-[#816D60]">Quantity ({fields.quantity || 1}):</span>
+                <span className="text-[#49372B] font-semibold">{digitByDigit(fields.quantity || 1)}</span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slateMuted">Price digits ({formatINR(fields.total_price)}):</span>
+                <span className="text-[#816D60]">Price digits ({formatINR(fields.total_price)}):</span>
                 <div className="flex gap-1 flex-wrap justify-end">
                   {digitArray(fields.total_price).map((d, i) => (
-                    <span key={i} className="w-5 h-6 rounded bg-[#F5F5F0] border border-[#E3E5DF] text-charcoal font-bold flex items-center justify-center tabular-nums">
+                    <span key={i} className="w-5 h-6 rounded bg-[#F3E3C3] border border-[#C07D18]/60 text-[#49372B] font-bold flex items-center justify-center tabular-nums">
                       {d}
                     </span>
                   ))}
@@ -920,7 +920,7 @@ export default function VoiceCapture({
               <button
                 type="button"
                 onClick={() => { setStage(VOICE_STAGE.EDITING); setReadbackText('') }}
-                className="tap-target rounded-lg bg-white border border-[#E3E5DF] hover:bg-[#F5F5F0] text-charcoal font-semibold text-sm flex items-center justify-center gap-1.5"
+                className="tap-target rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] hover:bg-[#F3E3C3] text-[#49372B] font-semibold text-sm flex items-center justify-center gap-1.5"
               >
                 <Edit3 size={15} /> Edit Details
               </button>
@@ -928,7 +928,7 @@ export default function VoiceCapture({
                 type="button"
                 onClick={submitChange}
                 disabled={submitting || isSpeaking}
-                className="tap-target rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-action disabled:opacity-50"
+                className="tap-target rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-action disabled:opacity-50"
               >
                 {submitting ? <Loader2 size={16} className="animate-spin" /> : <Check size={17} />}
                 {isOnline ? 'Confirm & Send to Homeowner' : 'Confirm (Queue Offline)'}
@@ -942,7 +942,7 @@ export default function VoiceCapture({
         <button
           type="button"
           onClick={() => triggerReadback(fields, language, true)}
-          className="tap-target w-full rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action"
+          className="tap-target w-full rounded-lg bg-[#6B1D2A] hover:bg-[#521520] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-action"
         >
           <Volume2 size={17} /> Review Read-Back & Confirm
         </button>
@@ -961,10 +961,10 @@ export default function VoiceCapture({
               disabled={isSpeaking || isProcessing}
               aria-label={isListening ? 'Stop recording' : 'Tap to speak'}
               className={clsx(
-                'relative w-20 h-20 rounded-full flex items-center justify-center transition-colors active:scale-95',
+                'relative w-20 h-20 rounded-full flex items-center justify-center transition-all active:scale-95',
                 isListening
-                  ? 'bg-red-700 mic-pulse text-white shadow-elevated'
-                  : 'bg-forest-500 hover:bg-forest-600 text-white shadow-action',
+                  ? 'bg-red-700 mic-pulse text-white shadow-elevated ring-4 ring-red-200'
+                  : 'bg-[#6B1D2A] hover:bg-[#521520] text-white shadow-action ring-4 ring-[#C07D18]/25',
                 (isSpeaking || isProcessing) && 'opacity-55 cursor-not-allowed'
               )}
             >
@@ -978,7 +978,25 @@ export default function VoiceCapture({
             </button>
           </div>
 
-          <p className="text-sm font-bold text-charcoal text-center">
+          {isListening && (
+            <div className="inline-flex items-end gap-1 h-5 px-3 py-1 rounded-full bg-[#F3E3C3] border border-[#E8D8BD]" aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5, 6].map((idx) => (
+                <motion.span
+                  key={idx}
+                  className="w-1 rounded-full bg-[#6B1D2A]"
+                  animate={{ height: ['4px', `${10 + ((idx * 5) % 10)}px`, '5px'] }}
+                  transition={{
+                    duration: 0.65,
+                    repeat: Infinity,
+                    repeatType: 'reverse',
+                    delay: idx * 0.08,
+                  }}
+                />
+              ))}
+            </div>
+          )}
+
+          <p className="text-sm font-bold text-[#49372B] text-center">
             {isSpeaking
               ? 'Speaking… microphone paused'
               : isListening
@@ -1011,7 +1029,7 @@ export default function VoiceCapture({
                   : 'Manual entry (e.g. "Add two drawers in guest bedroom")…'
               }
               disabled={isSpeaking}
-              className="flex-1 h-10 rounded-lg border border-[#E3E5DF] bg-white px-3 text-xs text-charcoal placeholder:text-slateMuted"
+              className="flex-1 h-10 rounded-lg border border-[#E8D8BD] bg-[#FFF8EA] px-3 text-xs text-[#49372B] placeholder:text-[#816D60]"
             />
             <button
               type="button"
@@ -1021,21 +1039,21 @@ export default function VoiceCapture({
                 setManualCommandText('')
               }}
               disabled={isSpeaking || !manualCommandText.trim()}
-              className="h-10 px-4 rounded-lg bg-charcoal hover:bg-forest-600 text-white text-xs font-bold disabled:opacity-40"
+              className="h-10 px-4 rounded-lg bg-[#49372B] hover:bg-[#521520] text-white text-xs font-bold disabled:opacity-40"
             >
               Enter
             </button>
           </div>
 
           {/* Secondary Demo Sample Phrase Controls */}
-          <div className="w-full pt-2 border-t border-[#E3E5DF] flex flex-wrap items-center justify-center gap-2">
+          <div className="w-full pt-2 border-t border-[#E8D8BD] flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => handleTranscript(nextSample.text, 0.96)}
               disabled={isSpeaking}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F5F5F0] hover:bg-[#EAEAE3] border border-[#E3E5DF] text-xs font-semibold text-charcoal disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3E3C3] hover:bg-[#E8D8BD] border border-[#E8D8BD] text-xs font-semibold text-[#49372B] disabled:opacity-50"
             >
-              <Sparkles size={12} className="text-brass-600" /> {nextSample.label}
+              <Sparkles size={12} className="text-[#C07D18]" /> {nextSample.label}
             </button>
             {stage === VOICE_STAGE.ASKING_MISSING && !fields.total_price && (
               <button
@@ -1051,7 +1069,7 @@ export default function VoiceCapture({
               <button
                 type="button"
                 onClick={() => { setStage(VOICE_STAGE.EDITING); openFallbackForField('item') }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#E3E5DF] text-xs font-semibold text-slateMuted hover:text-charcoal"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FFF8EA] border border-[#E8D8BD] text-xs font-semibold text-[#816D60] hover:text-[#49372B]"
               >
                 <Keyboard size={12} /> Manual Entry
               </button>
@@ -1064,7 +1082,7 @@ export default function VoiceCapture({
         <button
           type="button"
           onClick={() => resetForm(true)}
-          className="text-xs text-slateMuted hover:text-charcoal mx-auto flex items-center gap-1.5 py-1 font-medium"
+          className="text-xs text-[#816D60] hover:text-[#49372B] mx-auto flex items-center gap-1.5 py-1 font-medium"
         >
           <RefreshCw size={12} /> Clear Private Draft
         </button>
@@ -1073,13 +1091,13 @@ export default function VoiceCapture({
       {/* Carpentry Spec Modal */}
       <AnimatePresence>
         {showSpecBuilder && (
-          <div className="fixed inset-0 bg-charcoal/55 backdrop-blur-xs z-50 flex items-center justify-center p-4" onClick={() => setShowSpecBuilder(false)}>
+          <div className="fixed inset-0 bg-[#49372B]/55 backdrop-blur-xs z-50 flex items-center justify-center p-4" onClick={() => setShowSpecBuilder(false)}>
             <motion.div
               initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
               onClick={e => e.stopPropagation()}
               className="w-full max-w-4xl studio-card p-6 max-h-[92dvh] overflow-y-auto"
             >
-              <h3 className="text-xl font-bold font-display text-charcoal mb-4">
+              <h3 className="text-xl font-bold font-display text-[#49372B] mb-4">
                 Attach Carpentry & Material Specifications
               </h3>
               <CarpentryConfigurator
@@ -1136,21 +1154,21 @@ function ChipField({ label, value, source, placeholder = 'Missing — tap to set
         'edit-chip flex flex-col justify-center gap-0.5',
         fullWidth && 'col-span-2',
         isMissing && 'border-dashed border-amber-300 bg-amber-50/40',
-        !isMissing && source === 'edited' && 'border-brass-300 bg-brass-50/40',
-        !isMissing && source === 'confirmed' && 'border-forest-300 bg-forest-50/70',
-        highlight && value && 'border-forest-400 bg-forest-50/60'
+        !isMissing && source === 'edited' && 'border-[#C07D18] bg-[#FDF8EB]',
+        !isMissing && source === 'confirmed' && 'border-[#6B1D2A]/45 bg-[#FDF3F4]',
+        highlight && value && 'border-[#6B1D2A]/65 bg-[#FDF3F4]'
       )}
     >
       <div className="flex items-center justify-between gap-2 w-full">
-        <span className="text-[11px] text-slateMuted font-bold">{label}</span>
+        <span className="text-[11px] text-[#816D60] font-bold">{label}</span>
         {sourceBadge && (
           <span className={clsx(
             'text-[10px] font-bold px-1.5 py-0.5 rounded',
             isMissing
               ? 'bg-amber-100 text-amber-800'
               : source === 'edited'
-              ? 'bg-brass-100 text-brass-700'
-              : 'bg-forest-100 text-forest-700'
+              ? 'bg-[#FDF8EB] text-[#9A6210]'
+              : 'bg-[#F3E3C3] text-[#6B1D2A]'
           )}>
             {sourceBadge}
           </span>
@@ -1160,8 +1178,8 @@ function ChipField({ label, value, source, placeholder = 'Missing — tap to set
         'text-sm sm:text-base font-bold capitalize truncate w-full',
         value
           ? highlight
-            ? 'text-forest-700 text-lg tabular-nums'
-            : 'text-charcoal'
+            ? 'text-[#6B1D2A] text-lg tabular-nums'
+            : 'text-[#49372B]'
           : 'text-amber-800 italic font-medium text-xs'
       )}>
         {value || placeholder}
