@@ -2,11 +2,15 @@
 FastAPI application entry point for SHILPI.
 """
 import logging
+import mimetypes
+import os
 import traceback
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from pathlib import Path
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -44,9 +48,13 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # CORS
+_cors_origins = list(settings.CORS_ORIGINS)
+if os.getenv("RENDER_EXTERNAL_URL"):
+    _cors_origins.append(os.getenv("RENDER_EXTERNAL_URL").rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
+    allow_origins=_cors_origins,
     allow_origin_regex=settings.CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
@@ -97,3 +105,37 @@ async def generic_exception_handler(request: Request, exc: Exception):
     except Exception:
         pass
     return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+
+
+def _mount_static_frontend(target_app: FastAPI) -> None:
+    """Serve compiled Vite SPA assets when bundled inside container (e.g. Render)."""
+    static_dir = Path(settings.STATIC_DIR)
+    if not static_dir.is_dir() or not (static_dir / "index.html").is_file():
+        return
+
+    mimetypes.add_type("image/svg+xml", ".svg")
+    mimetypes.add_type("application/javascript", ".js")
+    mimetypes.add_type("text/css", ".css")
+
+    assets_dir = static_dir / "assets"
+    if assets_dir.is_dir():
+        target_app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
+
+    static_root = static_dir.resolve()
+    index_file = static_root / "index.html"
+
+    @target_app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str = ""):
+        if full_path == "api" or full_path.startswith("api/") or full_path == "ws" or full_path.startswith("ws/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        if full_path:
+            candidate = (static_root / full_path).resolve()
+            try:
+                if candidate.is_relative_to(static_root) and candidate.is_file():
+                    return FileResponse(str(candidate))
+            except ValueError:
+                pass
+        return FileResponse(str(index_file))
+
+
+_mount_static_frontend(app)

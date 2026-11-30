@@ -68,7 +68,12 @@ docker compose up --build
 - **Web App:** `http://localhost:3000`
 - **Backend Health:** `http://localhost:8000/api/health`
 
-### 2. Run Locally (Without Docker)
+### 2. Deploy to Render (Single Combined Web Service)
+The root [`Dockerfile`](Dockerfile) and [`render.yaml`](render.yaml) build both the React frontend and FastAPI backend into one container (`PORT` auto-detected cleanly, demo database auto-seeded, no external API keys required).
+1. Push to GitHub and create a **Web Service** (or **Blueprint**) on Render pointing to the repository root.
+2. Open the deployed `https://*.onrender.com` URL directly.
+
+### 3. Run Locally (Without Docker)
 
 **Backend (Python 3.12+ / 3.13):**
 ```bash

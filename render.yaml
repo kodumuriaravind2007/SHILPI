@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: shilpi
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: ALLOW_DEMO_LOGIN
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true

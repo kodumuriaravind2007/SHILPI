@@ -582,3 +582,39 @@ async def test_custom_carpentry_and_voice_evidence(seeded_client: AsyncClient):
     assert aprs[0]["identity_verified_by_biometrics"] is False
     assert aprs[0]["approval_method"] == "authenticated_account_with_voice_evidence"
     assert aprs[0]["audio_proof_base64"].startswith("data:audio/webm")
+
+
+@pytest.mark.asyncio
+async def test_render_spa_static_mounting(tmp_path):
+    from fastapi import FastAPI
+    from app.config import settings
+    from app.main import _mount_static_frontend
+
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "index.html").write_text("<html><title>SHILPI</title></html>", encoding="utf-8")
+    (tmp_path / "favicon.svg").write_text("<svg></svg>", encoding="utf-8")
+    (tmp_path / "assets" / "app.js").write_text("console.log('shilpi')", encoding="utf-8")
+
+    orig_dir = settings.STATIC_DIR
+    settings.STATIC_DIR = str(tmp_path)
+    try:
+        spa_app = FastAPI()
+
+        @spa_app.get("/api/health")
+        async def _health():
+            return {"status": "ok", "product": "SHILPI"}
+
+        _mount_static_frontend(spa_app)
+        async with AsyncClient(transport=ASGITransport(app=spa_app), base_url="http://test") as c:
+            assert (await c.get("/")).status_code == 200
+            assert "SHILPI" in (await c.get("/")).text
+            assert (await c.get("/login")).status_code == 200
+            assert "SHILPI" in (await c.get("/login")).text
+            svg_res = await c.get("/favicon.svg")
+            assert svg_res.status_code == 200
+            assert "svg" in svg_res.headers["content-type"]
+            assert (await c.get("/assets/app.js")).status_code == 200
+            assert (await c.get("/api/health")).json()["product"] == "SHILPI"
+            assert (await c.get("/api/nonexistent")).status_code == 404
+    finally:
+        settings.STATIC_DIR = orig_dir

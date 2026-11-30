@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     DATABASE_PATH: str = "./changeorder.db"
     BACKUP_DIR: str = "./backups"
     UPLOAD_DIR: str = "./uploads"
+    STATIC_DIR: str = "./static"
 
     # Security
     SECRET_KEY: str = _load_or_create_secret()
