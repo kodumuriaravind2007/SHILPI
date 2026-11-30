@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#F5F5F0"/>
+  <path d="M48 64L250 38L276 54L74 80Z" fill="#E6D3B3" stroke="#8D6E48" stroke-width="1.5"/>
+  <path d="M48 64L74 80V162L48 146Z" fill="#C9AC82" stroke="#8D6E48" stroke-width="1.5"/>
+  <path d="M74 80L276 54V136L74 162Z" fill="#DEC39C" stroke="#8D6E48" stroke-width="1.5"/>
+  <path d="M48 76L74 92M48 88L74 104M48 100L74 116M48 112L74 128M48 124L74 140M48 136L74 152" stroke="#8D6E48" stroke-width="1.1" opacity=".7"/>
+  <path d="M94 90Q165 76 250 70M100 112Q172 98 256 90M105 134Q180 120 262 110" stroke="#A9885D" stroke-width="1.2" opacity=".5"/>
+  <rect x="18" y="18" width="112" height="24" rx="4" fill="#23483A"/>
+  <text x="74" y="34" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">BWR IS:303 · 18mm</text>
+</svg>

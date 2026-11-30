@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#EEF3F1"/>
+  <rect x="40" y="46" width="240" height="134" rx="12" fill="#FFFFFF" stroke="#C5D7CE" stroke-width="1.5"/>
+  <circle cx="106" cy="108" r="26" fill="#E2E8F0" stroke="#23483A" stroke-width="2"/>
+  <rect x="128" y="94" width="96" height="28" rx="5" fill="#23483A"/>
+  <rect x="212" y="80" width="24" height="56" rx="4" fill="#6B9582"/>
+  <text x="160" y="162" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#23483A" text-anchor="middle">SS 304 ANTI-RUST HINGE · PAIR</text>
+</svg>

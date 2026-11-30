@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#F5F5F0"/>
+  <rect x="36" y="64" width="248" height="32" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+  <rect x="64" y="72" width="204" height="16" rx="3" fill="#64748B"/>
+  <rect x="36" y="116" width="248" height="32" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+  <rect x="64" y="124" width="204" height="16" rx="3" fill="#64748B"/>
+  <text x="160" y="178" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">18 in TELESCOPIC RUNNER (L+R PAIR)</text>
+</svg>

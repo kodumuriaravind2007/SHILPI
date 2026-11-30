@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#F5F5F0"/>
+  <rect x="64" y="48" width="192" height="136" rx="6" fill="#C48F56" stroke="#6B4423" stroke-width="1.5"/>
+  <path d="M88 48V184M112 48V184M136 48V184M160 48V184M184 48V184M208 48V184M232 48V184" stroke="#6B4423" stroke-width="6" opacity=".45"/>
+  <rect x="18" y="18" width="132" height="24" rx="4" fill="#991B1B"/>
+  <text x="84" y="34" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">FLUTED TRIM (OUT OF STOCK)</text>
+</svg>

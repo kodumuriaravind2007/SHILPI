@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F5F5F0;
+  color: #202925;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+.safe-bottom { padding-bottom: max(0.85rem, env(safe-area-inset-bottom)); }
+
+/* Architectural card */
+.studio-card {
+  @apply bg-white border border-[#E3E5DF] rounded-xl shadow-card;
+}
+
+/* Touch targets for site comfort */
+.tap-target {
+  min-height: 46px;
+  min-width: 46px;
+}
+
+/* Mic listening pulse (active only during actual recording) */
+@keyframes pulse-outer {
+  0% { transform: scale(1); opacity: 0.42; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+.mic-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: rgba(185, 28, 28, 0.35);
+  animation: pulse-outer 1.3s ease-out infinite;
+}
+
+.mic-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 9999px;
+  background: rgba(185, 28, 28, 0.18);
+  animation: pulse-outer 1.3s ease-out 0.45s infinite;
+}
+
+/* Functional status badges */
+.badge-draft { @apply bg-neutral-100 text-neutral-700 border border-neutral-300; }
+.badge-requested { @apply bg-[#FAF5EE] text-[#7D5A34] border border-[#E5CCB0]; }
+.badge-awaiting { @apply bg-amber-50 text-amber-800 border border-amber-300; }
+.badge-approved { @apply bg-emerald-50 text-emerald-800 border border-emerald-300; }
+.badge-reapproval { @apply bg-orange-50 text-orange-800 border border-orange-300; }
+.badge-rejected { @apply bg-red-50 text-red-800 border border-red-300; }
+.badge-queued { @apply bg-slate-100 text-slate-700 border border-slate-300 border-dashed; }
+
+/* Edit chip field */
+.edit-chip {
+  @apply bg-[#FAF9F6] border border-[#E3E5DF] rounded-xl px-3.5 py-2.5
+         text-left transition-colors duration-150
+         hover:border-forest-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500;
+  min-height: 60px;
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #ECECE6 25%, #E3E5DF 50%, #ECECE6 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+}
+
+/* Number pad */
+.numpad-btn {
+  @apply bg-[#F5F5F0] hover:bg-[#EAEAE3] active:bg-[#E0E0D7]
+         border border-[#E3E5DF] rounded-lg text-lg font-bold text-[#202925]
+         transition-colors duration-100 flex items-center justify-center tabular-nums;
+  height: 52px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .mic-pulse::before,
+  .mic-pulse::after,
+  .skeleton,
+  .animate-wave-1,
+  .animate-wave-2,
+  .animate-wave-3,
+  .animate-wave-4 {
+    animation: none !important;
+  }
+}
+
+/* Clean print formatting for digital approval record */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

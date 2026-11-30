@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#F5F5F0"/>
+  <path d="M48 64L250 38L276 54L74 80Z" fill="#8EA89A" stroke="#23483A" stroke-width="1.5"/>
+  <path d="M48 64L74 80V162L48 146Z" fill="#5C7869" stroke="#23483A" stroke-width="1.5"/>
+  <path d="M74 80L276 54V136L74 162Z" fill="#779484" stroke="#23483A" stroke-width="1.5"/>
+  <rect x="18" y="18" width="118" height="24" rx="4" fill="#202925"/>
+  <text x="77" y="34" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">HDHMR · 850 kg/m³</text>
+</svg>

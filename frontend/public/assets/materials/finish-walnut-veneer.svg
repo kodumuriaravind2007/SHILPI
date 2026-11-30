@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#F5F5F0"/>
+  <rect x="54" y="44" width="212" height="142" rx="10" fill="#6D4F3B" stroke="#4A3324" stroke-width="1.5"/>
+  <path d="M64 70Q160 58 256 76M64 98Q160 88 256 104M64 128Q160 116 256 134M64 156Q160 146 256 162" stroke="#4A3324" stroke-width="2" opacity=".55"/>
+  <rect x="92" y="92" width="136" height="44" rx="6" fill="#202925" opacity=".82"/>
+  <text x="160" y="112" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#FFF" text-anchor="middle">SMOKED WALNUT</text>
+  <text x="160" y="127" font-family="Inter,sans-serif" font-size="9.5" fill="#E5CCB0" text-anchor="middle">0.6mm Natural Veneer</text>
+</svg>

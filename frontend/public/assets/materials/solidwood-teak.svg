@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#F5F5F0"/>
+  <path d="M36 92L252 54L284 74L68 112Z" fill="#C48F56" stroke="#6B4423" stroke-width="1.5"/>
+  <path d="M36 92L68 112V156L36 136Z" fill="#8F5E32" stroke="#6B4423" stroke-width="1.5"/>
+  <path d="M68 112L284 74V118L68 156Z" fill="#AD7742" stroke="#6B4423" stroke-width="1.5"/>
+  <path d="M68 124Q168 104 284 86M68 138Q170 118 284 100" stroke="#6B4423" stroke-width="1.2" opacity=".6"/>
+  <circle cx="52" cy="124" r="10" stroke="#6B4423" stroke-width="1" opacity=".6"/>
+  <circle cx="52" cy="124" r="5" stroke="#6B4423" stroke-width="1" opacity=".6"/>
+  <rect x="18" y="18" width="120" height="24" rx="4" fill="#7D5A34"/>
+  <text x="78" y="34" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">BURMA TEAK PLANK</text>
+</svg>

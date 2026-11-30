@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none">
+  <rect width="360" height="240" fill="#F5F5F0"/>
+  <rect x="60" y="24" width="240" height="192" rx="4" fill="#FFFFFF" stroke="#23483A" stroke-width="2"/>
+  <line x1="60" y1="64" x2="300" y2="64" stroke="#23483A" stroke-width="1.5"/>
+  <line x1="140" y1="24" x2="140" y2="216" stroke="#23483A" stroke-width="1.5"/>
+  <line x1="220" y1="24" x2="220" y2="216" stroke="#23483A" stroke-width="1.5"/>
+  <rect x="128" y="112" width="4" height="36" rx="2" fill="#B58A59"/>
+  <rect x="148" y="112" width="4" height="36" rx="2" fill="#B58A59"/>
+  <rect x="228" y="112" width="4" height="36" rx="2" fill="#B58A59"/>
+  <text x="180" y="48" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#6B756F" text-anchor="middle">OVERHEAD LOFT</text>
+</svg>
